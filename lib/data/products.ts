@@ -146,9 +146,10 @@ export async function getMonthlyFind(): Promise<MonthlyFind | null> {
     if (fallback) {
       productId = fallback.product_id;
       lowestPrice = fallback.lowest_price ?? 0;
-      editorialLine = `Bedste pris sammenlignet mellem ${fallback.retailer_count} ${
-        fallback.retailer_count === 1 ? "forhandler" : "forhandlere"
-      }`;
+      editorialLine =
+        (fallback.retailer_count ?? 0) > 1
+          ? `Bedste pris sammenlignet mellem ${fallback.retailer_count} forhandlere`
+          : "Bedste pris fundet i kataloget lige nu";
     }
   }
 

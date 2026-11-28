@@ -50,10 +50,12 @@ export function ProductCard({ product }: { product: ProductListItem }) {
               </h2>
               <p className="text-sm text-muted-foreground">
                 {product.volume_cl ? `${product.volume_cl} cl` : null}
-                {product.volume_cl && product.retailerCount > 0 ? " · " : null}
-                {product.retailerCount > 0 && (
+                {product.volume_cl && product.retailerCount > 1 ? " · " : null}
+                {/* Antal forhandlere er kun interessant ved mere end én:
+                    ved én er tallet støj og fylder unødvendigt på kortet. */}
+                {product.retailerCount > 1 && (
                   <span className="font-medium text-foreground">
-                    {product.retailerCount} {product.retailerCount === 1 ? "forhandler" : "forhandlere"}
+                    {product.retailerCount} forhandlere
                   </span>
                 )}
               </p>

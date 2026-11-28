@@ -103,13 +103,37 @@ export default function Home({
   useEffect(() => {
     if (pendingScroll.current === null) return;
     const target = pendingScroll.current;
-    const maxWait = Date.now() + 1500;
+    const maxWait = Date.now() + 4000;
 
     const attempt = () => {
       // Vent til dokumentet faktisk er højt nok til at række målet
       if (document.documentElement.scrollHeight > target + 100 || Date.now() > maxWait) {
         window.scrollTo(0, target);
         pendingScroll.current = null;
+        // GUARD: Next.js kan selv scrolle (fx til toppen) EFTER vores
+        // restore, hvilket var en mistænkt årsag til, at brugeren "landede
+        // længere oppe". Hold derfor fast i målet i kort tid bagefter og
+        // ret til, hvis noget flytter viewen - men giv op med det samme,
+        // hvis brugeren selv scroller.
+        let guardActive = true;
+        const cancelGuard = () => { guardActive = false; };
+        window.addEventListener("wheel", cancelGuard, { passive: true });
+        window.addEventListener("touchmove", cancelGuard, { passive: true });
+        window.addEventListener("keydown", cancelGuard);
+        const guardUntil = Date.now() + 1500;
+        const guard = () => {
+          if (!guardActive || Date.now() > guardUntil) {
+            window.removeEventListener("wheel", cancelGuard);
+            window.removeEventListener("touchmove", cancelGuard);
+            window.removeEventListener("keydown", cancelGuard);
+            return;
+          }
+          if (Math.abs(window.scrollY - target) > 50) {
+            window.scrollTo(0, target);
+          }
+          requestAnimationFrame(guard);
+        };
+        requestAnimationFrame(guard);
       } else {
         requestAnimationFrame(attempt);
       }
