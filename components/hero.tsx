@@ -8,17 +8,26 @@ export function Hero({ stats }: { stats: CatalogStats }) {
       <div className="mx-auto max-w-5xl px-4">
         <div className="grid gap-8 sm:grid-cols-2">
           <div>
-            <span className="block text-[11px] font-semibold tracking-widest uppercase text-amber-600">
-              Danmarks store rom-katalog
+            <span className="block text-xs font-semibold tracking-wide uppercase text-amber-600">
+              Vi har gjort det let for dig at finde din næste rom
             </span>
-            <Link href="/" className="brand mt-2 mb-4 text-5xl font-bold tracking-tight leading-none sm:text-6xl lg:text-[6rem]" style={{ fontFamily: '"DM Serif Display", serif' }}>Rompriser</Link>
-            <h1 className="mt-12 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-             Find din næste yndlingsrom blandt danske forhandlere
+            {/* NB: Texten må ikke overstige ~64px: "Romkataloget" er ét ord,
+                der ikke kan linjeskiftes, så en større font flyder
+                ud over kolonnen og forsvinder bag illustrationen til højre.
+                Fredericka findes kun i weight 400; font-bold (Jonas' valg
+                2026-11-28) er syntetisk tykkelse — den fylder den tynde
+                skitse-skrift ud, så logoet ikke "forsvinder". Skift ikke
+                tilbage uden at tjekke med Jonas. */}
+            {/* block er VIGTIGT: uden den er <a> inline, og margin-top
+                ignoreres (deraf den tidligere "forskudte" luft). */}
+            <Link href="/" className="brand block mt-6 mb-4 text-5xl font-bold tracking-tight leading-none sm:text-[64px]" style={{ fontFamily: '"Fredericka the Great", serif' }}>Romkataloget</Link>
+            <h1 className="mt-12 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-4xl">
+             Din genvej til den perfekte flaske rom
             </h1>
             <p className="mt-4 text-base sm:text-lg text-muted-foreground">
-              Vi har samlet rom-sortimentet fra flere danske forhandlere ét sted, så du altid kan finde din yndlingsrom eller måske en ny og spændende.
+              Her får du det fulde overblik over det danske rom-marked. Vi samler sortimentet fra flere danske forhandlere, så du nemt kan sammenligne alt fra hverdagsrom til sjældne flasker. Slut med at lede i flere forskellige webshops. Find din næste favorit her.
             </p>
-            <div className="mt-8 flex flex-col gap-6 sm:gap-8">
+            <div className="mt-12 flex flex-col gap-6 sm:gap-8">
               <div className="flex items-start gap-4">
                 <img src="/alle-store-forhandlere.svg" alt="" className="h-16 w-16 shrink-0 -mt-3" />
                 <div>

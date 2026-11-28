@@ -1,13 +1,11 @@
 import type { MetadataRoute } from "next";
 
-// robots.txt: AFVIS alle crawlers indtil det rigtige domæne er koblet på.
-// Test-URLen (vercel.app) skal ikke indekseres, ellers hænger Google fast
-// i en adresse vi senere flytter fra.
+// robots.txt: Alle crawlers er velkomme nu, hvor det rigtige domæne
+// (romkataloget.dk) er koblet på.
 //
-// NÅR DOMÆNET ER KLART:
-// 1) Skift rules her tilbage til { userAgent: "*", allow: "/" }
-// 2) Sæt NEXT_PUBLIC_SITE_URL til domænet i Vercel-mileuet
-// 3) Indsend sitemapet i Google Search Console
+// NB: Sørg for at NEXT_PUBLIC_SITE_URL er sat til https://romkataloget.dk
+// i Vercel-miljøet, så robots.txt og sitemap peger på det rigtige domæne.
+// Derefter: Indsend sitemapet i Google Search Console.
 
 const SITE =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -16,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      disallow: "/",
+      allow: "/",
     },
     sitemap: `${SITE}/sitemap.xml`,
   };

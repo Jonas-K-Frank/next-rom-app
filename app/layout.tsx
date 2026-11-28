@@ -13,12 +13,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rompriser | Danmarks store rom-katalog",
+  title: "Romkataloget | Danmarks store rom-katalog",
   description:
     "Rom fra 10 danske online forhandlere, samlet ét sted. Priser, prishistorik og lagerstatus.",
-  // Lukket testfase: søgemaskiner skal ikke indeksere test-URLen.
-  // Fjernes når det rigtige domæne er koblet på.
-  robots: { index: false, follow: false },
+  // Domænet romkataloget.dk er koblet på - søgemaskiner må indeksere.
 };
 
 export const viewport: Viewport = {
@@ -37,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap" rel="stylesheet" />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

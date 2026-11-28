@@ -49,10 +49,10 @@ export async function generateMetadata({
       ? "hos en dansk forhandler"
       : `hos ${product.offers.length} danske forhandlere`;
 
-  const title = `${displayName}${details ? ` (${details})` : ""} | Rompriser`;
+  const title = `${displayName}${details ? ` (${details})` : ""} | Romkataloget`;
   const description = cheapestPrice !== null
-    ? `${displayName} koster ${priceFormatter.format(cheapestPrice)} ${shopSuffix}. Se pris, lagerstatus og prishistorik på Rompriser.`
-    : `${displayName} — pris, lagerstatus og prishistorik fra danske forhandlere, samlet på Rompriser.`;
+    ? `${displayName} koster ${priceFormatter.format(cheapestPrice)} ${shopSuffix}. Se pris, lagerstatus og prishistorik på Romkataloget.`
+    : `${displayName} — pris, lagerstatus og prishistorik fra danske forhandlere, samlet på Romkataloget.`;
 
   return {
     title,
