@@ -106,6 +106,7 @@ export type Database = {
           image_url: string | null
           name: string
           normalized_name: string | null
+          slug: string
           volume_ml: number | null
         }
         Insert: {
@@ -122,6 +123,7 @@ export type Database = {
           image_url?: string | null
           name: string
           normalized_name?: string | null
+          slug?: string
           volume_ml?: number | null
         }
         Update: {
@@ -138,6 +140,7 @@ export type Database = {
           image_url?: string | null
           name?: string
           normalized_name?: string | null
+          slug?: string
           volume_ml?: number | null
         }
         Relationships: []
