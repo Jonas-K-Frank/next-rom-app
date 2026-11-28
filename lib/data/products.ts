@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export interface ProductListItem {
   id: string;
+  slug: string;
   name: string;
   brand: string | null;
   volume_cl: number | null;
@@ -49,7 +50,7 @@ export async function getProductListWithLowestPrice(): Promise<
   const productsData = await fetchAll(
     supabase,
     "products",
-    "id, name, brand, volume_ml, category, image_url",
+    "id, name, slug, brand, volume_ml, category, image_url",
     "name"
   );
 
@@ -94,6 +95,7 @@ export async function getProductListWithLowestPrice(): Promise<
 
 export interface MonthlyFind {
   productId: string;
+  slug: string;
   name: string;
   imageUrl: string | null;
   lowestPrice: number;
@@ -157,7 +159,7 @@ export async function getMonthlyFind(): Promise<MonthlyFind | null> {
 
   const { data: product, error: productError } = await supabase
     .from("products")
-    .select("id, name, image_url")
+    .select("id, name, slug, image_url")
     .eq("id", productId)
     .maybeSingle();
 
@@ -166,6 +168,7 @@ export async function getMonthlyFind(): Promise<MonthlyFind | null> {
 
   return {
     productId: product.id,
+    slug: product.slug,
     name: product.name,
     imageUrl: product.image_url,
     lowestPrice,
@@ -195,14 +198,21 @@ export async function getCatalogStats(): Promise<CatalogStats> {
   };
 }
 
-// Sitemap: produkt-id'er til app/sitemap.ts. Kun produkter med en aktuel
+// Sitemap: produkter til app/sitemap.ts. Kun produkter med en aktuel
 // pris (product_lowest_prices-viewet udelukker automatisk udsolgte alle
 // steder). Matcher altså det, forsiden faktisk linker til.
 export async function getSitemapProducts(): Promise<
-  Array<{ product_id: string }>
+  Array<{ product_id: string; slug: string }>
 > {
   const supabase = await createClient();
-  return fetchAll(supabase, "product_lowest_prices", "product_id", "product_id");
+  const [products, priced] = await Promise.all([
+    fetchAll(supabase, "products", "id, slug", "id"),
+    fetchAll(supabase, "product_lowest_prices", "product_id", "product_id"),
+  ]);
+  const pricedIds = new Set(priced.map((row) => row.product_id));
+  return products
+    .filter((product) => pricedIds.has(product.id))
+    .map((product) => ({ product_id: product.id, slug: product.slug }));
 }
 
 export interface RetailerOffer {
@@ -223,6 +233,7 @@ export interface PriceHistoryPoint {
 
 export interface ProductDetail {
   id: string;
+  slug: string;
   name: string;
   brand: string | null;
   volume_cl: number | null;
@@ -237,21 +248,24 @@ export interface ProductDetail {
 
 // Produktsidedata: stamdata, aktuel pris pr. forhandler og fuld
 // prishistorik (til grafen) for alle forhandlerens links til produktet.
+// Slås op via pretty URL-slug (se migration 20261128153000_add_product_slug).
 export async function getProductDetail(
-  productId: string,
+  slug: string,
 ): Promise<ProductDetail | null> {
   const supabase = await createClient();
 
   const { data: product, error: productError } = await supabase
     .from("products")
-    .select("id, name, brand, volume_ml, abv, category, image_url, description, country")
-    .eq("id", productId)
+    .select("id, slug, name, brand, volume_ml, abv, category, image_url, description, country")
+    .eq("slug", slug)
     .maybeSingle();
 
   if (productError) throw productError;
   if (!product) return null;
 
   const description: string | null = product.description ?? null;
+  // Links og priser slås stadig op via produkt-id'et (primary key)
+  const productId = product.id;
 
   const { data: links, error: linksError } = await supabase
     .from("product_retailer_links")
@@ -314,6 +328,7 @@ export async function getProductDetail(
   // Konstruer return objektet med korrekte typer
   const result: ProductDetail = {
     id: product.id,
+    slug: product.slug,
     name: product.name,
     brand: product.brand,
     volume_cl: product.volume_ml !== null ? Math.round(product.volume_ml / 10) : null,

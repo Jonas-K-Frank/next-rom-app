@@ -105,7 +105,7 @@ export function MonthlyFindModule({
                 nativeButton={false}
                 className="-rotate-1 h-11 rounded-[2px] bg-foreground px-5 text-sm sm:h-12 sm:px-7 sm:text-base font-medium text-background shadow-[2px_3px_0_rgba(17,17,17,0.15)] hover:bg-pencil-accent"
                 render={
-                  <Link href={`/produkt/${find.productId}`}>
+                  <Link href={`/produkt/${find.slug}`}>
                     Se månedens fund
                   </Link>
                 }

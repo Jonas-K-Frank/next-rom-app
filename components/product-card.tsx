@@ -18,7 +18,7 @@ export function ProductCard({ product }: { product: ProductListItem }) {
   const hasRange = highestPrice > lowestPrice;
 
   return (
-    <Link href={`/produkt/${product.id}`} className="block h-full">
+    <Link href={`/produkt/${product.slug}`} className="block h-full">
       <Card className="h-full transition-shadow hover:shadow-md">
         <CardContent className="flex h-full flex-col gap-3">
           {/* Flasken skal være blikfanget, ikke gemt væk: højformat,

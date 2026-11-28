@@ -28,10 +28,10 @@ export const revalidate = 3600;
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const { id } = await params;
-  const product = await getProductDetail(id);
+  const { slug } = await params;
+  const product = await getProductDetail(slug);
   if (!product) return {};
 
   const displayName = cleanDisplayName(product.name);
@@ -57,7 +57,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: `/produkt/${id}` },
+    alternates: { canonical: `/produkt/${product.slug}` },
     openGraph: {
       title,
       description,
@@ -74,10 +74,10 @@ const dateFormatter = new Intl.DateTimeFormat("da-DK", {
 export default async function ProductPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  const { id } = await params;
-  const product = await getProductDetail(id);
+  const { slug } = await params;
+  const product = await getProductDetail(slug);
 
   if (!product) {
     notFound();
