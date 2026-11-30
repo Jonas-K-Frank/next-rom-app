@@ -144,11 +144,15 @@ export default async function ProductPage({
         };
   }
 
+  // Navn og beskrivelse kommer fra scraped butiksdata: escape "<" så et
+  // bogstaveligt "</script>" i en værdi ikke kan bryde ud af script-blokken.
+  const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-10">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml }}
       />
       {/* Tilbage-knap - husker scroll-position via browserens historie */}
       <div className="mb-4">

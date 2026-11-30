@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  // Ingen maximumScale/userScalable-begrænsning: brugerzoom er en
+  // tilgængelighedsrettighed (WCAG), især på mobile priser i tabeller.
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

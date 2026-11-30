@@ -109,32 +109,51 @@ export interface MonthlyFind {
 export async function getMonthlyFind(): Promise<MonthlyFind | null> {
   const supabase = await createClient();
 
-  const [{ data: drops }, { data: lowestPrices }] = await Promise.all([
-    supabase
-      .from("product_price_drops")
-      .select("product_id, best_price_drop_pct")
-      .gt("best_price_drop_pct", 0)
-      .order("best_price_drop_pct", { ascending: false }),
-    supabase
-      .from("product_lowest_prices")
-      .select("product_id, lowest_price, retailer_count"),
-  ]);
+  // Hent ALLE laveste priser via paginering — PostgREST klipper ellers
+  // ved db-max-rows-loftet (1.000), og fallback-udvælgelsen (flest
+  // forhandlere) ville så kun ske blandt et vilkårligt udsnit.
+  const lowestPrices = await fetchAll(
+    supabase,
+    "product_lowest_prices",
+    "product_id, lowest_price, retailer_count",
+    "product_id",
+  );
 
   const lowestByProductId = new Map(
-    (lowestPrices ?? []).map((row) => [row.product_id, row]),
+    lowestPrices.map((row) => [row.product_id, row]),
   );
 
   let productId: string | null = null;
   let lowestPrice = 0;
   let editorialLine = "";
 
-  // Det bedste prisfald tæller kun hvis produktet stadig har en aktuel
-  // pris et sted (kan være udsolgt alle steder siden faldet blev målt).
-  const dropCandidate = (drops ?? []).find((drop) =>
-    lowestByProductId.has(drop.product_id),
-  );
+  // Prisfald er allerede sorteret faldende, så vi kan paginere og stoppe
+  // ved den første kandidat der stadig har en aktuel pris (kan være
+  // udsolgt alle steder siden faldet blev målt). Uden paginering kunne
+  // det reelt bedste fald ligge over 1.000-række-loftet og mises.
+  const PAGE = 1000; // præcis under serverens db-max-rows loft
+  let dropCandidate:
+    | { product_id: string | null; best_price_drop_pct: number | null }
+    | null = null;
+  for (let from = 0; !dropCandidate; from += PAGE) {
+    const { data: drops, error: dropsError } = await supabase
+      .from("product_price_drops")
+      .select("product_id, best_price_drop_pct")
+      .gt("best_price_drop_pct", 0)
+      .order("best_price_drop_pct", { ascending: false })
+      .range(from, from + PAGE - 1);
+    if (dropsError) throw dropsError;
+    const rows = drops ?? [];
+    dropCandidate =
+      rows.find(
+        (drop) =>
+          drop.product_id !== null &&
+          lowestByProductId.has(drop.product_id),
+      ) ?? null;
+    if (rows.length < PAGE) break; // sidste side — ikke flere rækker
+  }
 
-  if (dropCandidate) {
+  if (dropCandidate?.product_id) {
     const lowest = lowestByProductId.get(dropCandidate.product_id)!;
     productId = dropCandidate.product_id;
     lowestPrice = lowest.lowest_price ?? 0;
@@ -276,19 +295,26 @@ export async function getProductDetail(
 
   const linkIds = (links ?? []).map((link) => link.id);
 
-  const [{ data: latestPrices }, { data: priceHistoryRows }] =
-    await Promise.all([
-      linkIds.length
-        ? supabase.from("latest_prices").select("*").in("link_id", linkIds)
-        : Promise.resolve({ data: [] as never[] }),
-      linkIds.length
-        ? supabase
-            .from("prices")
-            .select("link_id, price, scraped_at")
-            .in("link_id", linkIds)
-            .order("scraped_at", { ascending: true })
-        : Promise.resolve({ data: [] as never[] }),
-    ]);
+  const [
+    { data: latestPrices, error: latestError },
+    { data: priceHistoryRows, error: historyError },
+  ] = await Promise.all([
+    linkIds.length
+      ? supabase.from("latest_prices").select("*").in("link_id", linkIds)
+      : Promise.resolve({ data: [] as never[], error: null }),
+    linkIds.length
+      ? supabase
+          .from("prices")
+          .select("link_id, price, scraped_at")
+          .in("link_id", linkIds)
+          .order("scraped_at", { ascending: true })
+      : Promise.resolve({ data: [] as never[], error: null }),
+  ]);
+
+  // Kast ved databasefejl — ellers viser en midlertidig fejl sig som
+  // "udsolgt alle steder" eller en tom prisgraf i stedet for en fejl.
+  if (latestError) throw latestError;
+  if (historyError) throw historyError;
 
   const latestByLinkId = new Map(
     (latestPrices ?? []).map((row) => [row.link_id, row]),
