@@ -2,24 +2,22 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Produktbilleder kommer kun fra disse domæner (udtrukket af
-    // import-SQL-filerne pr. 2026-11-30). Ved ny butik: tilføj domænet
-    // her ELLER lad bild-URL håndteres af next/image-unoptimized.
-    // NB: Rombo = Shopify CDN, Whiskyeksperten = Cloudfront,
-    // Vin Med Mere = sfstatic.io, Føtex = Salling Group assets.
+    // Produktbilleder kommer kun fra disse domæner — den KOMPLETTE liste
+    // er verificeret mod levende database (Supabase, 2026-11-30):
+    // SELECT split_part(split_part(image_url,'//',2),'/',1), COUNT(*) ...
+    // NB: whisky.dk og rombo/spitus importeredes med "tidligere filer",
+    // som ikke ligger i scripts/import/ — udled aldrig listen derfra igen.
+    // Ved ny butik: tilføj domænet her ELLER undlad billede.
     remotePatterns: [
+      { protocol: "https", hostname: "www.whisky.dk" },
       { protocol: "https", hostname: "www.uhrskov-vine.dk" },
+      { protocol: "https", hostname: "d2yq4iactkdrix.cloudfront.net" },
+      { protocol: "https", hostname: "cdn.shopify.com" },
       { protocol: "https", hostname: "www.juuls.dk" },
       { protocol: "https", hostname: "spitus.dk" },
-      { protocol: "https", hostname: "www.whiskyeksperten.dk" },
-      { protocol: "https", hostname: "d2yq4iactkdrix.cloudfront.net" },
-      { protocol: "https", hostname: "rombo.dk" },
-      { protocol: "https", hostname: "cdn.shopify.com" },
       { protocol: "https", hostname: "www.kokkensvinhus.dk" },
-      { protocol: "https", hostname: "www.hjhansen-vin.dk" },
-      { protocol: "https", hostname: "www.foetex.dk" },
+      { protocol: "https", hostname: "mediacache.hjhansen-vin.dk" },
       { protocol: "https", hostname: "digitalassets.sallinggroup.com" },
-      { protocol: "https", hostname: "vinmedmere.dk" },
       { protocol: "https", hostname: "shop14539.sfstatic.io" },
     ],
     // AVIF først (mindste filer, bred browserunderstøttelse), WebP som fallback.
