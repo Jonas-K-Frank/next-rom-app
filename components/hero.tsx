@@ -20,7 +20,7 @@ export function Hero({ stats }: { stats: CatalogStats }) {
                 tilbage uden at tjekke med Jonas. */}
             {/* block er VIGTIGT: uden den er <a> inline, og margin-top
                 ignoreres (deraf den tidligere "forskudte" luft). */}
-            <Link href="/" className="brand block mt-6 mb-4 text-5xl font-bold tracking-tight leading-none sm:text-[64px]" style={{ fontFamily: '"Fredericka the Great", serif' }}>Romkataloget</Link>
+            <Link href="/" className="brand block mt-6 mb-4 text-5xl font-bold tracking-tight leading-none sm:text-[64px]" style={{ fontFamily: "var(--font-fredericka)" }}>Romkataloget</Link>
             <h1 className="mt-12 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-4xl">
              Din genvej til den perfekte flaske rom
             </h1>
