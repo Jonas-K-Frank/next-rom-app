@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, JetBrains_Mono, Fredericka_the_Great } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,13 +14,14 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin", "latin-ext"],
 });
 
-// Decorativ brand-font ("Romkataloget" i hero'en). next/font subsetter
-// og self-hoster den ved build - ca. 90% mindre end Google Fonts-linket,
-// som den erstatter (og fjerner den render-blocking CSS-request).
-const fredericka = Fredericka_the_Great({
+// Decorativ brand-font ("Romkataloget" i hero'en). Manuelt subsettet med
+// fonttools til KUN de anvendte tegn: 203 KB (Google Fonts latin-subset)
+// -> 30 KB (app/fonts/fredericka.woff2). Se projekt-loggen 2026-12-06.
+const fredericka = localFont({
+  src: "./fonts/fredericka.woff2",
   variable: "--font-fredericka",
-  subsets: ["latin"],
   weight: "400",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
