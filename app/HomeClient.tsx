@@ -10,17 +10,27 @@ import type { ProductListItem, MonthlyFind, CatalogStats } from "@/lib/data/prod
 const PAGE_SIZE = 48;
 
 export default function Home({
-  initialProducts,
   monthlyFind,
   catalogStats,
 }: {
-  initialProducts: ProductListItem[];
   monthlyFind: MonthlyFind | null;
   catalogStats: CatalogStats;
 }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [products, setProducts] = useState<ProductListItem[] | null>(null);
   const pendingScroll = useRef<number | null>(null);
+
+  // Hent kataloget i baggrunden efter første rendering, så HTML-dokumentet
+  // kan holdes lille. Søgning aktiveres, når kataloget er ankommet.
+  useEffect(() => {
+    fetch("/api/katalog")
+      .then((res) => res.json() as Promise<ProductListItem[]>)
+      .then((data) => setProducts(data))
+      .catch(() => {
+        // Fallback: ingen katalog - fejlbesked vises i stedet for grid
+      });
+  }, []);
 
   // Spejl af aktuel tilstand - opdateres ved HVERT render (ikke i effekter),
   // så alle gemninger altid ser de nyeste værdier.
@@ -146,7 +156,10 @@ export default function Home({
     setVisibleCount(PAGE_SIZE);
   };
 
-  const filteredProducts = initialProducts.filter((product) => {
+  const allProducts = products ?? [];
+  const catalogLoaded = products !== null;
+
+  const filteredProducts = allProducts.filter((product) => {
     const query = searchQuery.toLowerCase();
     return (
       product.name.toLowerCase().includes(query) ||
@@ -155,11 +168,11 @@ export default function Home({
     );
   });
 
-  const displayedProducts = (searchQuery ? filteredProducts : initialProducts).slice(
+  const displayedProducts = (searchQuery ? filteredProducts : allProducts).slice(
     0,
     visibleCount,
   );
-  const totalMatching = searchQuery ? filteredProducts.length : initialProducts.length;
+  const totalMatching = searchQuery ? filteredProducts.length : allProducts.length;
   const remaining = totalMatching - displayedProducts.length;
 
   return (
@@ -178,11 +191,21 @@ export default function Home({
           {monthlyFind && <MonthlyFindModule find={monthlyFind} stats={catalogStats} />}
         </div>
 
-        {displayedProducts.length === 0 ? (
+        {!catalogLoaded ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Indlæser kataloget">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="rounded-[2px] border-2 border-dashed border-muted-foreground/30 bg-muted/40 p-4 animate-pulse">
+                <div className="mx-auto h-32 w-24 bg-muted-foreground/10" />
+                <div className="mt-3 h-4 w-3/4 bg-muted-foreground/10" />
+                <div className="mt-2 h-4 w-1/3 bg-muted-foreground/10" />
+              </div>
+            ))}
+          </div>
+        ) : displayedProducts.length === 0 ? (
           <p className="text-muted-foreground text-sm py-4">
             {searchQuery
               ? `Ingen produkter fundet for "${searchQuery}"`
-              : "Ingen produkter endnu. Tilføj produkter og forhandler-links via Supabase Table Editor for at komme i gang."}
+              : "Kataloget kunne ikke indlæses. Prøv at genindlæse siden."}
           </p>
         ) : (
           <>

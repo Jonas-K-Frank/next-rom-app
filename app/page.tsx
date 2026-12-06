@@ -1,8 +1,4 @@
-import {
-  getCatalogStats,
-  getProductListWithLowestPrice,
-  getMonthlyFind,
-} from "@/lib/data/products";
+import { getCatalogStats, getMonthlyFind } from "@/lib/data/products";
 import HomeClient from "./HomeClient";
 
 // Priser opdateres månedligt → cach siden i 1 time (ISR).
@@ -10,15 +6,15 @@ import HomeClient from "./HomeClient";
 export const revalidate = 3600;
 
 export default async function Home() {
-  const [products, monthlyFind, catalogStats] = await Promise.all([
-    getProductListWithLowestPrice(),
+  // Produkt-kataloget hentes NU af browseren via /api/katalog efter første
+  // rendering, så HTML-dokumentet forbliver lille (~50 KB i stedet for 1,4 MB).
+  const [monthlyFind, catalogStats] = await Promise.all([
     getMonthlyFind(),
     getCatalogStats(),
   ]);
 
   return (
     <HomeClient
-      initialProducts={products}
       monthlyFind={monthlyFind}
       catalogStats={catalogStats}
     />
