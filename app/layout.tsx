@@ -42,7 +42,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="da"
       className={`${inter.variable} ${jetbrainsMono.variable} ${fredericka.variable} h-full antialiased`}
     >
-      <head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {/* GA4 direkte (G-NXYKD7P91T) — uden GTM-mellemmand.
             GTM-containeren (GTM-MVMZWDCW) var kun brugt til GA4 og er
