@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "mediacache.hjhansen-vin.dk" },
       { protocol: "https", hostname: "digitalassets.sallinggroup.com" },
       { protocol: "https", hostname: "shop14539.sfstatic.io" },
+      // 2026-12-06: 2010 Vin & Velsmag (35 billeder, verificeret mod levende DB
+      // via split_part-query — levereglen: ALDRIG udledt fra filer)
+      { protocol: "https", hostname: "www.vinogvelsmag.dk" },
+      // 2026-12-06: Barlife (197 billeder på www.barlife.dk/media/...)
+      { protocol: "https", hostname: "www.barlife.dk" },
     ],
     // AVIF først (mindste filer, bred browserunderstøttelse), WebP som fallback.
     formats: ["image/avif", "image/webp"],

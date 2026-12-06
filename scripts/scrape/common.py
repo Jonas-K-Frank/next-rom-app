@@ -13,7 +13,16 @@ Vigtige regler (fra vidensbasen):
 """
 
 import re
+import sys
 from datetime import datetime
+
+# 'str | None'-syntaks kræver Python 3.10+ — giv en klar fejl i stedet for
+# kryptisk "unsupported operand type(s) for |" fra system-python3.8 på Mac.
+if sys.version_info < (3, 10):
+    raise SystemExit(
+        f"FEJL: Disse scrapere kræver Python 3.10+ (du kører {sys.version.split()[0]}). "
+        "Brug Homebrew-Pythonen, fx: python3.11 scripts/scrape/<shop>.py"
+    )
 
 FORBIDDEN_URL_PARTS = ("/opskrift/", "/cocktail/")
 
