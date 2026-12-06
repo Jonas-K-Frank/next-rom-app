@@ -1,6 +1,6 @@
 -- Føtex import (staging) - 35 rom
 -- Genereret af scripts/scrape/ - scraped_at 2026-12-05
--- Koer: 1) hele denne fil, 2) SELECT * FROM import_shop('Føtex', 'https://foetex.dk', 'stg_foetex_dk', 'Rom');
+-- Koer: 1) hele denne fil, 2) SELECT * FROM import_shop('Foetex', 'https://www.foetex.dk', 'stg_foetex_dk', 'Rom');
 -- GTIN tilgængelig for 35/35 (til fremtidig stregkode-matchning). ABV tilføjet til navn ved kollisioner.
 
 CREATE TABLE IF NOT EXISTS stg_foetex_dk (
@@ -55,7 +55,7 @@ INSERT INTO stg_foetex_dk (name, url, price_dkk, in_stock, volume_cl, abv, image
 INSERT INTO stg_foetex_dk (name, url, price_dkk, in_stock, volume_cl, abv, image_url, description, scraped_at) VALUES ('Ron Zacapa Gylden rom 25 år Gran Reserva Especial', 'https://foetex.dk/produkter/gylden-rom-25-aar-gran-reserva-especial/200147330/', 699.0, FALSE, 70.0, 40.0, 'https://digitalassets.sallinggroup.com/image/upload/e_trim/b_white,c_pad,e_sharpen:80,f_auto,q_auto,w_464,h_464/1bfff0d2-cc2d-4b0d-9bde-dbb14bbec232', NULL, TIMESTAMPTZ '2026-12-05 12:00:00+00');
 INSERT INTO stg_foetex_dk (name, url, price_dkk, in_stock, volume_cl, abv, image_url, description, scraped_at) VALUES ('Bacardi Gylden rom 8 år Reserva', 'https://foetex.dk/produkter/gylden-rom-8-aar-reserva/100533674/', 270.0, FALSE, 70.0, 40.0, 'https://digitalassets.sallinggroup.com/image/upload/e_trim/b_white,c_pad,e_sharpen:80,f_auto,q_auto,w_464,h_464/c6c3264c9bacc9bec63ece40046e2380', NULL, TIMESTAMPTZ '2026-12-05 12:00:00+00');
 
-SELECT * FROM import_shop('Føtex', 'https://foetex.dk', 'stg_foetex_dk', 'Rom');
+SELECT * FROM import_shop('Foetex', 'https://www.foetex.dk', 'stg_foetex_dk', 'Rom');
 
 -- Kontrolquery (kør efter import):
 SELECT

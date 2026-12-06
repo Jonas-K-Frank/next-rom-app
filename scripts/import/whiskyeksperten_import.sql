@@ -1,6 +1,6 @@
 -- Whiskyeksperten import (staging) - 506 rom
 -- Genereret af scripts/scrape/ - scraped_at 2026-12-05
--- Koer: 1) hele denne fil, 2) SELECT * FROM import_shop('Whiskyeksperten', 'https://whiskyeksperten.dk', 'stg_whiskyeksperten_dk', 'Rom');
+-- Koer: 1) hele denne fil, 2) SELECT * FROM import_shop('Whiskyeksperten', 'https://www.whiskyeksperten.dk', 'stg_whiskyeksperten_dk', 'Rom');
 
 CREATE TABLE IF NOT EXISTS stg_whiskyeksperten_dk (
     name TEXT,
@@ -525,7 +525,7 @@ INSERT INTO stg_whiskyeksperten_dk (name, url, price_dkk, in_stock, volume_cl, a
 INSERT INTO stg_whiskyeksperten_dk (name, url, price_dkk, in_stock, volume_cl, abv, image_url, description, scraped_at) VALUES ('The Real McCoy 5 År', 'https://whiskyeksperten.dk/the-real-mccoy-5-aar-rom.html', 319.0, FALSE, 70.0, 40.0, 'https://d2yq4iactkdrix.cloudfront.net/image/50458-medium-1584665998/the-real-mccoy-5-aar-rom.jpg', NULL, TIMESTAMPTZ '2026-12-05 12:00:00+00');
 INSERT INTO stg_whiskyeksperten_dk (name, url, price_dkk, in_stock, volume_cl, abv, image_url, description, scraped_at) VALUES ('Worthy Park 109 (1 Liter)', 'https://whiskyeksperten.dk/worthy-park-109-rom-1-liter.html', 319.0, FALSE, 100.0, 54.5, 'https://d2yq4iactkdrix.cloudfront.net/image/61128-medium-1639850497/worthy-park-109-rom-1-liter.jpg', NULL, TIMESTAMPTZ '2026-12-05 12:00:00+00');
 
-SELECT * FROM import_shop('Whiskyeksperten', 'https://whiskyeksperten.dk', 'stg_whiskyeksperten_dk', 'Rom');
+SELECT * FROM import_shop('Whiskyeksperten', 'https://www.whiskyeksperten.dk', 'stg_whiskyeksperten_dk', 'Rom');
 
 -- Kontrolquery (kør efter import):
 SELECT
