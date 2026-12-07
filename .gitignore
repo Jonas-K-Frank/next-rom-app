@@ -53,3 +53,4 @@ scripts/generation_report.txt
 
 # Supabase CLI's lokale cache
 supabase/.temp/
+scripts/import/recon/

@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "www.vinogvelsmag.dk" },
       // 2026-12-06: Barlife (197 billeder på www.barlife.dk/media/...)
       { protocol: "https", hostname: "www.barlife.dk" },
+      // 2026-12-07: Andrup Vin (OSearch-API leverer res.cloudinary.com/dztkmcazb/...)
+      { protocol: "https", hostname: "res.cloudinary.com" },
     ],
     // AVIF først (mindste filer, bred browserunderstøttelse), WebP som fallback.
     formats: ["image/avif", "image/webp"],
