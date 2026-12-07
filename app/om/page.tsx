@@ -125,9 +125,7 @@ export default async function AboutPage() {
             <h2 className="text-xl font-semibold">Sig hej!</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Har du spørgsmål, har du spottet en flaske, vi mangler, eller
-              ser en pris forkert ud? Så skriv endelig. Min kontaktformular
-              er under opbygning, indtil da kan du fange mig i en af
-              butikkerne med et spørgsmål.
+              ser en pris forkert ud? Så skriv endelig. 
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2" aria-hidden="true">
               <input
