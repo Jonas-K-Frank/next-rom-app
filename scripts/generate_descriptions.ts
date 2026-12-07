@@ -48,7 +48,7 @@ console.log(`Running in ${regenerateAll ? 'REGENERATE ALL' : rerunFailed ? 'RE-R
 
 // Mistral API settings
 const MISTRAL_MODEL = "mistral-small-latest";
-const MISTRAL_TEMPERATURE = 0.3;
+const MISTRAL_TEMPERATURE = 0.7;
 const MISTRAL_MAX_TOKENS = 500;
 const MAX_RETRIES_429 = 5;
 
@@ -158,7 +158,9 @@ function checkLength(text: string): [boolean, string] {
 function extractNumbers(text: string): number[] {
     // Match numbers with decimal points or commas, and integers
     // Examples: 40, 40.5, 40,5, 70, 700
-    const numberRegex = /\b\d+(?:[.,]\d+)?\b/g;
+    // Lookbehind/lookahead kun mod andre CIFRE, så "175th" -> 175 matches
+    // (ordbaseret \b fejlede mellem tal og suffiks som "th"/"års")
+    const numberRegex = /(?<!\d)\d+(?:[.,]\d+)?(?!\d)/g;
     const matches = text.match(numberRegex);
     if (!matches) return [];
     
@@ -225,6 +227,29 @@ function checkCopyRights(text: string, sources: string[], productName?: string):
         return [true, ""];
     }
     
+    // Egennavns-ordforråd høstet fra kildernes RÅ tekst: ord der optræder
+    // med stort begyndelsesbogstav MIDT i en sætning (efter lille bogstav,
+    // komma el.l.) — lande, regioner, destillerier, fadtyper, personnavne.
+    // Sekvenser der mest består af den slags fakta-navne kan ikke parafraseres
+    // uden at lyve, så de er undtaget fra COPY-tjekket.
+    const properNounSet = new Set<string>();
+    for (const source of sources) {
+        const properMatches = source.matchAll(/(?<=[a-zæøåéèáàíóúü,;:] )[A-ZÆØÅ][\wæøåéèáàíóúü-]*/g);
+        for (const m of properMatches) {
+            properNounSet.add(m[0].toLowerCase());
+        }
+    }
+    const properWordCount = (sequence: string): number => {
+        // Tekniske destilleri-termer er ligeså uundgåelige som egennavne:
+        // "pot stills kolonner og batch kettle" er en faktakæde, ikke plagiat
+        const technicalTerms = new Set([
+            'pot', 'stills', 'potstills', 'kettle', 'coffey', 'kolonner',
+            'column', 'batch', 'solera', 'agricole', 'chartered', 'mark'
+        ]);
+        return sequence.split(' ')
+            .filter(w => properNounSet.has(w) || technicalTerms.has(w)).length;
+    };
+
     // Check against all sources (also exclude product name sequences from source sequences)
     for (const source of sources) {
         const sourceWords = normalize(source);
@@ -245,6 +270,12 @@ function checkCopyRights(text: string, sources: string[], productName?: string):
             }
             
             if (!containsProductName && textSequences.has(sequence)) {
+                // Egennavns-undtagelse: sekvenser med >= 3 af 6 ord fra
+                // fakta-navneordforrådet (lande, destillerier, personnavne)
+                // er uundgåelige fakte, ikke plagiat — lad dem passere.
+                if (properWordCount(sequence) >= 3) {
+                    continue;
+                }
                 return [false, `COPY (found 6-word sequence: "${sequence}" in source)`];
             }
         }
