@@ -19,6 +19,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${SITE}/om`,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    },
     ...products.map((product) => ({
       url: `${SITE}/produkt/${product.slug}`,
       changeFrequency: "monthly" as const,

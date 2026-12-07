@@ -71,17 +71,28 @@ def table_rows(body_html: str | None) -> dict[str, str]:
 
 
 def spec_volume_abv(title: str, body_html: str | None) -> tuple[float | None, float | None]:
-    """Volumen/ABV fra body_html-tabel; fallback til title-tekst."""
+    """Volumen/ABV fra titlen FØRST, derefter body_html-tabel.
+
+    2026-12-07: Butikkens spec-tabel siger '70 cl' på tværs af variant-sider
+    (35cl/5cl/450cl fik alle volumen 70!), så titlen — der bærer den reelle
+    variant-størrelse — skal have forrang. Tabellen er kun fallback."""
+    volume_cl = to_volume_cl(title)
+
+    if volume_cl is None:
+        spec = table_rows(body_html or "")
+        for key, val in spec.items():
+            if key in ("volumen", "volume", "indhold", "størrelse", "stoerrelse"):
+                volume_cl = to_volume_cl(val)
+                break
+
+    if volume_cl is None:
+        volume_cl = to_volume_cl(strip_tags(body_html) or None)
+
     specs = table_rows(body_html)
-    volume_cl = None
     abv = None
     for key, val in specs.items():
-        if volume_cl is None and key in ("volumen", "volume", "indhold", "størrelse", "stoerrelse"):
-            volume_cl = to_volume_cl(val)
         if abv is None and key in ("alkohol", "alkoholprocent", "abv", "styrke"):
             abv = to_abv(val)
-    if volume_cl is None:
-        volume_cl = to_volume_cl(strip_tags(body_html) or None) or to_volume_cl(title)
     if abv is None:
         abv = to_abv(strip_tags(body_html) or None) or to_abv(title)
     return volume_cl, abv

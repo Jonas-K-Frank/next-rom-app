@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import type { MouseEvent } from "react";
+import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { MonthlyFindModule } from "@/components/monthly-find";
 import { Hero } from "@/components/hero";
@@ -230,6 +231,13 @@ export default function Home({
             )}
           </>
         )}
+
+        {/* Diskret footer: link til Om-siden (troværdighed, f.eks. for søgemaskiner og nysgerrige besøgende). */}
+        <footer className="mt-16 border-t border-muted-foreground/20 pt-6 text-center">
+          <Link href="/om" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+            Om Romkataloget
+          </Link>
+        </footer>
       </div>
     </main>
   );

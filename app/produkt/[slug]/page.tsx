@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { BackButton } from "./back-button";
+import { BackButton } from "@/components/back-button";
 import { notFound } from "next/navigation";
 import { getProductDetail } from "@/lib/data/products";
 import { cleanDisplayName } from "@/lib/utils";

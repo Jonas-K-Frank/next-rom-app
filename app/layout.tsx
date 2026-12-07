@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const inter = Inter({
@@ -61,6 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             gtag('config', 'G-NXYKD7P91T');
           `}
         </Script>
+        {/* Slank topmenu (brand + navigation) — fælles for alle sider.
+            Ikke sticky: forsiden har allerede en sticky søgebar. */}
+        <SiteHeader />
         {children}
       </body>
     </html>

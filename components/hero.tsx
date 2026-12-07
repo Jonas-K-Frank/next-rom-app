@@ -8,7 +8,7 @@ export function Hero({ stats }: { stats: CatalogStats }) {
       <div className="mx-auto max-w-5xl px-4">
         <div className="grid gap-8 sm:grid-cols-2">
           <div>
-            <span className="block text-xs font-semibold tracking-wide uppercase text-amber-600">
+            <span className="block text-sm font-semibold tracking-wide uppercase text-amber-600">
               Vi har gjort det let for dig at finde din næste rom
             </span>
             {/* NB: Texten må ikke overstige ~64px: "Romkataloget" er ét ord,
