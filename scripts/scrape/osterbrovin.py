@@ -109,7 +109,11 @@ def main() -> None:
     session = requests.Session()
     rows = []
     seen_handles: set[str] = set()
-    for coll in COLLECTIONS:
+    for ci, coll in enumerate(COLLECTIONS):
+        # Høflighedspause mellem kollektioner: Shopify IP-throttle slår
+        # typisk til efter de første 1-2 requests — 10 s gør en forskel.
+        if ci > 0:
+            time.sleep(10)
         page = 1
         while True:
             url = f"{BASE}/collections/{coll}/products.json?page={page}&limit={PAGE_LIMIT}"
@@ -119,15 +123,17 @@ def main() -> None:
             # 45 kom på én side med limit=250), så katalog-slut-429 opstår aldrig;
             # ethvert 429 her er derfor throttle -> lang backoff + retry.
             products = None
-            for attempt in range(1, 4):
+            # 5 forsøg: Shopify IP-throttle kan vare minutter — hvis vi
+            # allerede er i gang, er en enkelt længere pause ofte nok.
+            for attempt in range(1, 6):
                 r = session.get(url, headers=HEADERS, timeout=30)
                 if r.status_code != 429:
                     break
-                wait = 30 * attempt
-                print(f"  {coll} side {page}: 429 throttle — venter {wait} s (forsøg {attempt}/3)")
+                wait = 45 * attempt
+                print(f"  {coll} side {page}: 429 throttle — venter {wait} s (forsøg {attempt}/5)")
                 time.sleep(wait)
             else:
-                print(f"  {coll}: fortsat throttlet efter 3 forsøg — springer kollektionen over (kør scriptet igen om lidt)")
+                print(f"  {coll}: fortsat throttlet efter 5 forsøg — springer kollektionen over (kør scriptet igen om lidt)")
                 break  # ud af while -> næste kollektion (continue ville loope samme side!)
             r.raise_for_status()
             try:
