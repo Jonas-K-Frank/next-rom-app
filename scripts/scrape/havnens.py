@@ -88,10 +88,25 @@ def main() -> None:
             print(f"  ! {row['url']}: {e} — beholder katalog-data")
             enriched.append(row)
             continue
-        m_h1 = re.search(r"<h1[^>]*>\s*(?:<[^>]+>\s*)*([^<]+?)\s*(?:<[^>]+>\s*)*</h1>", pdp_html)
-        if m_h1 and m_h1.group(1).strip():
-            row["name"] = m_h1.group(1).strip()
-        m_img = re.search(r'<meta[^>]*property="og:image"[^>]*content="([^"]+)"', pdp_html)
+        # H1 kan indeholde vilkårlig nested markup — fang hele blokken
+        # og strip tags bagefter (den gamle strikse regex missede 31
+        # sider, hvorefter katalog-titlens SEO-beskrivelser med \n\n
+        # og alt-tekst-blokke blev stående som produktnavne!).
+        m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", pdp_html, re.DOTALL)
+        if m_h1:
+            h1_clean = re.sub(r"<[^>]+>", " ", m_h1.group(1))
+            h1_clean = re.sub(r"\s+", " ", h1_clean).strip()
+            if h1_clean:
+                row["name"] = h1_clean
+        # og:image: attributter kan have linjeskift imellem (Uhrskov-
+        # fælden) — brug \s+ og tillad begge attr-ordener.
+        m_img = re.search(
+            r'<meta[^>]*property\s*=\s*"og:image"[^>]*content\s*=\s*"([^"]+)"', pdp_html
+        ) or re.search(
+            r'<meta[^>]*content\s*=\s*"([^"]+)"[^>]*property\s*=\s*"og:image"', pdp_html
+        ) or re.search(
+            r'<meta\s+property\s*=\s*"og:image"\s+content\s*=\s*"([^"]+)"', pdp_html, re.DOTALL
+        )
         if m_img:
             row["image_url"] = m_img.group(1)
         m_desc = re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"', pdp_html)
