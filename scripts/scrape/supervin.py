@@ -105,6 +105,10 @@ def main() -> None:
         pricings = ((h.get("price_table") or {}).get("pricings") or [])
         price = pricings[0].get("inc") if pricings else None
         image = h.get("product_image_large") or h.get("product_image_thumb")
+        # Supervins API leverer relative Magento-stier (/media/catalog/...).
+        # Sæt altid domæne foran, så image_url altid er absolut.
+        if isinstance(image, str) and image.startswith("/"):
+            image = "https://www.supervin.dk" + image
         rows.append({
             "name": (name or "").strip(),
             "url": pattern.format(base=BASE, node_path=h.get("node_path", "")),

@@ -30,6 +30,21 @@ const nextConfig: NextConfig = {
       // Vinkyperen (JSON-LD image + /media/iopt/catalog/...)
       { protocol: "https", hostname: "www.fotoagent.dk" },
       { protocol: "https", hostname: "vinkyperen.dk" },
+      // 2026-12-12: Etape 2 resten — verificeret mod levende DB (split_part-query):
+      // Kjær & Sommerfeldt (cdn), Havnens Vin, LG Whisky, Silkevin (shop83220)
+      // og Vinen og Co (shop74563).
+      { protocol: "https", hostname: "cdn.kjaersommerfeldt.dk" },
+      { protocol: "https", hostname: "havnens-vin.dk" },
+      { protocol: "https", hostname: "lgwhisky.dk" },
+      { protocol: "https", hostname: "shop83220.sfstatic.io" },
+      { protocol: "https", hostname: "shop74563.sfstatic.io" },
+      // 2026-12-12: Supervin (Magento-API leverer relative /media/-stier;
+      // domæne sat på via UPDATE i Supabase, verificeret mod scraper supervin.py)
+      { protocol: "https", hostname: "www.supervin.dk" },
+      { protocol: "https", hostname: "supervin.dk" },
+      // 2026-12-12: Rombo.dk (Patridom XO Cask) — Rombo er skiftet Magento→Shopify,
+      // billeder serveres fra rombo.dk/cdn/shop/files/...
+      { protocol: "https", hostname: "rombo.dk" },
     ],
     // AVIF først (mindste filer, bred browserunderstøttelse), WebP som fallback.
     formats: ["image/avif", "image/webp"],
