@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "www.barlife.dk" },
       // 2026-12-07: Andrup Vin (OSearch-API leverer res.cloudinary.com/dztkmcazb/...)
       { protocol: "https", hostname: "res.cloudinary.com" },
+      // 2026-12-12: Etape 2 — Holte Vinlager (item-kort data-srcset) og
+      // Vinkyperen (JSON-LD image + /media/iopt/catalog/...)
+      { protocol: "https", hostname: "www.fotoagent.dk" },
+      { protocol: "https", hostname: "vinkyperen.dk" },
     ],
     // AVIF først (mindste filer, bred browserunderstøttelse), WebP som fallback.
     formats: ["image/avif", "image/webp"],

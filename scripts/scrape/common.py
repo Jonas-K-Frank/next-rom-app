@@ -26,6 +26,28 @@ if sys.version_info < (3, 10):
 
 FORBIDDEN_URL_PARTS = ("/opskrift/", "/cocktail/")
 
+# Multi-flaske-udelukkelse (Jonas' afgørelse 2026-12-07, Barlife-runden, udvidet
+# 2026-12-12 efter rydning af 24 dovende kalender-/smagekasse-links i DB):
+# kalendere, smagekasser og X-pak-flasker er ikke enkeltflasker.
+# NB: gaveæske m/ 2 glas ER tilladt (Don Papa/Planteray/Brugal-aftalen) —
+# filtrér KUN på antal-flasker-mønstret, ikke 'gaveæske' alene.
+EXCLUDE_NAME = re.compile(
+    r"julekalender|adventskalender|romjulekalender|christmas calendar"
+    r"|smagekasse|gavekort"
+    r"|[a-z0-9]\s*x\s*\d+\s*(cl|ml)\b",  # '6x10cl', '24 stk x 2cl', '3x20cl'
+    re.I,
+)
+
+
+def filter_multi_bottle(rows: list[dict]) -> list[dict]:
+    """Fjern multi-flaske-rækker (kalendere, smagekasser, x-pak) og log dem."""
+    kept, dropped = [], []
+    for r in rows:
+        (dropped if EXCLUDE_NAME.search(r.get("name") or "") else kept).append(r)
+    for r in dropped:
+        print(f"  Ekskluderet (multi-flaske/gavekort): {r.get('name')}")
+    return kept
+
 
 def is_product_url(url: str) -> bool:
     """False hvis URL peger på opskrifts-/cocktailsider (ikke produkter)."""
@@ -163,6 +185,9 @@ def write_import_sql(
 ) -> str:
     """Skriver færdig import-SQL: CREATE IF NOT EXISTS, TRUNCATE, INSERTs,
     import_shop-kald og kontrolquery. Returnerer sti + kontrolinfo."""
+    # 2026-12-12: multi-flaske-filter for ALLE butikker (centraliseret her,
+    # så gamle scrapere som spitus/whiskydk/rombo også er dækket).
+    rows = filter_multi_bottle(rows)
     now = datetime.now().strftime("%Y-%m-%d")
     ts = f"{now}"
     lines = []
