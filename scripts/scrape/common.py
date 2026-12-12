@@ -33,7 +33,8 @@ FORBIDDEN_URL_PARTS = ("/opskrift/", "/cocktail/")
 # filtrér KUN på antal-flasker-mønstret, ikke 'gaveæske' alene.
 EXCLUDE_NAME = re.compile(
     r"julekalender|adventskalender|romjulekalender|christmas calendar"
-    r"|smagekasse|gavekort"
+    r"|smagekasse|gavekort|alkoholfri"
+    r"|likør|liqueur|single malt whisky"
     r"|[a-z0-9]\s*x\s*\d+\s*(cl|ml)\b",  # '6x10cl', '24 stk x 2cl', '3x20cl'
     re.I,
 )
