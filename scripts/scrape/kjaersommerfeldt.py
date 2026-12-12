@@ -103,6 +103,21 @@ def main() -> None:
             images = p.get("image") or []
             image = images[0] if images and isinstance(images[0], str) else None
             name = p["name"].strip()
+            # NB: Kj&S's JSON-LD "name" er OFTE uden brand ("12 YO Rum",
+            # "Anejo 3 YO Rum") — brandet står kun i URL-sluggen. Byg
+            # derfor det fulde navn fra sluggen: /rom/el-dorado-12-yo-rum/
+            # → "El Dorado 12 YO Rum". Volumen/ABV parses stadig fra
+            # navnet (sluggen indeholder dem, når butikken har dem).
+            m_slug = re.search(r"/rom/([^/]+)/p-\d+", p_url)
+            if m_slug:
+                slug_name = m_slug.group(1).replace("-", " ")
+                slug_name = re.sub(r"\byo\b", "YO", slug_name, flags=re.IGNORECASE)
+                slug_name = " ".join(
+                    w if w.isupper() or not w[:1].isalpha() else w[:1].upper() + w[1:]
+                    for w in slug_name.split()
+                )
+                if slug_name.lower() != name.lower() and len(slug_name) > len(name):
+                    name = slug_name
             rows.append({
                 "name": name,
                 "url": p_url,
