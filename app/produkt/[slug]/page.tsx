@@ -15,9 +15,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+// Decimal-formatter: "kr." tilføjes eksplicit i JSX, så vi ikke får
+// "433,00 kr. kr." (Intl currency-style skriver selv "kr." på da-DK).
 const priceFormatter = new Intl.NumberFormat("da-DK", {
-  style: "currency",
-  currency: "DKK",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
 });
 
 // Priser/prishistorik opdateres månedligt → cach produktsider i 1 time (ISR)
@@ -259,7 +261,7 @@ export default async function ProductPage({
                       </div>
                     </TableCell>
                     <TableCell className={`font-mono font-medium ${index === 0 ? 'text-pencil-accent' : ''}`}>
-                      {priceFormatter.format(offer.price)}
+                      {priceFormatter.format(offer.price)} kr.
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
                       {offer.scrapedAt
