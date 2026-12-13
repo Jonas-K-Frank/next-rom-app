@@ -109,7 +109,12 @@ export default async function ProductPage({
   const cheapestOffer = offers[0];
   const mostExpensiveOffer = offers[offers.length - 1];
   const hasMultipleOffers = offers.length > 1;
-  const savingsAmount = hasMultipleOffers 
+  // Alle forhandlere der DELER den laveste pris (delt guld på podiet) —
+  // de fremstilles LIGE (ingen sponsorerede placeringer endnu)
+  const cheapestOffers = cheapestOffer
+    ? offers.filter((offer) => offer.price === cheapestOffer.price)
+    : [];
+  const savingsAmount = hasMultipleOffers
     ? (mostExpensiveOffer?.price ?? 0) - (cheapestOffer?.price ?? 0)
     : 0;
   const savingsPercentage = hasMultipleOffers && mostExpensiveOffer?.price && mostExpensiveOffer.price > 0
@@ -222,10 +227,16 @@ export default async function ProductPage({
                 </p>
               )}
             </div>
-            <a href={cheapestOffer.productUrl} target="_blank" rel="nofollow sponsored noopener noreferrer"
-               className="-rotate-1 rounded-[2px] bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-[2px_3px_0_rgba(17,17,17,0.15)] hover:bg-pencil-accent">
-              Køb hos {cheapestOffer.retailerName}
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              {/* Ligeværdige knapper: alle forhandlere med den laveste pris
+                  fremstilles ens — ingen sponsorerede placeringer (endnu). */}
+              {cheapestOffers.map((offer) => (
+                <a key={offer.linkId} href={offer.productUrl} target="_blank" rel="nofollow sponsored noopener noreferrer"
+                   className="-rotate-1 rounded-[2px] bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-[2px_3px_0_rgba(17,17,17,0.15)] hover:bg-pencil-accent">
+                  Køb hos {offer.retailerName}
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       )}
@@ -253,14 +264,14 @@ export default async function ProductPage({
                     <TableCell className="font-medium">
                       <div className="flex items-center gap-2">
                         {offer.retailerName}
-                        {index === 0 && hasMultipleOffers && (
+                        {offer.price === cheapestOffer?.price && hasMultipleOffers && (
                           <span className="ml-2 inline-block -rotate-2 rounded-[3px] border-2 border-pencil-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-[2px] text-pencil-accent">
                             Bedste pris
                           </span>
                         )}
                       </div>
                     </TableCell>
-                    <TableCell className={`font-mono font-medium ${index === 0 ? 'text-pencil-accent' : ''}`}>
+                    <TableCell className={`font-mono font-medium ${offer.price === cheapestOffer?.price ? 'text-pencil-accent' : ''}`}>
                       {priceFormatter.format(offer.price)} kr.
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
@@ -336,7 +347,9 @@ export default async function ProductPage({
       {hasRealDevelopment && (
         <section>
           <h2 className="mb-3 text-xl font-bold">Prisudvikling</h2>
-          <div className="relative rounded-lg bg-card p-6 shadow-[2px_4px_12px_rgba(26,26,24,0.08)]">
+          <div className="relative rounded-lg p-6">
+            {/* NB: ingen bg her — PencilFrames hvide fyld ligger præcis
+                indenfor stregen; en container-baggrund stikker udenfor. */}
             <PencilFrame />
             <div className="relative z-10">
               <PriceChart priceHistory={product.priceHistory} />
