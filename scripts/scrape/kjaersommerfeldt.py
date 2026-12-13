@@ -138,12 +138,100 @@ def main() -> None:
             break
         time.sleep(0.5)
 
+    # ------------------------------------------------------------------
+    # PDP-BERIGELSE (2026-12-13): ItemList mangler volumen/ABV, og navne
+    # mangler ofte brand. PDP'ernes rå HTML har dataene i Nuxt-payload-JSON
+    # (spec-DOM'en hydreres først i browseren):
+    #   - bottleSizeDescription:"70 cl"        -> volumen
+    #   - alcoholPercentage:{value:"40"        -> ABV
+    #   - originCountry:"Dominikanske Republik" -> land
+    #   - JSON-LD @graph: brand.name for DENNE produkts URL
+    # Brand + land går til sidecar-TSV (stage-tabellen har ikke kolonner
+    # til dem) — bruges til reparations-SQL efter import.
+    # ------------------------------------------------------------------
+    print("PDP-berigelse: henter volume/ABV/brand/land fra hver produktside…")
+    sidecar = OUT.parent / "kjaersommerfeldt_pdp_data.tsv"
+    with open(sidecar, "w", encoding="utf-8") as fh:
+        fh.write("url\tbrand\tland\tvolume_cl\tabv\n")
+        for i, r in enumerate(rows, 1):
+            try:
+                pdp_html = get(r["url"], session)
+            except Exception as e:
+                print(f"  ! PDP-fejl {r['url'][:70]}: {e}")
+                fh.write(f"{r['url']}\t\t\t\t\n")
+                time.sleep(0.3)
+                continue
+
+            # Spec-data ligger i Nuxt-payload-JSON i rå HTML (spec-DOM'en
+            # hydreres først i browseren — recon 2026-12-13):
+            #   bottleSizeDescription:"70 cl"
+            #   alcoholPercentage:{value:"40"
+            #   originCountry:"Dominikanske Republik"
+            m_stoerrelse = re.search(r'bottleSizeDescription:"([^"]+)"', pdp_html)
+            if m_stoerrelse:
+                v = to_volume_cl(m_stoerrelse.group(1))
+                if v:
+                    r["volume_cl"] = v
+            m_abv = re.search(r'alcoholPercentage:\{value:"([\d.,]+)"', pdp_html)
+            if m_abv:
+                # to_abv kræver %-tegn (med vilje ved navne-parsning —
+                # "Recipe No 140" maa ikke blive ABV!). Fra det strukturerede
+                # payload-felt er tallet garanteret en procent: sæt % på.
+                a = to_abv(m_abv.group(1) + "%")
+                if a:
+                    r["abv"] = a
+
+            # Brand: JSON-LD @graph-Product for NETOP denne URL
+            brand = ""
+            for m in re.finditer(
+                r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',
+                pdp_html, re.S,
+            ):
+                try:
+                    data = json.loads(m.group(1))
+                except json.JSONDecodeError:
+                    continue
+                graphs = data if isinstance(data, list) else [data]
+                for g in graphs:
+                    if not isinstance(g, dict):
+                        continue
+                    for prod in g.get("@graph", [g]):
+                        if (isinstance(prod, dict)
+                                and prod.get("@type") == "Product"
+                                and isinstance(prod.get("offers"), dict)
+                                and prod["offers"].get("url", "").rstrip("/")
+                                    == r["url"].rstrip("/")):
+                            b = prod.get("brand")
+                            if isinstance(b, dict):
+                                brand = (b.get("name") or "").strip()
+                            elif isinstance(b, str):
+                                brand = b.strip()
+                            break
+                    if brand:
+                        break
+                if brand:
+                    break
+
+            # Land: originCountry fra Nuxt-payloaden
+            m_land = re.search(r'originCountry:"([^"]+)"', pdp_html)
+            land = m_land.group(1).strip() if m_land else ""
+
+            fh.write(f"{r['url']}\t{brand}\t{land}\t"
+                     f"{r['volume_cl'] if r['volume_cl'] is not None else ''}\t"
+                     f"{r['abv'] if r['abv'] is not None else ''}\n")
+            if i % 10 == 0:
+                print(f"  … {i}/{len(rows)}")
+            time.sleep(0.3)
+    print(f"Sidecar (brand/land/volumen/ABV): {sidecar}")
+
     path = write_import_sql(
         "Kjær & Sommerfeldt", "stg_kjaersommerfeldt_dk", BASE,
         rows, str(OUT),
         extra_notes=(
-            "JSON-LD ItemList fra Nuxt-SSR. Volumen/ABV kun fra navn (ItemList har "
-            "ikke spec-felter). in_stock fra offers.availability. "
+            "JSON-LD ItemList fra Nuxt-SSR + PDP-berigelse (2026-12-13): "
+            "volumen/ABV fra spec-blok, brand/land til sidecar-TSV "
+            "(kjaersommerfeldt_pdp_data.tsv) til reparations-SQL. "
+            "in_stock fra offers.availability. "
             "Billeder på cdn.kjaersommerfeldt.dk -> TILFØJ i remotePatterns (deploy kræves)."
         ),
     )

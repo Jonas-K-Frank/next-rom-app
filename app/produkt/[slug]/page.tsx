@@ -259,7 +259,7 @@ export default async function ProductPage({
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {offers.map((offer, index) => (
+                {offers.map((offer) => (
                   <TableRow key={offer.linkId}>
                     <TableCell className="font-medium">
                       <div className="flex items-center gap-2">
@@ -297,7 +297,7 @@ export default async function ProductPage({
 
           {/* Mobil liste */}
           <div className="flex flex-col gap-3 sm:hidden">
-            {offers.map((offer, index) => (
+            {offers.map((offer) => (
               <div
                 key={offer.linkId}
                 className="flex items-center justify-between gap-3 rounded-lg border border-border bg-white p-3"
@@ -307,7 +307,7 @@ export default async function ProductPage({
                     <p className="font-medium text-foreground">
                       {offer.retailerName}
                     </p>
-                    {index === 0 && hasMultipleOffers && (
+                    {offer.price === cheapestOffer?.price && hasMultipleOffers && (
                       <span className="inline-block -rotate-2 rounded-[3px] border-2 border-pencil-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-[2px] text-pencil-accent">
                         Bedste pris
                       </span>
@@ -319,7 +319,7 @@ export default async function ProductPage({
                     </p>
                   )}
                 </div>
-                <span className={`shrink-0 font-mono font-semibold ${index === 0 ? 'text-pencil-accent' : ''}`}>
+                <span className={`shrink-0 font-mono font-semibold ${offer.price === cheapestOffer?.price ? 'text-pencil-accent' : ''}`}>
                   {priceFormatter.format(offer.price)}
                 </span>
                 <div className="shrink-0">
