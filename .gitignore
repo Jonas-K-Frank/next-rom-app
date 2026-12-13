@@ -54,3 +54,6 @@ scripts/generation_report.txt
 # Supabase CLI's lokale cache
 supabase/.temp/
 scripts/import/recon/
+
+# Lokal billed-pipeline: cache og fejlliste committes ikke
+scripts/optimize_images_cache/

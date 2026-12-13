@@ -2,6 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // KVOTA (2026-12-12): Vercel Hobby har kun 5.000 image-
+    // transformations/mdr — overskrides det fejler ALLE <Image>.
+    // Derfor optimerer vi SELV lokalt (scripts/optimize_images.py:
+    // Pillow → 640px WebP → Supabase Storage CDN), og Vercel skal
+    // ikke røre billederne: unoptimized serverer de præ-optimerede
+    // filer direkte uden transformationsomkostninger.
+    unoptimized: true,
     // Produktbilleder kommer kun fra disse domæner — den KOMPLETTE liste
     // er verificeret mod levende database (Supabase, 2026-11-30):
     // SELECT split_part(split_part(image_url,'//',2),'/',1), COUNT(*) ...
@@ -9,6 +16,7 @@ const nextConfig: NextConfig = {
     // som ikke ligger i scripts/import/ — udled aldrig listen derfra igen.
     // Ved ny butik: tilføj domænet her ELLER undlad billede.
     remotePatterns: [
+      { protocol: "https", hostname: "*.supabase.co" },
       { protocol: "https", hostname: "www.whisky.dk" },
       { protocol: "https", hostname: "www.uhrskov-vine.dk" },
       { protocol: "https", hostname: "d2yq4iactkdrix.cloudfront.net" },
