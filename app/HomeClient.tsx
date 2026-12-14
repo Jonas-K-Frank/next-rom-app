@@ -6,6 +6,11 @@ import { ProductCard } from "@/components/product-card";
 import { MonthlyFindModule } from "@/components/monthly-find";
 import { Hero } from "@/components/hero";
 import { SearchField } from "@/components/search-field";
+import { priceBucketFromKey } from "@/components/filter-bar";
+import {
+  readFiltersFromUrl,
+  FILTERS_EVENT,
+} from "@/components/filter-selects";
 import type { ProductListItem, MonthlyFind, CatalogStats } from "@/lib/data/products";
 
 const PAGE_SIZE = 48;
@@ -20,6 +25,11 @@ export default function Home({
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [products, setProducts] = useState<ProductListItem[] | null>(null);
+  // Filtre (land + pris) styres af URL-parametre (?land=...&pris=...), så
+  // de kan deles og bookmarkes. Dropdowns i topmenuen ejer URL'en og
+  // annoncerer ændringer via FILTERS_EVENT — forsiden læser og filtrerer.
+  const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
+  const [activePriceKey, setActivePriceKey] = useState<string | null>(null);
   const pendingScroll = useRef<number | null>(null);
 
   // Hent kataloget i baggrunden efter første rendering, så HTML-dokumentet
@@ -33,6 +43,30 @@ export default function Home({
       });
   }, []);
 
+  // Læs filtre fra URL: ved mount (delt/bookmarket URL lander direkte
+  // aktive) og ved hver FILTERS_EVENT fra topmenuens dropdowns, som ejer
+  // URL'en. Nyt filter = start forfra i listen (som ved ny søgning).
+  const filtersFromUrl = () => {
+    const filters = readFiltersFromUrl();
+    setSelectedCountry(filters.country);
+    setActivePriceKey(filters.price);
+    setVisibleCount(PAGE_SIZE);
+  };
+  const filtersFromUrlRef = useRef(filtersFromUrl);
+  filtersFromUrlRef.current = filtersFromUrl;
+  useEffect(() => {
+    filtersFromUrlRef.current();
+    // Stabil handler-reference: filtersFromUrl genskabes ved hvert render,
+    // så removeEventListener SKAL ramme samme funktion som blev tilføjet.
+    const handler = () => filtersFromUrlRef.current();
+    window.addEventListener(FILTERS_EVENT, handler);
+    return () => {
+      window.removeEventListener(FILTERS_EVENT, handler);
+    };
+  }, []);
+
+  // NB: URL'en skrives af dropdowns i topmenuen (writeFiltersToUrl) —
+  // forsiden læser KUN (single source of truth, ingen løkker).
   // Spejl af aktuel tilstand - opdateres ved HVERT render (ikke i effekter),
   // så alle gemninger altid ser de nyeste værdier.
   const stateRef = useRef({ count: visibleCount, search: searchQuery });
@@ -160,20 +194,42 @@ export default function Home({
   const allProducts = products ?? [];
   const catalogLoaded = products !== null;
 
+  const hasActiveFilters =
+    selectedCountry !== null || activePriceKey !== null;
+
+  const activeBucket = priceBucketFromKey(activePriceKey);
+  const activeBucketRange = activeBucket
+    ? { min: activeBucket.min, max: activeBucket.max }
+    : null;
+
   const filteredProducts = allProducts.filter((product) => {
+    // Filtre gælder ALLE produkter (også uden søgetekst)
+    if (selectedCountry !== null && product.country !== selectedCountry) {
+      return false;
+    }
+    if (
+      activeBucketRange &&
+      (product.lowestPrice < activeBucketRange.min ||
+        product.lowestPrice >= activeBucketRange.max)
+    ) {
+      return false;
+    }
     const query = searchQuery.toLowerCase();
+    if (!query) return true;
     return (
       product.name.toLowerCase().includes(query) ||
       (product.brand?.toLowerCase().includes(query) ?? false) ||
-      (product.category?.toLowerCase().includes(query) ?? false)
+      (product.category?.toLowerCase().includes(query) ?? false) ||
+      (product.country?.toLowerCase().includes(query) ?? false)
     );
   });
 
-  const displayedProducts = (searchQuery ? filteredProducts : allProducts).slice(
+  const useFilteredList = Boolean(searchQuery) || hasActiveFilters;
+  const displayedProducts = (useFilteredList ? filteredProducts : allProducts).slice(
     0,
     visibleCount,
   );
-  const totalMatching = searchQuery ? filteredProducts.length : allProducts.length;
+  const totalMatching = useFilteredList ? filteredProducts.length : allProducts.length;
   const remaining = totalMatching - displayedProducts.length;
 
   return (
@@ -188,7 +244,7 @@ export default function Home({
           <SearchField searchQuery={searchQuery} onSearchChange={handleSearchChange} />
         </div>
 
-        <div className={`transition-all duration-500 overflow-hidden ${searchQuery ? "max-h-0 opacity-0 mb-0" : "max-h-[500px] opacity-100 mb-6"}`}>
+        <div className={`transition-all duration-500 overflow-hidden ${useFilteredList ? "max-h-0 opacity-0 mb-0" : "max-h-[500px] opacity-100 mb-6"}`}>
           {monthlyFind && <MonthlyFindModule find={monthlyFind} stats={catalogStats} />}
         </div>
 
@@ -206,7 +262,9 @@ export default function Home({
           <p className="text-muted-foreground text-sm py-4">
             {searchQuery
               ? `Ingen produkter fundet for "${searchQuery}"`
-              : "Kataloget kunne ikke indlæses. Prøv at genindlæse siden."}
+              : hasActiveFilters
+                ? "Ingen rom matcher dine filtre. Vælg eventuelt \"Alle lande\" eller \"Alle priser\" i topmenuen."
+                : "Kataloget kunne ikke indlæses. Prøv at genindlæse siden."}
           </p>
         ) : (
           <>

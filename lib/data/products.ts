@@ -7,6 +7,7 @@ export interface ProductListItem {
   brand: string | null;
   volume_cl: number | null;
   category: string | null;
+  country: string | null;
   image_url: string | null;
   lowestPrice: number;
   highestPrice: number;
@@ -53,7 +54,7 @@ export async function getProductListWithLowestPrice(): Promise<
     fetchAll(
       supabase,
       "products",
-      "id, name, slug, brand, volume_ml, category, image_url",
+      "id, name, slug, brand, volume_ml, category, country, image_url",
       "name",
     ),
     fetchAll(
@@ -92,6 +93,7 @@ export async function getProductListWithLowestPrice(): Promise<
         volume_cl:
           product.volume_ml !== null ? Math.round(product.volume_ml / 10) : null,
         category: product.category,
+        country: product.country ?? null,
         image_url: product.image_url,
         lowestPrice: priceInfo.lowest_price,
         highestPrice: priceInfo.highest_price,

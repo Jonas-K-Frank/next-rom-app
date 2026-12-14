@@ -73,6 +73,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Clément Rhum Blanc-fusion 2026-12-14 (taber: Uhrskov-rækken,
+        // NULL-volumen; keeper: Whisky.dks Premiere Canne)
+        source: "/produkt/clement-rhum-blanc-agricole-martinique",
+        destination: "/produkt/clement-premiere-canne-rhum-agricole-martinique-hvid-rom",
+        permanent: true,
+      },
+      {
         source: "/produkt/havana-club-anejo-7-anos",
         destination: "/produkt/havana-club-7-ars-rom",
         permanent: true,
