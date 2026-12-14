@@ -46,21 +46,23 @@ export async function getProductListWithLowestPrice(): Promise<
 > {
   const supabase = await createClient();
 
-  // Fetch ALL products via pagination
-  const productsData = await fetchAll(
-    supabase,
-    "products",
-    "id, name, slug, brand, volume_ml, category, image_url",
-    "name"
-  );
-
-  // Fetch ALL prices via pagination
-  const pricesData = await fetchAll(
-    supabase,
-    "product_lowest_prices",
-    "product_id, lowest_price, highest_price, retailer_count",
-    "product_id"
-  );
+  // Hent produkter og priser PARALLELT (Promise.all) — de to tabeller er
+  // uafhængige, så det halverer ventetiden ved kold cache (8 sekventielle
+  // Supabase-requests blev til 2 parallelle kæder à 4).
+  const [productsData, pricesData] = await Promise.all([
+    fetchAll(
+      supabase,
+      "products",
+      "id, name, slug, brand, volume_ml, category, image_url",
+      "name",
+    ),
+    fetchAll(
+      supabase,
+      "product_lowest_prices",
+      "product_id, lowest_price, highest_price, retailer_count",
+      "product_id",
+    ),
+  ]);
 
   // Create a map of product_id to price info
   const priceMap = new Map<
@@ -75,15 +77,22 @@ export async function getProductListWithLowestPrice(): Promise<
     });
   });
 
-  // Map products to ProductListItem
+  // Map products to ProductListItem — KUN de felter forsiden bruger.
+  // Intet spread af rå produkt-rækken: payload holdes lille (volume_ml
+  // og andre kolonner sendes ALDRIG til klienten — ~3.500 rækker).
   const result = (productsData ?? [])
     .filter((product) => priceMap.has(product.id))
     .map((product) => {
       const priceInfo = priceMap.get(product.id)!;
       return {
-        ...product,
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        brand: product.brand,
+        volume_cl:
+          product.volume_ml !== null ? Math.round(product.volume_ml / 10) : null,
+        category: product.category,
         image_url: product.image_url,
-        volume_cl: product.volume_ml !== null ? Math.round(product.volume_ml / 10) : null,
         lowestPrice: priceInfo.lowest_price,
         highestPrice: priceInfo.highest_price,
         retailerCount: priceInfo.retailer_count,

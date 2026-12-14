@@ -14,9 +14,13 @@ export default async function Home() {
   ]);
 
   return (
-    <HomeClient
-      monthlyFind={monthlyFind}
-      catalogStats={catalogStats}
-    />
+    <>
+      {/* Kataloget loades af HomeClient efter mount — preload gør, at
+          browseren allerede henter JSON'en under HTML-parse, i stedet
+          for at vente på JS-download + hydrering. React 19 hoister
+          <link>-tags til <head> automatisk. */}
+      <link rel="preload" href="/api/katalog" as="fetch" />
+      <HomeClient monthlyFind={monthlyFind} catalogStats={catalogStats} />
+    </>
   );
 }
