@@ -157,10 +157,18 @@ export default async function ProductPage({
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-10">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdHtml }}
-      />
+      {/* Product-markup UDLEDES KUN, når produktet har mindst ét aktivt
+          tilbud: uden offers (eller review/aggregateRating) afviser
+          Google markup'en ("Du skal angive enten offers, review eller
+          aggregateRating", GSC 2026-12-14), og et Offer uden pris er
+          ugyldigt. Udsolgte-PDP'er får derfor INTET schema — ingen
+          rich result, men heller ingen strukturerede data-fejl. */}
+      {offers.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdHtml }}
+        />
+      )}
       {/* Tilbage-knap - husker scroll-position via browserens historie */}
       <div className="mb-4">
         <BackButton />

@@ -65,6 +65,70 @@ const nextConfig: NextConfig = {
     // (31 dage), så optimizeren ikke skal transformere samme kilde igen.
     minimumCacheTTL: 2678400,
   },
+  // 301-redirects: gamle produktslugs der døde ved fusionsrunder 5-6
+  // (2026-12-07/12), Google havde allerede indekseret URL'erne (GSC
+  // 404-rapport 2026-12-14). Taber-produkternes indhold lever videre i
+  // de kanoniske produkter — redirect bevarer linkværdien og lærer Google
+  // den nye adresse ÉN gang. Ved nye fusionsrunder: tilføj taber-slugs her.
+  async redirects() {
+    return [
+      {
+        source: "/produkt/havana-club-anejo-7-anos",
+        destination: "/produkt/havana-club-7-ars-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/havana-club-7-years",
+        destination: "/produkt/havana-club-7-ars-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/naga-rom-anggur-edition",
+        destination: "/produkt/naga-anggur-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/el-dorado-enmore-1993-rare-collection",
+        destination: "/produkt/el-dorado-rare-rum-collection-enmore-1993",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-5-ar-anejo-reserva-especial-panama-rom",
+        destination: "/produkt/abuelo-anejo-reserva-especial-5-ar-panama-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-millonario-numero-15-reserva-especial",
+        destination: "/produkt/millonario-15-reserva-especial",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-meticho-chocolate-toffee",
+        destination: "/produkt/meticho-chocolate-toffee-rum-spirit",
+        permanent: true,
+      },
+      {
+        source: "/produkt/myers-s-original-dark",
+        destination: "/produkt/myers-s-original-dark-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/navy-island-jamaica-xo-reserve",
+        destination: "/produkt/navy-island-jamaica-rum-xo-reserve",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-millonario-xo-reserva-especial-peru",
+        destination: "/produkt/ron-millonario-xo-reserva-especial",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-millonario-rum-10-aniversario-reserva",
+        destination: "/produkt/ron-millonario-10-aniversario-reserva-especial-peru-rom",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
