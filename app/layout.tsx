@@ -47,12 +47,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {/* GA4 direkte (G-NXYKD7P91T) — uden GTM-mellemmand.
-            GTM-containeren (GTM-MVMZWDCW) var kun brugt til GA4 og er
-            udgået: gtag.js lastes efter sidens første rendering
-            (afterInteractive) og blokerer aldrig LCP. */}
+            lazyOnload: gtag.js (186 KB) må ALDRIKE evaluere i
+            hydreringsvinduet — Lighthouse 2026-12-14 viste mobil-LCP 4,6 s,
+            hvor 2,3 s var script-evaluering, som forhindrede hero-teksten
+            (LCP-elementet) i at male. Analytics registrerer det samme, blot
+            et øjeblik senere — efter sidens første rendering, i browserens
+            idle-tid. */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-NXYKD7P91T"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script id="ga4-init" strategy="afterInteractive">
           {`
