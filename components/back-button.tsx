@@ -44,9 +44,18 @@ export function BackButton() {
     <button
       type="button"
       onClick={handleClick}
-      className="-ml-4 px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+      className="group -ml-4 inline-flex cursor-pointer items-center gap-1.5 px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-pencil-accent"
     >
-      ← Tilbage til forsiden
+      {/* Pil: større end teksten og den glider nogle få pixel tilbage
+          (venstre) ved hover — en tydelig "denne vej"-gestus uden
+          underline eller ramme. */}
+      <span
+        aria-hidden="true"
+        className="text-lg leading-none transition-transform duration-200 group-hover:-translate-x-1"
+      >
+        ←
+      </span>
+      Tilbage til kataloget
     </button>
   );
 }

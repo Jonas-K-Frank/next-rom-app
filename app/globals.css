@@ -72,7 +72,10 @@
   --secondary: #f5f1e9;
   --secondary-foreground: #1a1a18;
   --muted: #f5f1e9;
-  --muted-foreground: #8a8578;
+  /* WCAG 4.5:1 (Lighthouse 2026-12-14): #8a8578 gav kun 3,53:1 mod
+     baggrunden og 3,67:1 mod hvide kort. #6b665a = 5,49/5,72 — varm
+     blyant-grå beholdt, bare med mere grafit i. */
+  --muted-foreground: #6b665a;
   --accent: #c17817;
   --accent-foreground: #ffffff;
   --success: #2f5233;

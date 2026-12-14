@@ -8,7 +8,10 @@ export function Hero({ stats }: { stats: CatalogStats }) {
       <div className="mx-auto max-w-5xl px-4">
         <div className="grid gap-8 sm:grid-cols-2">
           <div>
-            <span className="block text-sm font-semibold tracking-wide uppercase text-amber-600">
+            {/* amber-700 (IKKE 600): Lighthouse 2026-12-14 — amber-600
+                (#e17100) gav kun 3,07:1 mod baggrunden; amber-700
+                (#b45309) = 4,83:1 og holder WCAG 4.5:1-kravet. */}
+            <span className="block text-sm font-semibold tracking-wide uppercase text-amber-700">
               Vi har gjort det let for dig at finde din næste rom
             </span>
             {/* NB: Texten må ikke overstige ~64px: "Romkataloget" er ét ord,
