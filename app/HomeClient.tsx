@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useSyncExternalStore, useRef } from "react";
 import type { MouseEvent } from "react";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
@@ -8,8 +8,9 @@ import { Hero } from "@/components/hero";
 import { SearchField } from "@/components/search-field";
 import { priceBucketFromKey } from "@/components/filter-bar";
 import {
-  readFiltersFromUrl,
-  FILTERS_EVENT,
+  subscribeFilters,
+  getFiltersSnapshot,
+  parseFilters,
 } from "@/components/filter-selects";
 import type { ProductListItem, MonthlyFind, CatalogStats } from "@/lib/data/products";
 
@@ -25,12 +26,28 @@ export default function Home({
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [products, setProducts] = useState<ProductListItem[] | null>(null);
-  // Filtre (land + pris) styres af URL-parametre (?land=...&pris=...), så
-  // de kan deles og bookmarkes. Dropdowns i topmenuen ejer URL'en og
-  // annoncerer ændringer via FILTERS_EVENT — forsiden læser og filtrerer.
-  const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
-  const [activePriceKey, setActivePriceKey] = useState<string | null>(null);
   const pendingScroll = useRef<number | null>(null);
+
+  // Filtre (land + pris) styres af URL-parametre (?land=...&pris=...) og
+  // læses via useSyncExternalStore: topmenuens dropdowns skriver URL'en
+  // (history.replaceState + event), forsiden abonnerer og filtrerer.
+  // Server-snapshot er tom streng = ingen filtre i SSR/HTML.
+  const filterQuery = useSyncExternalStore(
+    subscribeFilters,
+    getFiltersSnapshot,
+    () => "",
+  );
+  const { country: selectedCountry, price: activePriceKey } =
+    parseFilters(filterQuery);
+
+  // Nyt filter = start forfra i listen (som ved ny søgning). Justering
+  // af state under render er Reacts anbefalede mønster for "nulstil når
+  // noget afledt ændrer sig" — uden setState-i-effekt (ESlint-renere).
+  const [lastFilterQuery, setLastFilterQuery] = useState<string | null>(null);
+  if (lastFilterQuery !== filterQuery) {
+    setLastFilterQuery(filterQuery);
+    setVisibleCount(PAGE_SIZE);
+  }
 
   // Hent kataloget i baggrunden efter første rendering, så HTML-dokumentet
   // kan holdes lille. Søgning aktiveres, når kataloget er ankommet.
@@ -42,31 +59,6 @@ export default function Home({
         // Fallback: ingen katalog - fejlbesked vises i stedet for grid
       });
   }, []);
-
-  // Læs filtre fra URL: ved mount (delt/bookmarket URL lander direkte
-  // aktive) og ved hver FILTERS_EVENT fra topmenuens dropdowns, som ejer
-  // URL'en. Nyt filter = start forfra i listen (som ved ny søgning).
-  const filtersFromUrl = () => {
-    const filters = readFiltersFromUrl();
-    setSelectedCountry(filters.country);
-    setActivePriceKey(filters.price);
-    setVisibleCount(PAGE_SIZE);
-  };
-  const filtersFromUrlRef = useRef(filtersFromUrl);
-  filtersFromUrlRef.current = filtersFromUrl;
-  useEffect(() => {
-    filtersFromUrlRef.current();
-    // Stabil handler-reference: filtersFromUrl genskabes ved hvert render,
-    // så removeEventListener SKAL ramme samme funktion som blev tilføjet.
-    const handler = () => filtersFromUrlRef.current();
-    window.addEventListener(FILTERS_EVENT, handler);
-    return () => {
-      window.removeEventListener(FILTERS_EVENT, handler);
-    };
-  }, []);
-
-  // NB: URL'en skrives af dropdowns i topmenuen (writeFiltersToUrl) —
-  // forsiden læser KUN (single source of truth, ingen løkker).
   // Spejl af aktuel tilstand - opdateres ved HVERT render (ikke i effekter),
   // så alle gemninger altid ser de nyeste værdier.
   const stateRef = useRef({ count: visibleCount, search: searchQuery });

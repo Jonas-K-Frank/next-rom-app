@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import type { ProductListItem } from "@/lib/data/products";
 import { PencilFrame } from "@/components/pencil-frame";
@@ -11,13 +11,17 @@ import {
 
 /**
  * Land- og pris-filtre til topmenuen (kun på forsiden).
- * Stylet som blyant-universet: lukket knap = roteret stempel à la
- * "Om Romkataloget"-menupunktet, åbent panel = PencilFrame-kort
- * (INGEN OS-standard dropdown). Filter-tilstanden styres af
- * URL-parametre (?land=...&pris=...), så filtre kan deles og
- * bookmarkes. Headeren ejer URL'en: ved ændring skrives den med
- * history.replaceState (ingen navigation, ingen scroll-reset) og
- * der dispatches FILTERS_EVENT, som forsiden lytter efter.
+ * Stylet i blyant-universet: lukket knap = roteret stempel à la
+ * "Om Romkataloget"-menupunktet, åbent panel = PencilFrame-kort i
+ * "Månedens fund"-stil (standard-stregtryk, rounded-lg, papir-baggrund,
+ * let rotation) — INGEN OS-standard dropdown.
+ *
+ * Filter-tilstanden styres af URL-parametre (?land=...&pris=...), så
+ * filtre kan deles og bookmarkes. URL'en behandles som en EKSTERN
+ * butik via useSyncExternalStore: dropdowns skriver med
+ * history.replaceState + FILTERS_EVENT, og ALLE komponenter (også
+ * forsiden) abonnerer og re-renderer automatisk — ingen setState-i-
+ * effekt og ingen render-refs (de to mønstre fejler ESLint).
  *
  * Lande-listen hentes fra /api/katalog (browser-cachet i 1 time,
  * samme kald som forsiden allerede laver — ingen ny serverlast).
@@ -25,21 +29,37 @@ import {
 
 export const FILTERS_EVENT = "rom-filters";
 
-export function readFiltersFromUrl(): {
+// --- URL'en som ekstern butik -------------------------------------------
+
+// Snapshot: rå query-streng (stabil sammenligning med Object.is).
+export function getFiltersSnapshot(): string {
+  return window.location.search;
+}
+
+// Abonnement: headerens dropdowns annoncerer via FILTERS_EVENT;
+// popstate dækker browserens tilbage-knap (replaceState laver ingen
+// historik-poster af sig selv).
+export function subscribeFilters(callback: () => void): () => void {
+  window.addEventListener(FILTERS_EVENT, callback);
+  window.addEventListener("popstate", callback);
+  return () => {
+    window.removeEventListener(FILTERS_EVENT, callback);
+    window.removeEventListener("popstate", callback);
+  };
+}
+
+// Fortolkning af query-streng til filterværdier.
+export function parseFilters(query: string): {
   country: string | null;
   price: string | null;
 } {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const land = params.get("land");
-    const pris = params.get("pris");
-    return {
-      country: land || null,
-      price: pris && priceBucketFromKey(pris) ? pris : null,
-    };
-  } catch {
-    return { country: null, price: null };
-  }
+  const params = new URLSearchParams(query);
+  const land = params.get("land");
+  const pris = params.get("pris");
+  return {
+    country: land || null,
+    price: pris && priceBucketFromKey(pris) ? pris : null,
+  };
 }
 
 export function writeFiltersToUrl(country: string | null, price: string | null) {
@@ -59,9 +79,12 @@ export function writeFiltersToUrl(country: string | null, price: string | null) 
   window.dispatchEvent(new Event(FILTERS_EVENT));
 }
 
+// --- Dropdown-komponent ---------------------------------------------------
+
 // Lukket stempel-knap: samme stil som "Om Romkataloget"-menupunktet.
-// Åbent panel: PencilFrame-kort med streg-tegnede options — den eneste
-// OS-native dropdown er vejen til layout-fremmed elementer.
+// Åbent panel: PencilFrame-kort i "Månedens fund"-stil med streg-
+// tegnede options — den eneste OS-native dropdown er vejen til
+// layout-fremmed elementer.
 function StampDropdown({
   label,
   allLabel,
@@ -139,19 +162,15 @@ function StampDropdown({
           aria-label={label}
           className="absolute right-0 top-[calc(100%+10px)] z-50 w-56"
         >
-          {/* Håndstreget kort med hard skygge (CTA-stil fra forsiden) */}
-          <div className="relative shadow-[3px_4px_0_rgba(17,17,17,0.15)]">
+          {/* Kort i "Månedens fund"-stil: PencilFrame med standard-tryk
+              (tynde streger, blyant-følelsen bor i krus og kurver),
+              rounded-lg-clip af hjørnerne, papir-baggrund, let rotation.
+              pencil-panel-clip klipper den hvide sliver under stregen. */}
+          <div className="pencil-panel-clip relative -rotate-[0.5deg] rounded-lg bg-[#FBFBF2]">
             <div className="absolute inset-0 z-0">
-              <PencilFrame
-                color="#262626"
-                withFill={true}
-                strokeWidthH={4}
-                strokeWidthV={1.6}
-                crumbleWidthH={1.2}
-                crumbleWidthV={0.6}
-              />
+              <PencilFrame />
             </div>
-            <div className="relative z-10 max-h-72 overflow-y-auto py-2">
+            <div className="pencil-scroll-mask relative z-10 max-h-56 overflow-y-auto py-3 pb-5">
               <button
                 type="button"
                 role="option"
@@ -160,7 +179,7 @@ function StampDropdown({
                   onClear();
                   setOpen(false);
                 }}
-                className={`block w-full px-4 py-1.5 text-left text-[12px] uppercase tracking-[1px] transition-colors hover:text-pencil-accent ${
+                className={`block w-full px-5 py-1.5 text-left text-[12px] uppercase tracking-[1px] transition-colors hover:text-pencil-accent ${
                   value === null
                     ? "font-bold text-pencil-accent"
                     : "text-foreground/80"
@@ -180,7 +199,7 @@ function StampDropdown({
                       onSelect(option.value);
                       setOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between px-4 py-1.5 text-left text-[12px] uppercase tracking-[1px] transition-colors hover:text-pencil-accent ${
+                    className={`flex w-full items-center justify-between px-5 py-1.5 text-left text-[12px] uppercase tracking-[1px] transition-colors hover:text-pencil-accent ${
                       selected
                         ? "font-bold text-pencil-accent"
                         : "text-foreground/80"
@@ -199,24 +218,26 @@ function StampDropdown({
   );
 }
 
+// --- Header-indsats -------------------------------------------------------
+
 export function FilterSelects() {
   const pathname = usePathname();
-  const [country, setCountry] = useState<string | null>(null);
-  const [price, setPrice] = useState<string | null>(null);
+  // URL som ekstern butik: værdierne ER query-strengen — ingen
+  // lokal filter-state, ingen mount-effekt der sætter state.
+  const query = useSyncExternalStore(
+    subscribeFilters,
+    getFiltersSnapshot,
+    () => "",
+  );
+  const { country, price } = parseFilters(query);
+
   const [countries, setCountries] = useState<string[]>([]);
 
   // Kun forsiden har filtre — dropdowns hører hjemme dér.
   const onFrontPage = pathname === "/";
 
-  // Læs filtre fra URL ved mount (delt/bookmarket URL lander direkte aktive)
-  useEffect(() => {
-    if (!onFrontPage) return;
-    const filters = readFiltersFromUrl();
-    setCountry(filters.country);
-    setPrice(filters.price);
-  }, [onFrontPage]);
-
-  // Hent lande-listen fra kataloget (browser-cachet, kun på forsiden)
+  // Hent lande-listen fra kataloget (browser-cachet, kun på forsiden).
+  // setState sker i fetch'ens async-callback, ikke i effekt-kroppen.
   useEffect(() => {
     if (!onFrontPage || countries.length > 0) return;
     fetch("/api/katalog")
@@ -240,26 +261,6 @@ export function FilterSelects() {
 
   if (!onFrontPage) return null;
 
-  const changeCountry = (value: string) => {
-    setCountry(value || null);
-    writeFiltersToUrl(value || null, price);
-  };
-
-  const changePrice = (value: string) => {
-    setPrice(value || null);
-    writeFiltersToUrl(country, value || null);
-  };
-
-  const clearCountry = () => {
-    setCountry(null);
-    writeFiltersToUrl(null, price);
-  };
-
-  const clearPrice = () => {
-    setPrice(null);
-    writeFiltersToUrl(country, null);
-  };
-
   const priceLabel = price
     ? (priceBucketFromKey(price)?.label ?? null)
     : null;
@@ -272,8 +273,8 @@ export function FilterSelects() {
         value={country}
         valueLabel={country}
         options={countries.map((name) => ({ value: name, label: name }))}
-        onSelect={changeCountry}
-        onClear={clearCountry}
+        onSelect={(value) => writeFiltersToUrl(value || null, price)}
+        onClear={() => writeFiltersToUrl(null, price)}
         rotate="left"
       />
       <StampDropdown
@@ -285,8 +286,8 @@ export function FilterSelects() {
           value: bucket.key,
           label: bucket.label,
         }))}
-        onSelect={changePrice}
-        onClear={clearPrice}
+        onSelect={(value) => writeFiltersToUrl(country, value || null)}
+        onClear={() => writeFiltersToUrl(country, null)}
         rotate="right"
       />
     </div>
