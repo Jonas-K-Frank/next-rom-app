@@ -134,6 +134,44 @@ const nextConfig: NextConfig = {
         destination: "/produkt/ron-millonario-10-aniversario-reserva-especial-peru-rom",
         permanent: true,
       },
+      // GSC-validering 2026-12-18: de 7 "Mislykkedes"-URL'er.
+      // Chairman's Reserve har en reel side uden -1-suffikset; de øvrige
+      // produkter findes ikke længere og sendes til forsiden.
+      {
+        source: "/produkt/chairman-s-reserve-1",
+        destination: "/produkt/chairman-s-reserve",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-guatemala-xo-20th-anniversary-edition-1",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/produkt/karukera-l-expression-2008",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/produkt/el-dorado-15-ar-guyana-rom",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/produkt/el-dorado-port-morant-1999-guyana-rom",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/produkt/patridom-gaveaeske",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/produkt/infernal-club-sunrise",
+        destination: "/",
+        permanent: true,
+      },
     ];
   },
 };
