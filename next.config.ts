@@ -591,6 +591,159 @@ const nextConfig: NextConfig = {
         destination: "/produkt/zafra-master-reserve-21-ar",
         permanent: true,
       },
+      // Fusionsrunde 7b (2026-12-19): Kj&S-trgm-sweep, 30 tabere / 16 keepere.
+      // Alle 30 slugs hentet og verificeret FØR sletning (46-række-tjek) —
+      // se scripts/fusion/fusion_round7b_redirects.md.
+      {
+        source: "/produkt/ypioca-cachaca-prata",
+        destination: "/produkt/prata-cachaca",
+        permanent: true,
+      },
+      {
+        source: "/produkt/cachaca-ypioca-prata-reserva-fl-70-2",
+        destination: "/produkt/prata-cachaca",
+        permanent: true,
+      },
+      {
+        source: "/produkt/cachaca-pitu",
+        destination: "/produkt/cachaca",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-zacapa-solera-gran-reserva-2",
+        destination: "/produkt/23-solera-gran-reserva",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-zacapa-centenario-23-sistema-solera-gran-reserva",
+        destination: "/produkt/23-solera-gran-reserva",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-zacapa-gylden-rom-23-gran-reserva",
+        destination: "/produkt/23-solera-gran-reserva",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-michler-ron-espero-ultimo-rom",
+        destination: "/produkt/ron-espero-ultimo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-espero-ultimo-limited-edition",
+        destination: "/produkt/ron-espero-ultimo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-espero-ultimo-tin-box",
+        destination: "/produkt/ron-espero-ultimo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-espero-ultimo-i-gavedase",
+        destination: "/produkt/ron-espero-ultimo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/diplomatico-reserva-exclusiva-2",
+        destination: "/produkt/diplomatico-reserva-exclusiva-ron-antiguo-1",
+        permanent: true,
+      },
+      {
+        source: "/produkt/diplomatico-exclusiva",
+        destination: "/produkt/diplomatico-reserva-exclusiva-ron-antiguo-1",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-diplomatico-reserva-exclusiva-i-gaveror",
+        destination: "/produkt/diplomatico-reserva-exclusiva-ron-antiguo-1",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-xo-20-th-anniversary",
+        destination: "/produkt/planteray-plantation-20th-anniversary-xo-barbados-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-xo-20th",
+        destination: "/produkt/planteray-plantation-20th-anniversary-xo-barbados-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/goslings-151-proof-black-seal-bermuda-black-rum",
+        destination: "/produkt/goslings-black-seal-151-proof",
+        permanent: true,
+      },
+      {
+        source: "/produkt/goslings-151-proof-rom",
+        destination: "/produkt/goslings-black-seal-151-proof",
+        permanent: true,
+      },
+      {
+        source: "/produkt/goslings-black-seal-rum",
+        destination: "/produkt/black-seal",
+        permanent: true,
+      },
+      {
+        source: "/produkt/gosling-s-black-seal-fl-70",
+        destination: "/produkt/black-seal",
+        permanent: true,
+      },
+      {
+        source: "/produkt/austrian-empire-navy-rum-solera-18",
+        destination: "/produkt/navy-rum-solera-18-yo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/austrian-empire-navy-rum-18-y-o",
+        destination: "/produkt/navy-rum-solera-18-yo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/bumbu-original",
+        destination: "/produkt/the-original",
+        permanent: true,
+      },
+      {
+        source: "/produkt/bumbu-the-original-co-fl-70-2",
+        destination: "/produkt/the-original",
+        permanent: true,
+      },
+      {
+        source: "/produkt/havana-club-seleccion-de-maestros-2",
+        destination: "/produkt/seleccio-de-maestros-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/1731-fine-rare-guatemala-gran-reserva-rum",
+        destination: "/produkt/guatemala-gran-reserva",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rocky-island-rom-373-fl-70-2",
+        destination: "/produkt/rocky-island-373-oak-aged-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/pyrat-xo-reserve",
+        destination: "/produkt/pyrat-xo-reserve-diplomatic-planters",
+        permanent: true,
+      },
+      {
+        source: "/produkt/pyrat-rum-xo-reserve-fl-70-2",
+        destination: "/produkt/pyrat-xo-reserve-diplomatic-planters",
+        permanent: true,
+      },
+      {
+        source: "/produkt/bacardi-gylden-rom-4-ar",
+        destination: "/produkt/bacardi-anejo-cuatro-4-ars-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/etoh-white-rum",
+        destination: "/produkt/organic-white-rum",
+        permanent: true,
+      },
     ];
   },
 };
