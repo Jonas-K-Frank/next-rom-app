@@ -35,6 +35,9 @@ EXCLUDE_NAME = re.compile(
     r"julekalender|adventskalender|romjulekalender|christmas calendar"
     r"|smagekasse|gavekort|alkoholfri"
     r"|likør|liqueur|single malt whisky|sample pack|rum finish"
+    r"|non-alcoholic|non alcoholic"
+    r"|romkugler"  # konfekt, ikke rom (Østerbro 2026-12-19)
+    r"|smag, lyt"  # arrangement/billetsalg (Østerbro 2026-12-19)
     r"|[a-z0-9]\s*x\s*\d+\s*(cl|ml)\b",  # '6x10cl', '24 stk x 2cl', '3x20cl'
     re.I,
 )

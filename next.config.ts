@@ -588,7 +588,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/produkt/zafra-rom-master-reserve-21-ar",
-        destination: "/produkt/zafra-master-reserve-21-ar",
+        destination: "/produkt/zafra-ron-master-reserve-21-yo",
         permanent: true,
       },
       // Fusionsrunde 7b (2026-12-19): Kj&S-trgm-sweep, 30 tabere / 16 keepere.
@@ -742,6 +742,106 @@ const nextConfig: NextConfig = {
       {
         source: "/produkt/etoh-white-rum",
         destination: "/produkt/organic-white-rum",
+        permanent: true,
+      },
+      // Fusionsrunde 8 (2026-12-19): Østerbro-mini, 20 tabere / 15 keepere.
+      // Slug-mapping fanget i DB FØR sletning (romkat_redirects_20261219,
+      // 20 rækker = komplet). NB: etoh-white-rum var allerede dækket af 7b;
+      // zafra-kæden (zafra-rom-master-reserve-21-ar) omdirigeret direkte til
+      // ny keeper ovenfor i stedet for via slettet slug.
+      {
+        source: "/produkt/coloma-15-ar-columbia",
+        destination: "/produkt/coloma-15-ar-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/coloma-8-ar-columbia",
+        destination: "/produkt/coloma-8-ar-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/goslings-black-seal-bermuda-black-rum",
+        destination: "/produkt/black-seal",
+        permanent: true,
+      },
+      {
+        source: "/produkt/nega-fulo-aguardente-de-cana-cachaca",
+        destination: "/produkt/cachaca-nega-fulo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-pascas-carrabean-white-rum",
+        destination: "/produkt/old-pascas-barbados-white",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-tepuy-destino-rom",
+        destination: "/produkt/destino-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-tepuy-monumento-rom",
+        destination: "/produkt/monumento-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-tepuy-monumento-venezuela",
+        destination: "/produkt/monumento-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-zafra-master-reserve-21-ars",
+        destination: "/produkt/zafra-ron-master-reserve-21-yo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/san-lino-blanca",
+        destination: "/produkt/san-lino-carta-blanca-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/smugglers-treasure-barbados-rum-2",
+        destination: "/produkt/smugglers-treasure-barbados-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/smugglers-treasure-forbidden-blend",
+        destination: "/produkt/smugglers-treasure-the-forbidden-blend",
+        permanent: true,
+      },
+      {
+        source: "/produkt/smugglers-treasure-jamaica-rum-2",
+        destination: "/produkt/smugglers-treasure-jamaica-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/smugglers-treasure-panama-rum-2",
+        destination: "/produkt/smugglers-treasure-panama-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/smugglers-treasure-the-forbidden-blend-2",
+        destination: "/produkt/smugglers-treasure-the-forbidden-blend",
+        permanent: true,
+      },
+      {
+        source: "/produkt/zafra-master-reserve-21-ar",
+        destination: "/produkt/zafra-ron-master-reserve-21-yo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/zafra-master-reserve-21-years",
+        destination: "/produkt/zafra-ron-master-reserve-21-yo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/zafra-master-series-21-ars-rom",
+        destination: "/produkt/zafra-ron-master-reserve-21-yo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/zafra-master-series-30-yo",
+        destination: "/produkt/zafra-master-series-30-ars-rom",
         permanent: true,
       },
     ];

@@ -95,6 +95,12 @@ def spec_volume_abv(title: str, body_html: str | None) -> tuple[float | None, fl
             abv = to_abv(val)
     if abv is None:
         abv = to_abv(strip_tags(body_html) or None) or to_abv(title)
+    # Sanity-loft 2026-12-19: Zafra 21 fik 21000 cl — fallback-teksten
+    # ("210 liters fade") blev tolket som flaskestørrelse. Butikkens største
+    # flaske er 450 cl; alt derover er parser-fejl -> NULL (tryggere end forkert).
+    if volume_cl is not None and volume_cl > 450:
+        print(f"  ! Volumen {volume_cl} cl mistænkelig (>450) for '{title[:40]}' — sættes til NULL (tjek spec-tabel)")
+        volume_cl = None
     return volume_cl, abv
 
 
