@@ -37,6 +37,8 @@ EXCLUDE_NAME = re.compile(
     r"|likør|liqueur|single malt whisky|sample pack|rum finish"
     r"|non-alcoholic|non alcoholic"
     r"|romkugler"  # konfekt, ikke rom (Østerbro 2026-12-19)
+    r"|rum cream"  # fløde-likør, ikke rom (Bergs 2026-12-19, Kj&S-præcedens; Jonas-afgørelse)
+    r"|\btorabhaig\b"  # skotsk SINGLE MALT-whisky, sneg sig ind i Gluds rom/likør-kategori 2026-12-20 (Whiskybase-verificeret)
     r"|smag, lyt"  # arrangement/billetsalg (Østerbro 2026-12-19)
     r"|[a-z0-9]\s*x\s*\d+\s*(cl|ml)\b",  # '6x10cl', '24 stk x 2cl', '3x20cl'
     re.I,
@@ -191,7 +193,11 @@ def write_import_sql(
     import_shop-kald og kontrolquery. Returnerer sti + kontrolinfo."""
     # 2026-12-12: multi-flaske-filter for ALLE butikker (centraliseret her,
     # så gamle scrapere som spitus/whiskydk/rombo også er dækket).
-    rows = filter_multi_bottle(rows)
+    # 2026-12-19: in-place-filtrering — ellers viser callerens sanity-print
+    # stadig de ekskluderede rækker (Bergs "53 rækker" med Rum Cream i quizzen
+    # selvom filen var korrekt). Filteret SKAL synliggøres i sanity-output.
+    filtered = filter_multi_bottle(rows)
+    rows[:] = filtered
     now = datetime.now().strftime("%Y-%m-%d")
     ts = f"{now}"
     lines = []

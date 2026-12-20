@@ -53,6 +53,12 @@ const nextConfig: NextConfig = {
       // 2026-12-12: Rombo.dk (Patridom XO Cask) — Rombo er skiftet Magento→Shopify,
       // billeder serveres fra rombo.dk/cdn/shop/files/...
       { protocol: "https", hostname: "rombo.dk" },
+      // 2026-12-20: Etape 3 — verificeret mod levende DB (split_part-query):
+      // Gila Vin (WooCommerce /wp-content), Glud Vin (Odoo /web/image — NB www!),
+      // Vordingborg Vinhandel (JetWoo /wp-content).
+      { protocol: "https", hostname: "gilavin.dk" },
+      { protocol: "https", hostname: "www.gludvin.dk" },
+      { protocol: "https", hostname: "vordingborgvinhandel.dk" },
     ],
     // AVIF først (mindste filer, bred browserunderstøttelse), WebP som fallback.
     formats: ["image/avif", "image/webp"],
