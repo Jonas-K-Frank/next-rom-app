@@ -853,6 +853,1046 @@ const nextConfig: NextConfig = {
         destination: "/produkt/zafra-master-series-30-ars-rom",
         permanent: true,
       },
+      // Fusionsrunde 9 (2026-12-20): 156 klynger / 208 tabere, produkter
+      // 3.788 -> 3.580. Slug-mapping fanget i DB FOER sletning
+      // (romkat_redirects_20261220, 208 raekker; journal:
+      // scripts/fusion/fusion_round9_redirects.md). NB: navy-island-jamaica-xo-reserve
+      // var allerede daekket af runde 5-6-blokken og er ikke gentaget her.
+      {
+        source: "/produkt/a-h-riise-black-barrel-premium-navy-spiced",
+        destination: "/produkt/a-h-riise-black-barrel-navy-spiced-mork-romflaske-med-tondeformet-design-black-barrel-navy-spiced-krydret-rom-med-eksklusivt-look-a-h-riise-black-barrel-spiced-navy-rom-med-noter-af-mokka-og-julekrydderi",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-kong-haakon-xo-royal-reserve",
+        destination: "/produkt/a-h-riise-xo-royal-reserve-kong-haakon",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-non-plus-ultra-black-edition",
+        destination: "/produkt/a-h-riise-spirits-a-h-riise-non-plus-ultra-black-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-non-puls-ultra-black-edition",
+        destination: "/produkt/a-h-riise-spirits-a-h-riise-non-plus-ultra-black-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-old-st-croix-black-barrel-premium-navy-spiced",
+        destination: "/produkt/a-h-riise-black-barrel-navy-spiced-mork-romflaske-med-tondeformet-design-black-barrel-navy-spiced-krydret-rom-med-eksklusivt-look-a-h-riise-black-barrel-spiced-navy-rom-med-noter-af-mokka-og-julekrydderi",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-old-st-croix-black-gem-collection-black-coral",
+        destination: "/produkt/a-h-riise-spirits-a-h-riise-black-gem-collection-black-coral",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-old-st-croix-non-plus-ulta-very-rare",
+        destination: "/produkt/old-st-croix-non-plus-ultra-very-rare",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-old-st-croix-royal-danish-navy-naval-cadet",
+        destination: "/produkt/a-h-riise-royal-danish-navy-naval-cadet",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-the-frigate-jylland",
+        destination: "/produkt/a-h-riise-spirits-a-h-riise-the-frigate-jylland",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-x-o-reserve-port-cask",
+        destination: "/produkt/a-h-riise-xo-reserve-port-cask-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-12-ar-anejo-gran-reserva-panama-rum",
+        destination: "/produkt/ron-abuelo-12-ar-gran-reserva-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-7-ar-anejo-panama-rom",
+        destination: "/produkt/ron-abuelo-7-ar-rom-fra-panama",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-7-ar-anejo-reserva-superior-panama",
+        destination: "/produkt/ron-abuelo-7-ar-rom-fra-panama",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-7-ar-anejo-reserva-superior-rom",
+        destination: "/produkt/ron-abuelo-7-ar-rom-fra-panama",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-anejo-gran-reserva-12-ar-panama-rom",
+        destination: "/produkt/ron-abuelo-12-ar-gran-reserva-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-anejo-reserva-especial-5-y-o",
+        destination: "/produkt/ron-abuelo-anejo-reserva-especial",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-napoleon-cognac-cask-finish-rum",
+        destination: "/produkt/abuelo-xv-finish-collection-napoleon-rom-2",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-oloroso-sherry-cask-finish-rum",
+        destination: "/produkt/ron-abuelo-anejo-xv-oloroso-sherry-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-tawny-port-cask-finish-rum",
+        destination: "/produkt/abuelo-xv-15-ar-tawny-port-cask-finish-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-xii-anos-two-oaks",
+        destination: "/produkt/abuelo-xii-two-oaks-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-xii-anos-two-oaks-panama-rom",
+        destination: "/produkt/abuelo-xii-two-oaks-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-xii-three-angels-rom",
+        destination: "/produkt/abuelo-xii-anos-three-angels-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-xii-two-oaks-panama-rom-1",
+        destination: "/produkt/abuelo-xii-two-oaks-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-xv-15-ar-oloroso-sherry-cask-finish-rom",
+        destination: "/produkt/ron-abuelo-anejo-xv-oloroso-sherry-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-xv-napoleon-cognac-cask-finish",
+        destination: "/produkt/abuelo-xv-finish-collection-napoleon-rom-2",
+        permanent: true,
+      },
+      {
+        source: "/produkt/adelphi-diamond-2010-13-ar-single-estate-guyana-rum",
+        destination: "/produkt/diamond-2010-2023-adelphi-selection-13-ar-single-estate-guyana-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/appleton-2002-hearts-collection-single-estate-rum-jamaica",
+        destination: "/produkt/appleton-estate-hearts-collection-2002-velier-jamaica-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/appleton-estate-12-ars-rare-casks-jamaica-rum",
+        destination: "/produkt/appleton-estate-rare-casks-12-ar-blended-jamaica-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/appleton-estate-8-ars-reserve-blend-rom",
+        destination: "/produkt/appleton-estate-8-ar-reserve-blend-jamaica-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/austrian-empire-navy-solera-rum-18-ars",
+        destination: "/produkt/navy-rum-solera-18-yo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/autentico-nativo-overproof-rum-2",
+        destination: "/produkt/autentico-nativo-overproof-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/bayou-spiced-2",
+        destination: "/produkt/bayou-spiced",
+        permanent: true,
+      },
+      {
+        source: "/produkt/black-tot-finest-caribbean-rum",
+        destination: "/produkt/black-tot-rum-finest-caribbean",
+        permanent: true,
+      },
+      {
+        source: "/produkt/black-tot-master-blender-s-reserve-2022-edition-rum",
+        destination: "/produkt/black-tot-master-blender-s-reserve-2022",
+        permanent: true,
+      },
+      {
+        source: "/produkt/brugal-1888-rom-2",
+        destination: "/produkt/brugal-1888-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/brugal-maestro-reserva",
+        destination: "/produkt/brugal-maestro-reserva-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/cdi-compagnie-des-indes-jamaica-rum-navy-strength",
+        destination: "/produkt/compagnie-des-indes-cdi-jamaica-navy-strength",
+        permanent: true,
+      },
+      {
+        source: "/produkt/cdi-guyana-armagnac-cask-finish-high-proof",
+        destination: "/produkt/cdi-guyana-armagnac-cask-finish-high-proof-denmark",
+        permanent: true,
+      },
+      {
+        source: "/produkt/clement-canne-bleue-blanc-agricole",
+        destination: "/produkt/clement-blanc-canne-bleue-rhum-agricole",
+        permanent: true,
+      },
+      {
+        source: "/produkt/clement-xo-rhum-vieux-agricole-martinique",
+        destination: "/produkt/clement-rhum-vieux-agricole-xo-martinique-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/collectors-series-no-1-imperial-navy-blend-10-11-ars-rum-romdeluxe",
+        destination: "/produkt/romdeluxe-imperial-navy-rom-10-11-ar-collectors-series-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/collectors-series-no-10-barbados-19-ars-rum-romdeluxe",
+        destination: "/produkt/romdeluxe-collectors-series-rum-10-barbados-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/collectors-series-no-12-guyana-16-ars-rum-romdeluxe",
+        destination: "/produkt/romdeluxe-collectors-series-rum-12-guyana-single-cask-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/collectors-series-no-14-barbados-17-ars-rum-romdeluxe",
+        destination: "/produkt/romdeluxe-collectors-series-rum-14-barbados-single-cask-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/collectors-series-no-15-jamaica-17-ars-rum-romdeluxe",
+        destination: "/produkt/romdeluxe-collectors-series-rum-15-jamaica-single-cask-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/compagnie-des-indes-14-ars-guyana-armagnac-cask-finish-rum",
+        destination: "/produkt/compagnie-des-indes-guyana-14-ans-armagnac-finish-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/compagnie-des-indes-jamaica-5-ar-navy-strength",
+        destination: "/produkt/compagnie-des-indes-cdi-jamaica-navy-strength",
+        permanent: true,
+      },
+      {
+        source: "/produkt/compagnie-des-indes-jamaica-5-years",
+        destination: "/produkt/compagnie-des-indes-jamaica-5-ar",
+        permanent: true,
+      },
+      {
+        source: "/produkt/compagnie-des-indes-pacifico-panama-thailand-6-ars",
+        destination: "/produkt/compagnie-des-indes-cdi-pacifico-panama-thailand",
+        permanent: true,
+      },
+      {
+        source: "/produkt/compagnie-des-indes-rum-latino-venezuela-4-ars-bourbon-cask",
+        destination: "/produkt/cdi-compagnie-des-indes-latino-4-years-rum-venezuela",
+        permanent: true,
+      },
+      {
+        source: "/produkt/diplomatico-barbet-distillery-collection-no-2",
+        destination: "/produkt/diplomatico-distillery-collection-n-2-barbet",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-12-years-fine-old-barbados-rum",
+        destination: "/produkt/doorly-s-fine-old-rum-12-yo-barbados",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-14-ars",
+        destination: "/produkt/doorly-s-14-ar-fine-old-barbados-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-3-ar-fine-old-white-rum-barbados",
+        destination: "/produkt/doorly-s-3-ar-fine-old-barbados-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-3-years-old-fine-old-barbados-white-rum",
+        destination: "/produkt/doorly-s-3-ar-fine-old-barbados-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-5-years-old-fine-old-barbados-rum",
+        destination: "/produkt/doorly-s-5-ar-fine-old-barbados-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-fine-old-12yo-barbados-rum",
+        destination: "/produkt/doorly-s-fine-old-rum-12-yo-barbados",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-fine-old-8-yo-barbados-rum",
+        destination: "/produkt/doorly-s-8-ar-fine-old-rum-barbados",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-fine-old-rum-12-yo-barbados-2",
+        destination: "/produkt/doorly-s-fine-old-rum-12-yo-barbados",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-fine-old-rum-14-yo-barbados",
+        destination: "/produkt/doorly-s-14-ar-fine-old-barbados-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-fine-old-rum-14-yo-barbados-2",
+        destination: "/produkt/doorly-s-14-ar-fine-old-barbados-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/doorly-s-xo-fine-old-rum-barbados-rom",
+        destination: "/produkt/doorly-s-xo-fine-old-barbados-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/edrington-denmark-brugal-maestro-reserva",
+        destination: "/produkt/brugal-maestro-reserva-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/el-dorado-12-ars",
+        destination: "/produkt/el-dorado-12-ars-2",
+        permanent: true,
+      },
+      {
+        source: "/produkt/el-dorado-15-ars",
+        destination: "/produkt/el-dorado-rum-15-ar",
+        permanent: true,
+      },
+      {
+        source: "/produkt/el-ron-prohibido-15-ar-solera",
+        destination: "/produkt/el-ron-prohibido-15",
+        permanent: true,
+      },
+      {
+        source: "/produkt/el-ron-prohibido-22-ar-solera-rom",
+        destination: "/produkt/el-ron-prohibido-reserva-22-ar-solera",
+        permanent: true,
+      },
+      {
+        source: "/produkt/el-ron-prohibido-solera-12-rom",
+        destination: "/produkt/el-ron-prohibido-12-ar-mexico-solera-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/english-harbour-sherry-cask-rum",
+        destination: "/produkt/english-harbour-sherry-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/espero-caribbean-orange",
+        destination: "/produkt/espero-caribbean-orange-liqueur",
+        permanent: true,
+      },
+      {
+        source: "/produkt/fano-skibsrom-havfruen-4",
+        destination: "/produkt/fano-skibsrom-havfruen",
+        permanent: true,
+      },
+      {
+        source: "/produkt/fano-skibsrom-havmanden-5",
+        destination: "/produkt/fano-skibsrom-havmanden",
+        permanent: true,
+      },
+      {
+        source: "/produkt/fano-skibsrom-sohesten-4",
+        destination: "/produkt/fano-skibsrom-sohesten",
+        permanent: true,
+      },
+      {
+        source: "/produkt/foursquare-indomitas-15-ars-single-blended-rum-foursquare-velier",
+        destination: "/produkt/foursquare-15-years-old-indomitas-single-blended-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/great-dane-extra-sweet",
+        destination: "/produkt/great-dane-extra-sweet-spirit-drink",
+        permanent: true,
+      },
+      {
+        source: "/produkt/great-dane-white-rum",
+        destination: "/produkt/skotlander-great-dane-white-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-1753",
+        destination: "/produkt/hampden-estate-1753-pure-single-jamaica-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-1753-2",
+        destination: "/produkt/hampden-estate-1753-pure-single-jamaica-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-2-y-o-2024-hgml-cognac-cask-665-jamaican-sister-jamaican-single-cask-jamaican-rum",
+        destination: "/produkt/hampden-2-y-o-2024-hgml-cognac-cask-665-jamaican-sister",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-2-y-o-2024-hlcf-cognac-cask-1759-jamaican-giant-swallowtail-single-cask-jamaican-rum",
+        destination: "/produkt/hampden-2-y-o-2024-hlcf-cognac-cask-1759-jamaican-giant-swallowtail",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-2010lrok",
+        destination: "/produkt/hampden-estate-2010-lrok",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-hlcf-classic-2",
+        destination: "/produkt/hampden-estate-hlcf-classic",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-hlcf-classic-pure-single-jamaican-rum",
+        destination: "/produkt/hampden-estate-hlcf-classic",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-lrok-2010-pure-single-jamaican-rum",
+        destination: "/produkt/hampden-estate-2010-lrok",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-pagos-batch-3-pure-single-jamaican-rum",
+        destination: "/produkt/hampden-estate-pagos-jamaica-pure-single-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-pagos-batch-4-high-esters-jamaican-pure-single-rum",
+        destination: "/produkt/hampden-pagos-batch-4-jamaican-rum-high-esters",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-great-house-distillery-edition-2025-2",
+        destination: "/produkt/hampden-great-house-distillery-edition-2025",
+        permanent: true,
+      },
+      {
+        source: "/produkt/limited-batch-series-ghana-2020-rum-romdeluxe",
+        destination: "/produkt/romdeluxe-limited-batch-series-ghana-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/limited-batch-series-nicaragua-21-ars-rum-romdeluxe",
+        destination: "/produkt/romdeluxe-limited-batch-series-nicaragua-21-ars-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/macnairs-exploration-rom-unpeated",
+        destination: "/produkt/macnairs-unpeated-exploration-rum-jamaica",
+        permanent: true,
+      },
+      {
+        source: "/produkt/malteco-25-ars-rum-reserva-rara",
+        destination: "/produkt/malteco-rum-25-ar-reserva-panama-1",
+        permanent: true,
+      },
+      {
+        source: "/produkt/malteco-rum-25-ar-reserva-panama",
+        destination: "/produkt/ron-malteco-25-ar",
+        permanent: true,
+      },
+      {
+        source: "/produkt/mez-clado-jule-edition-2",
+        destination: "/produkt/mez-clado-jule-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/mez-clado-prestige",
+        destination: "/produkt/mezclado-prestige",
+        permanent: true,
+      },
+      {
+        source: "/produkt/mezclado-jule-edition",
+        destination: "/produkt/mez-clado-jule-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/mezclado-jule-edition-limited",
+        destination: "/produkt/mez-clado-limited-jule-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/millonario-15-reserva-especial",
+        destination: "/produkt/ron-millonario-numero-15-reserva-especial-peru-spirit-drink",
+        permanent: true,
+      },
+      {
+        source: "/produkt/mister-fogg-navy-rum",
+        destination: "/produkt/planteray-mister-fogg-navy-rum-fl-70-2",
+        permanent: true,
+      },
+      {
+        source: "/produkt/nacional-rums-of-jamaica-cambridge-stce-2010",
+        destination: "/produkt/national-rums-of-jamaica-cambridge-stce",
+        permanent: true,
+      },
+      {
+        source: "/produkt/nacional-rums-of-jamaica-cambridge-stce-2010-12-ars-jamaica-rum",
+        destination: "/produkt/national-rums-of-jamaica-cambridge-stce",
+        permanent: true,
+      },
+      {
+        source: "/produkt/navy-island-rum-xo-reserve",
+        destination: "/produkt/navy-island-jamaica-rum-xo-reserve",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-royal-danish-navy-naval-cadet",
+        destination: "/produkt/a-h-riise-royal-danish-navy-naval-cadet",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-xo-reserve-175-anniversary-a-h-riise",
+        destination: "/produkt/old-st-croix-xo-reserve-175-years-anniversary",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-15-anos-malt-whisky-finish",
+        destination: "/produkt/opthimus-15-ar-barricas-de-malt-whisky-finish-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-15-ar-solera-malt-whisky-finish-den-dominikanske-republik",
+        destination: "/produkt/opthimus-15-ar-barricas-de-malt-whisky-finish-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-15-ar-solera-oporto-finish-den-dominikanske-republik",
+        destination: "/produkt/opthimus-15-ar-oporto-rum-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-25-anos-malt-whisky-finish",
+        destination: "/produkt/opthimus-25-ar-solera-rom-malt-whisky-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-barricas-de-oporto-finish-25-ar",
+        destination: "/produkt/opthimus-25-ar-solera-oporto-finish-den-dominikanske-republik",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-barricas-de-oporto-finish-25-ar-2",
+        destination: "/produkt/opthimus-25-ar-solera-oporto-finish-den-dominikanske-republik",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-malt-whisky-finish-15-ar",
+        destination: "/produkt/opthimus-15-ar-barricas-de-malt-whisky-finish-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-malt-whisky-finish-15-ar-2",
+        destination: "/produkt/opthimus-15-ar-barricas-de-malt-whisky-finish-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-malt-whisky-finish-25-ar",
+        destination: "/produkt/opthimus-25-ar-solera-rom-malt-whisky-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/pampero-aniversario-reserva-exclusiva",
+        destination: "/produkt/pampero-aniversario-extra-anejo-reserva-exclusiva-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/papalin-4-years-old-haiti",
+        destination: "/produkt/papalin-4-years-haiti-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/patridom-reserva-especial-fl-70-2",
+        destination: "/produkt/1423-aps-patridom-reserva-especial",
+        permanent: true,
+      },
+      {
+        source: "/produkt/patridom-reserve-especial",
+        destination: "/produkt/1423-aps-patridom-reserva-especial",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ping-x-plantation-26-ar-trinidad",
+        destination: "/produkt/plantation-ping-x-trinidad-26-years",
+        permanent: true,
+      },
+      {
+        source: "/produkt/plantation-black-cask-2025",
+        destination: "/produkt/planteray-black-cask-2025-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/plantation-extreme-no-5-2007-barbados-rum",
+        destination: "/produkt/plantation-barbados-extreme-no-5-wird-vintage-2007",
+        permanent: true,
+      },
+      {
+        source: "/produkt/plantation-gran-anejo-2",
+        destination: "/produkt/plantation-gran-anejo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/plantation-guyana-vintage-2007-limited-edition",
+        destination: "/produkt/plantation-guyana-2007-one-time-limited-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/plantation-sealander",
+        destination: "/produkt/sealander-plantation-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/plantation-sealander-rom",
+        destination: "/produkt/sealander-plantation-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/plantation-venezuela-vintage-2010-limited-edition",
+        destination: "/produkt/plantation-venezuela-2010-one-time-limited-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-3-star-white-rum-fl-70-2",
+        destination: "/produkt/planteray-3-stars-white-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-3-stars-white-rum-2",
+        destination: "/produkt/planteray-3-stars-white-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-cut-dry-artisanal-coconut-rom",
+        destination: "/produkt/planteray-cut-dry-artisanal-coconut-rum-fl-70-2",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-grenada-2011-ping-17-grenada-distillery",
+        destination: "/produkt/planteray-grenada-distillers-ping-17",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-grenada-distillers-ping-17-2",
+        destination: "/produkt/planteray-grenada-distillers-ping-17",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-jamaica-long-pond-distillery-itp-ping-16-2",
+        destination: "/produkt/planteray-jamaica-long-pond-distillery-itp-ping-16",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-original-dark",
+        destination: "/produkt/planteray-original-dark-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-original-dark-fl-70-2",
+        destination: "/produkt/planteray-original-dark-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-overproof-oftd-artisanal-rom",
+        destination: "/produkt/planteray-overproof-oftd-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-prestige-cellar-jamica-stce-1995-31ar",
+        destination: "/produkt/planteray-rum-jamaica-stce-1995-prestige-cellar-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-rum-mister-fogg-navy-rum",
+        destination: "/produkt/planteray-mister-fogg-navy-rum-fl-70-2",
+        permanent: true,
+      },
+      {
+        source: "/produkt/planteray-trinidad-vintage-2003-2",
+        destination: "/produkt/planteray-trinidad-vintage-2003",
+        permanent: true,
+      },
+      {
+        source: "/produkt/puntacana-club-ron-muy-viejo",
+        destination: "/produkt/punta-cana-club-ron-muy-viejo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/pusser-s-select-aged-151-navy-strength-rum",
+        destination: "/produkt/pusser-s-rum-select-age-151",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rammstein-limited-edition-cognac-cask-finish-blended-rom",
+        destination: "/produkt/rammstein-rum-cognac-cask-finish-limited-edition",
+        permanent: true,
+      },
+      {
+        source: "/produkt/renaissance-rum-white-alligator-single-cask-rum",
+        destination: "/produkt/renaissance-2018-white-alligator-single-cask-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rhum-jm-xo-tres-vieux-agricole-rhum-martinique",
+        destination: "/produkt/rhum-jm-tres-vieux-rhum-agricole-xo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/river-antoine-rivers-royale-grenadian-rum-blanc",
+        destination: "/produkt/rivers-antoine-royal-grenadian-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rivers-royale-grenadian-rum",
+        destination: "/produkt/rivers-antoine-royal-grenadian-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/romdeluxe-collectors-series-rum-8-dominican-republic-single-cask-rom",
+        destination: "/produkt/romdeluxe-collectors-series-rum-no-8-dominican-republic",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-1914-edicion-gatun-panama",
+        destination: "/produkt/ron-1914-edicion-gatun",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-abuelo-anejo-xv-tawny-port-cask-finish",
+        destination: "/produkt/abuelo-xv-15-ar-tawny-port-cask-finish-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-barcelo-imperial",
+        destination: "/produkt/barcelo-imperial-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cartavio-12-ar-solera-peru-rom",
+        destination: "/produkt/ron-cartavio-12-anos-solera",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cartavio-solera-12-ar",
+        destination: "/produkt/ron-cartavio-12-anos-solera",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cartavio-xo-18-ars",
+        destination: "/produkt/ron-cartavio-xo-18-anos",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cristobal-santa-maria-sherry-cask-finish-2025",
+        destination: "/produkt/1423-cristobal-santa-maria-sherry-cask-finish-2025",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cueva-1501-panama-rum-san-blas-exclusiva-12-solera-rom",
+        destination: "/produkt/ron-cueva-san-blas-exclusiva-12-panama-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cueva-1501-sistema-12-panama-2",
+        destination: "/produkt/ron-cueva-1501-panama-rum-sistema-12-solera",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cueva-1501-sistema-30-panama",
+        destination: "/produkt/ron-cueva-1501-sistema-solera-30-panama-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cueva-1501-sistema-8-panama",
+        destination: "/produkt/ron-cueva-1501-panama-rum-sistema-8-solera",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cueva-las-perlas-elegante-panama-rum",
+        destination: "/produkt/ron-cueva-las-perlas-elegante-18-panama-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cueva-san-blas-exclusiva-12-panama-rum-2",
+        destination: "/produkt/ron-cueva-san-blas-exclusiva-12-panama-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cueva-sueno-del-chagres-25-panama-rom",
+        destination: "/produkt/ron-cueva-1501-panama-rum-sueno-del-chagres-25-solera-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cueva-sueno-del-chagres-25-panama-rum",
+        destination: "/produkt/ron-cueva-1501-panama-rum-sueno-del-chagres-25-solera-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-esclavo-xo",
+        destination: "/produkt/ron-esclavo-xo-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-esclavo-xo-2",
+        destination: "/produkt/ron-esclavo-patridom-xo-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-esclavo-xo-cask",
+        destination: "/produkt/ron-esclavo-patridom-xo-cask",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-millonario-10th-aniversario-cincuenta",
+        destination: "/produkt/ron-millonario-10-aniversario-cincuenta-peru-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-millonario-aniversario-cincuenta-10-ars-rom",
+        destination: "/produkt/ron-millonario-10-aniversario-cincuenta-peru-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-millonario-numero-15-reserva-especial-1",
+        destination: "/produkt/ron-millonario-numero-15-reserva-especial-peru-spirit-drink",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-millonario-numero-15-reserva-rum",
+        destination: "/produkt/ron-millonario-numero-15-reserva-especial-peru-spirit-drink",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-millonario-xo-reserva-especial-rum",
+        destination: "/produkt/ron-millonario-xo-reserva-especial",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-millonario-xo-reserva-espicial",
+        destination: "/produkt/ron-millonario-xo-reserva-especial",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-patridom-seleccion-exclusiva-12-solera",
+        destination: "/produkt/patridom-seleccion-exclusiva-solera-12-ar",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-patridom-xo-limited-edition-marsala-wine-cask-finish",
+        destination: "/produkt/patridom-xo-limited-edition-marsala-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-patridom-xo-limited-edition-tawny-port-cask-finish",
+        destination: "/produkt/patridom-xo-limited-edition-tawny-port-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-quorhum-12-anos-solera-den-dominikanske-republik",
+        destination: "/produkt/ron-quorhum-12-ar-solera-rom-fra-den-dominikanske-republik",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-sostenible-15-yo-la-isabella-2008",
+        destination: "/produkt/ron-sostenible-15-ar-la-isabela-2008-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-sostenible-15yo-la-isabela-2008",
+        destination: "/produkt/ron-sostenible-15-ar-la-isabela-2008-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-sostenible-8-ars-rom",
+        destination: "/produkt/ron-sostenible-8-ar-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-sostenible-la-isabela-2008-15-ars-rom",
+        destination: "/produkt/ron-sostenible-15-ar-la-isabela-2008-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-sostenible-trible-cask-8-yo",
+        destination: "/produkt/ron-sostenible-8-ar-triple-cask-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-zacapa-la-pasion-heavenly-cask-collection",
+        destination: "/produkt/ron-zacapa-heavenly-cask-la-pasion-2023",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-18-years-old-panama-rum",
+        destination: "/produkt/rum-nation-panama-18-ar-decanter",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-2002-barbados-8-ar",
+        destination: "/produkt/rum-nation-barbados-8-y-o",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-barbados-8-yo",
+        destination: "/produkt/rum-nation-barbados-8-y-o",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-british-guyana-7-ar-cask-strength",
+        destination: "/produkt/rum-nation-british-guyana-2020-release-7-ar-cask-strength-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-british-guyana-7-yo-cask-strenght",
+        destination: "/produkt/rum-nation-british-guyana-2020-release-7-ar-cask-strength-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-demerara-no-14-solera",
+        destination: "/produkt/rum-nation-solera-no-14-demerara-guyana",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-demerara-nr-14",
+        destination: "/produkt/rum-nation-solera-no-14-demerara-guyana",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-guadeloupe-blanc-rom-agricole",
+        destination: "/produkt/rum-nation-guadeloupe-blanc-rhum-agricole",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-jamaica-5-ar-cask-strength-sherry-cask-oloroso",
+        destination: "/produkt/rum-nation-jamaica-5-ar-cask-strength",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-jamaica-5-ar-sherry-finish-2",
+        destination: "/produkt/rum-nation-jamaica-5-ar-oloroso-sherry-finish-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-jamaica-5-ars",
+        destination: "/produkt/rum-nation-jamaica-5-ar",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-panama-10-ar",
+        destination: "/produkt/rum-nation-panama-10-ar-3",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-panama-10-ars",
+        destination: "/produkt/rum-nation-panama-10-ar-3",
+        permanent: true,
+      },
+      {
+        source: "/produkt/rum-nation-panama-18-years-decanter",
+        destination: "/produkt/rum-nation-panama-18-ar-decanter",
+        permanent: true,
+      },
+      {
+        source: "/produkt/s-b-s-origin-dominican-republic-aroma-grande-white-rum",
+        destination: "/produkt/sbs-origin-dominican-republic-aroma-grande-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/selected-series-5-ars-dominican-republic-no-2-rom-de-luxe",
+        destination: "/produkt/romdeluxe-selected-series-rum-no-2-dominican-republic-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/selected-series-caribbean-blend-no-4-rom-de-luxe",
+        destination: "/produkt/romdeluxe-selected-series-rum-no-4-caribbean-blend-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/smith-cross-traditional-jamaica-rum-hayman-s-rom",
+        destination: "/produkt/smith-cross-traditional-jamaica-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/takamaka-extra-noir-rum",
+        destination: "/produkt/takamaka-extra-noir-charred-cask-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/takamaka-kreol-cask-rum",
+        destination: "/produkt/takamaka-kreol-cask-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/velier-foursquare-plenipotenziario-single-blended-rum",
+        destination: "/produkt/foursquare-plenipotenziario-12-ar-single-blended-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/velier-guyana-2004-small-batch-old-guyana-rum",
+        destination: "/produkt/guyana-2004-small-batch-velier",
+        permanent: true,
+      },
+      {
+        source: "/produkt/volbeat-seal-the-deal-rum-2",
+        destination: "/produkt/volbeat-seal-the-deal-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/wild-series-no-30-trinidad-30-ars-single-cask-rum-romdeluxe",
+        destination: "/produkt/romdeluxe-wild-series-rum-30-trinidad-single-cask-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/wild-series-no-40-australia-15-ars-single-cask-romdeluxe",
+        destination: "/produkt/romdeluxe-wild-series-rum-40-australia-2007-single-cask-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/wild-series-origins-no-5-guadeloupe",
+        destination: "/produkt/romdeluxe-wild-series-origin-no-5-guadeloupe-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/zacapa-23-y-o-la-pasion-heavenly-cask-collection",
+        destination: "/produkt/ron-zacapa-heavenly-cask-la-pasion-2023",
+        permanent: true,
+      },
+      {
+        source: "/produkt/zafra-master-reserve-30-ar-2",
+        destination: "/produkt/zafra-master-reserve-30-ar",
+        permanent: true,
+      },
+      {
+        source: "/produkt/zafra-master-reserve-30-ars",
+        destination: "/produkt/zafra-master-reserve-30-ar",
+        permanent: true,
+      },
     ];
   },
 };
