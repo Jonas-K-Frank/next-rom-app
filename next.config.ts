@@ -2122,6 +2122,35 @@ const nextConfig: NextConfig = {
         destination: "/produkt/worthy-park-special-cask-finish-calvados-10-y-o-mork-jamaicansk-romflaske-worthy-park-calvados-finish-10-ar-pot-still-rom-med-aeble-og-traenoter-worthy-park-jamaica-calvados-finish-limited-edition-10-ar-gammel-romflaske",
         permanent: true,
       },
+      // ===== FUSIONSRUNDE 11 (2026-12-20): Diplomatico Reserva Exclusiva =====
+      // 2 klynger / 6 tabere. Journal: scripts/fusion/fusion_round11_redirects.md
+      // NB: /produkt/diplomatico-reserva-exclusiva-2 fandtes allerede som redirect
+      // (tidligere runde, samme destination) — ikke duplikeret her.
+      {
+        source: "/produkt/diplomatico-reserva-exclusiva-gb",
+        destination: "/produkt/diplomatico-reserva-exclusiva-ron-antiguo-1",
+        permanent: true,
+      },
+      {
+        source: "/produkt/diplomatico-reserva-exclusiva-rum",
+        destination: "/produkt/diplomatico-reserva-exclusiva-ron-antiguo-1",
+        permanent: true,
+      },
+      {
+        source: "/produkt/diplomatico-reserva-exclusiva",
+        destination: "/produkt/diplomatico-reserva-exclusiva-ron-antiguo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/diplomatico-reserva-exclusiva-fl-35",
+        destination: "/produkt/diplomatico-reserva-exclusiva-ron-antiguo",
+        permanent: true,
+      },
+      {
+        source: "/produkt/mini-diplomatico-reserva-exclusiva-rum",
+        destination: "/produkt/diplomatico-reserva-exclusiva-ron-antiguo",
+        permanent: true,
+      },
     ];
   },
 };
