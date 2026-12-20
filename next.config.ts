@@ -59,6 +59,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "gilavin.dk" },
       { protocol: "https", hostname: "www.gludvin.dk" },
       { protocol: "https", hostname: "vordingborgvinhandel.dk" },
+      // 2026-12-20: Hr. Skov (Magento /media/iopt/catalog — samme iopt-mønster
+      // som Vinkyperen)
+      { protocol: "https", hostname: "www.hrskov.dk" },
     ],
     // AVIF først (mindste filer, bred browserunderstøttelse), WebP som fallback.
     formats: ["image/avif", "image/webp"],
