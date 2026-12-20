@@ -212,3 +212,7 @@ wild-series-origins-no-5-guadeloupe|romdeluxe-wild-series-origin-no-5-guadeloupe
 zacapa-23-y-o-la-pasion-heavenly-cask-collection|ron-zacapa-heavenly-cask-la-pasion-2023
 zafra-master-reserve-30-ar-2|zafra-master-reserve-30-ar
 zafra-master-reserve-30-ars|zafra-master-reserve-30-ar
+
+# Runde 9-tilskud (2026-12-20): Wild Series No. 57-magnum
+# romdeluxe-wild-series-rum-no-57-jamaica-2024-magnum -> romdeluxe-wild-series-rum-57-jamaica-berlin-rumfest-2024-magnum-single-cask-rom
+# Samme udgivelse (Cask 305 HGML, Berlin Rumfest 2024, 45 magnum-flasker, 150 cl, 84,5%%). Rombo-taber fuseret ind i Whisky.dk-keeper (aeldste id). Insertet i next.config.ts efter runde 9-blokkens hovedafsnit.

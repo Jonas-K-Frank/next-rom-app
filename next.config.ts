@@ -1893,6 +1893,235 @@ const nextConfig: NextConfig = {
         destination: "/produkt/zafra-master-reserve-30-ar",
         permanent: true,
       },
+      // Runde 9-tilskud (2026-12-20): Wild Series No. 57-magnum, Rombo-taber -> Whisky.dk-keeper
+      {
+        source: "/produkt/romdeluxe-wild-series-rum-no-57-jamaica-2024-magnum",
+        destination: "/produkt/romdeluxe-wild-series-rum-57-jamaica-berlin-rumfest-2024-magnum-single-cask-rom",
+        permanent: true,
+      },
+      // Fusionsrunde 10 (2026-12-20): Havnens-kandidatrunde, 31 klynger / 44 tabere,
+      // 3.580 -> 3.535 produkter (incl. Wild Series No. 57-tilskuddet ovenfor).
+      // Journal: scripts/fusion/fusion_round10_redirects.md
+      {
+        source: "/produkt/espero-caribbean-banana-rum-liquer",
+        destination: "/produkt/a-michler-ron-espero-caribbean-banana-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-espero-caribbean-banana-rum",
+        destination: "/produkt/a-michler-ron-espero-caribbean-banana-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/espero-caribbean-coconut-rum-40-procent-gaveaeske-med-to-glas",
+        destination: "/produkt/a-michler-ron-espero-coconut-rum-gavesaet-med-2-glas-romlikor",
+        permanent: true,
+      },
+      {
+        source: "/produkt/espero-caribbean-coconut",
+        destination: "/produkt/a-michler-ron-espero-coconut-rum-romlikor",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-espero-coconut-rum",
+        destination: "/produkt/a-michler-ron-espero-coconut-rum-romlikor",
+        permanent: true,
+      },
+      {
+        source: "/produkt/autentico-nativo-overproof-panama",
+        destination: "/produkt/autentico-nativo-overproof-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/autentico-nativo-15-y-o-romflaske-fra-panama-med-15-ars-lagring-autentico-nativo-15-y-o-modnet-panamansk-rom-med-vanilje-og-torret-frugt-autentico-nativo-15-ar-gammel-rom-panama-mork-flaske-med-elegant-label",
+        destination: "/produkt/autentico-nativo-rum-15-ars",
+        permanent: true,
+      },
+      {
+        source: "/produkt/autentico-nativo-rum-xo",
+        destination: "/produkt/autentico-nativo-xo-panama-elegant-mork-romflaske-panama-rom-autentico-nativo-xo-lagret-i-cognacfadsfade-autentico-nativo-xo-premium-panamansk-rom-med-gylden-ravfarve",
+        permanent: true,
+      },
+      {
+        source: "/produkt/don-q-151-overproof-rom",
+        destination: "/produkt/don-q-151-overproof-puerto-rico-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/don-q-151-proof",
+        destination: "/produkt/don-q-151-overproof-puerto-rico-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/don-q-double-wood-port-cask-finish",
+        destination: "/produkt/don-q-double-cask-port-finish-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/english-harbour-5-y-o-madeira-cask-finish",
+        destination: "/produkt/english-harbour-madeira-cask-finish-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/oliver-s-exquisito-1990",
+        destination: "/produkt/exquisito-1990-oliver-ron-de-santo-domingo-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/oliver-s-exquisito-soleras-1990-rom",
+        destination: "/produkt/exquisito-1990-oliver-ron-de-santo-domingo-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/alt-tekst-alternativ-tekst-monsters-of-rum-jamaica-mork-og-intens-jamaicansk-romflaske-jamaica-rum-monsters-of-rum-kraftfuld-stil-fra-caribien-monsters-of-rum-jamaica-hojester-rom-med-tropisk-frugtkarakter",
+        destination: "/produkt/monsters-of-rum-anansi-jamaicansk-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/monsters-of-rum-colombia",
+        destination: "/produkt/monsters-of-rum-caiman-colombiansk-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/navy-island-jamaica-navy-str",
+        destination: "/produkt/navy-island-navy-strength-jamaica",
+        permanent: true,
+      },
+      {
+        source: "/produkt/navy-island-navy-strength-rom",
+        destination: "/produkt/navy-island-navy-strength-jamaica",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-elixir-orange-grove-2",
+        destination: "/produkt/old-st-croix-elixir-orange-grove",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-elixir-orange-grove-fl-70-2",
+        destination: "/produkt/old-st-croix-elixir-orange-grove",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-royal-danish-navy-strength-sukkerrorsbaseret-spiritus",
+        destination: "/produkt/old-st-croix-royal-danish-navy-strength",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-master-selection-12",
+        destination: "/produkt/opthimus-12-master-selection-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-rum-12-master-selection",
+        destination: "/produkt/opthimus-12-master-selection-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-21-magna-cum-laude-rom",
+        destination: "/produkt/opthimus-magna-cum-laude-21",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-25-summa-cum-laude-rom",
+        destination: "/produkt/opthimus-summa-cum-laude-25",
+        permanent: true,
+      },
+      {
+        source: "/produkt/oliver-oliver-puntacana-tesoro-xo",
+        destination: "/produkt/puntacana-tesoro",
+        permanent: true,
+      },
+      {
+        source: "/produkt/quorhum-encanto-13-artisanal-rum-2",
+        destination: "/produkt/quorhum-encanto-13-yo-artisanal-rum-flaske-med-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-quorhum-encanto",
+        destination: "/produkt/quorhum-encanto-13-yo-artisanal-rum-flaske-med-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/quorhum-port-cask-limited-edition-rum",
+        destination: "/produkt/quorhum-port-cask-limited-edition-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/quorhum-terra-nova-16-artisanal-rum-2",
+        destination: "/produkt/quorhum-terra-nova-16-years-artisanal-rum-flaske-med-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-sostenible-8-ar-triple-cask-rom",
+        destination: "/produkt/ron-sostenible-8-ar-triple-cask-the-conscious-choice-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-sostenible-triple-cask-8-y-o",
+        destination: "/produkt/ron-sostenible-8-ar-triple-cask-the-conscious-choice-dominikanske-republik-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/venezuela-xo-25th-anniversary-rum-nation",
+        destination: "/produkt/rum-nation-venezuela-xo-25th-anniversary",
+        permanent: true,
+      },
+      {
+        source: "/produkt/eksklusiv-flaske-af-ron-santiago-de-cuba-20-years-old-extra-anejo-rom-i-elegant-gaveaeske",
+        destination: "/produkt/santiago-de-cuba-20-ars-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-santiago-de-cuba-20-ars-extra-anejo-gran-reserva-cuba",
+        destination: "/produkt/santiago-de-cuba-20-ars-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-santiago-de-cuba-20-y-o-extra-anejo",
+        destination: "/produkt/santiago-de-cuba-20-ars-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ostrigsk-inlander-rum-med-karamel-krydderier-og-toastet-sukker-perfekt-til-cocktails-og-varme-drikke",
+        destination: "/produkt/stroh-80-2",
+        permanent: true,
+      },
+      {
+        source: "/produkt/stroh-jagertee-2",
+        destination: "/produkt/stroh-jagertee",
+        permanent: true,
+      },
+      {
+        source: "/produkt/stroh-80-original-inlander-rum-1-liters-flaske-med-den-ikoniske-buede-form-og-orange-etiket-fra-havnens-vin",
+        destination: "/produkt/stroh-original",
+        permanent: true,
+      },
+      {
+        source: "/produkt/takamaka-blanc-rum",
+        destination: "/produkt/takamaka-blanc-seychellerne-hvid-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/takamaka-rum-blanc-lys-romflaske-med-eksotisk-etiket-fra-seychellerne-hos-havnens-vin",
+        destination: "/produkt/takamaka-blanc-seychellerne-hvid-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/terra-verde-cask-strength-x-o",
+        destination: "/produkt/terra-verde-xo-cask-strength",
+        permanent: true,
+      },
+      {
+        source: "/produkt/worthy-park-rom-calvados-finish-limited-edt",
+        destination: "/produkt/worthy-park-special-cask-finish-calvados-10-y-o-mork-jamaicansk-romflaske-worthy-park-calvados-finish-10-ar-pot-still-rom-med-aeble-og-traenoter-worthy-park-jamaica-calvados-finish-limited-edition-10-ar-gammel-romflaske",
+        permanent: true,
+      },
+      {
+        source: "/produkt/worthy-park-special-cask-series-calvados-rom",
+        destination: "/produkt/worthy-park-special-cask-finish-calvados-10-y-o-mork-jamaicansk-romflaske-worthy-park-calvados-finish-10-ar-pot-still-rom-med-aeble-og-traenoter-worthy-park-jamaica-calvados-finish-limited-edition-10-ar-gammel-romflaske",
+        permanent: true,
+      },
     ];
   },
 };
