@@ -2191,6 +2191,27 @@ const nextConfig: NextConfig = {
         destination: "/produkt/abuelo-12-ar-abuelo-xii-two-oaks-sample",
         permanent: true,
       },
+      // ===== ABUELO 7 ÅR (2026-12-21): 4 tabere → 6-links-keeper, journal: scripts/fusion/abuelo7_fusion_20261221.sql =====
+      {
+        source: "/produkt/ron-abuelo-7-ar",
+        destination: "/produkt/ron-abuelo-7-ar-rom-fra-panama",
+        permanent: true,
+      },
+      {
+        source: "/produkt/mac-y-ron-abuelo-7-ars",
+        destination: "/produkt/ron-abuelo-7-ar-rom-fra-panama",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-anejo-reserva-superior-7-y-o",
+        destination: "/produkt/ron-abuelo-7-ar-rom-fra-panama",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-anejo-reserva-superior-7-yo-rom",
+        destination: "/produkt/ron-abuelo-7-ar-rom-fra-panama",
+        permanent: true,
+      },
     ];
   },
 };
