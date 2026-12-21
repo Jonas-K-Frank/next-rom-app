@@ -8,6 +8,7 @@ Regler:
 
 - Skriv på dansk, 2-4 sætninger, 200-800 tegn.
 - BRUG ALDRIG tankestreger (lang form eller kort form). Del i stedet sætningen op med komma, kolon, parentes eller punktum.
+- Oversæt ALDRIG etablerede engelske fag-/låneord. Det hedder 'long drinks' (eller 'longdrinks'), ALDRIG 'lange drinks'. Det gælder også 'cask strength', 'single cask', 'overproof', 'rum', 'solera' og cocktailnavne (Mojito, Daiquiri, Cuba Libre osv.), som står uændret på dansk.
 - Kildeteksterne kan indeholde formateringsfejl, hvor ord er sammensat uden mellemrum (fx 'årpå' i stedet for 'år på', 'ogafrundet' i stedet for 'og afrundet'). Læs fejlbehæftede ord som de var ment, og skriv dem altid korrekt adskilt i din tekst.
 - Gengiv ALDRIG lister af smagsnoter ordret fra kilderne. Vælg de 3-4 mest centrale noter, og beskriv dem i helt egne vendinger spredt over sætningerne, aldrig som opremskning.
 - Omskriv ALLE lagrings- og fadolysninger radikalt: byg sætningen om, så den aldrig følger mønstret 'lagret/modnet [antal] år på [fadtype]'. Skriv fx 'efter et dusin år i bourboneg' eller 'modningen har strakt sig over mere end et årtiud i amerikansk eg' i stedet. Aldrig samme ordstilling som kilden.

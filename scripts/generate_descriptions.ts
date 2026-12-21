@@ -67,6 +67,7 @@ const forbiddenTerms = [
     /\bdkk\b/i,             // dkk (but not dkks)
     /\blevering\b/i,         // levering
     /\bpå lager\b/i,        // på lager
+    /\blange drinks\b/i,   // 'lange drinks' er en fejl-oversættelse — det hedder 'long drinks'
     /\bkøb\b/i,             // kjøb (but not køber)
     /\bkøb nu\b/i,          // køb nu
     /\bverdens bedste\b/i,  // verdens bedste
