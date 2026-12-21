@@ -2151,6 +2151,24 @@ const nextConfig: NextConfig = {
         destination: "/produkt/diplomatico-reserva-exclusiva-ron-antiguo",
         permanent: true,
       },
+      // ===== FUSIONSRUNDE 11b (2026-12-21): El Dorado 12 års/years =====
+      // Journal: scripts/fusion/fusion_round11b_redirects.md
+      {
+        source: "/produkt/el-dorado-12-ars-2",
+        destination: "/produkt/el-dorado-12-years",
+        permanent: true,
+      },
+      {
+        source: "/produkt/el-dorado-12-ar-rom",
+        destination: "/produkt/el-dorado-12-years",
+        permanent: true,
+      },
+      // ===== FUSIONSRUNDE 11c (2026-12-21): Havana Club Añejo 3 (v3-audit-bonus) =====
+      {
+        source: "/produkt/anejo-3-yo-rum",
+        destination: "/produkt/havana-club-anejo-3-anos",
+        permanent: true,
+      },
     ];
   },
 };

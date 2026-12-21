@@ -4,7 +4,6 @@ import { BackButton } from "@/components/back-button";
 import { notFound } from "next/navigation";
 import { getProductDetail } from "@/lib/data/products";
 import { cleanDisplayName } from "@/lib/utils";
-import { PriceChart } from "@/components/price-chart";
 import { PencilFrame } from "@/components/pencil-frame";
 import {
   Table,
@@ -85,16 +84,7 @@ export default async function ProductPage({
     notFound();
   }
 
-  // Beregn hasRealDevelopment: true hvis mindst ét link har ≥2 priser hvor min ≠ max
-  const hasRealDevelopment = product.priceHistory.some((point) => {
-    const pricesForRetailer = product.priceHistory
-      .filter(p => p.retailerName === point.retailerName)
-      .map(p => p.price);
-    if (pricesForRetailer.length < 2) return false;
-    const min = Math.min(...pricesForRetailer);
-    const max = Math.max(...pricesForRetailer);
-    return min !== max;
-  });
+
 
   // Type assertion: offers are filtered to only include in-stock with non-null prices
   const offers = product.offers as Array<{
@@ -253,7 +243,7 @@ export default async function ProductPage({
       {offers.length > 0 && (
         <section>
           <h2 className="mb-3 text-xl font-bold">Pris pr. forhandler</h2>
-          <div className="relative rounded-lg bg-[#FBFBF2] px-5 py-2">
+          <div className="relative hidden rounded-lg bg-[#FBFBF2] px-5 py-7 sm:block">
             <PencilFrame />
             <Table className="relative z-10">
               <TableHeader>
@@ -349,21 +339,6 @@ export default async function ProductPage({
       {/* Edge-case: ingen tilbud */}
       {offers.length === 0 && (
         <p className="text-sm text-muted-foreground">Produktet er i øjeblikket udsolgt alle steder.</p>
-      )}
-
-      {/* TRIN 6: Prisudvikling nederst, betinget */}
-      {hasRealDevelopment && (
-        <section>
-          <h2 className="mb-3 text-xl font-bold">Prisudvikling</h2>
-          <div className="relative rounded-lg p-6">
-            {/* NB: ingen bg her — PencilFrames hvide fyld ligger præcis
-                indenfor stregen; en container-baggrund stikker udenfor. */}
-            <PencilFrame />
-            <div className="relative z-10">
-              <PriceChart priceHistory={product.priceHistory} />
-            </div>
-          </div>
-        </section>
       )}
     </main>
   );
