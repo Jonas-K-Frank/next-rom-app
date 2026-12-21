@@ -2175,6 +2175,22 @@ const nextConfig: NextConfig = {
         destination: "/produkt/ron-santiago-de-cuba-12-ar-extra-anejo-cuba-rom",
         permanent: true,
       },
+      // ===== ABUELO-GAVEÆSKE (2026-12-21): 3 tabere → Rombo-keeper, journal: scripts/fusion/abuelo_giftbox_fusion_20261221.sql =====
+      {
+        source: "/produkt/abuelo-12-ar-anejo-abuelo-two-oaks-giftbox",
+        destination: "/produkt/abuelo-12-ar-abuelo-xii-two-oaks-sample",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-12yo-abuelo-two-oaks",
+        destination: "/produkt/abuelo-12-ar-abuelo-xii-two-oaks-sample",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-12yo-abuelo-two-oaks-rom",
+        destination: "/produkt/abuelo-12-ar-abuelo-xii-two-oaks-sample",
+        permanent: true,
+      },
     ];
   },
 };
