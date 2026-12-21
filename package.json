@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "tsx --test tests/search.test.ts",
     "generate:descriptions": "tsx scripts/generate_descriptions.ts",
     "generate:descriptions:rerun": "tsx scripts/generate_descriptions.ts --rerun-failed",
     "generate:descriptions:regenerate": "tsx scripts/generate_descriptions.ts --regenerate-all",

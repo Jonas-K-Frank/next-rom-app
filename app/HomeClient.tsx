@@ -12,6 +12,7 @@ import {
   getFiltersSnapshot,
   parseFilters,
 } from "@/components/filter-selects";
+import { parsePriceQuery } from "@/lib/search/query";
 import type { ProductListItem, MonthlyFind, CatalogStats } from "@/lib/data/products";
 
 const PAGE_SIZE = 48;
@@ -29,7 +30,7 @@ export default function Home({
   const pendingScroll = useRef<number | null>(null);
 
   // Filtre (land + pris) styres af URL-parametre (?land=...&pris=...) og
-  // læses via useSyncExternalStore: topmenuens dropdowns skriver URL'en
+  // læses via useSyncExternalStore: filters-dropdownene skriver URL'en
   // (history.replaceState + event), forsiden abonnerer og filtrerer.
   // Server-snapshot er tom streng = ingen filtre i SSR/HTML.
   const filterQuery = useSyncExternalStore(
@@ -206,14 +207,21 @@ export default function Home({
     ) {
       return false;
     }
-    const query = searchQuery.toLowerCase();
+    // Søgetekst med evt. pris-del adskilt: teksten matches mod
+    // produktfelterne, pris-delen mod lowestPrice (fx "rom under 500"
+    // = tekstsøgning "rom" OG pris maks 500).
+    const { text: query, min: priceMin, max: priceMax } =
+      parsePriceQuery(searchQuery);
+    if (priceMin !== null && product.lowestPrice < priceMin) return false;
+    if (priceMax !== null && product.lowestPrice >= priceMax) return false;
     if (!query) return true;
-    return (
-      product.name.toLowerCase().includes(query) ||
-      (product.brand?.toLowerCase().includes(query) ?? false) ||
-      (product.category?.toLowerCase().includes(query) ?? false) ||
-      (product.country?.toLowerCase().includes(query) ?? false)
-    );
+    // Ordvis matching: ALLE ord skal findes ét eller andet sted i
+    // produktets felter — "jamaica rom" matcher dermed et produkt,
+    // hvor "jamaica" står i land-feltet og "rom" i navnet/kategorien,
+    // selvom ingen ét felt indeholder hele sætningen.
+    const haystack =
+      `${product.name} ${product.brand ?? ""} ${product.category ?? ""} ${product.country ?? ""}`.toLowerCase();
+    return query.split(" ").every((word) => haystack.includes(word));
   });
 
   const useFilteredList = Boolean(searchQuery) || hasActiveFilters;
@@ -234,6 +242,14 @@ export default function Home({
             (kort ville ellers skimte igennem i side-margenerne). */}
         <div className="sticky top-0 z-30 -mx-4 bg-[#FBFBF2] px-4 py-4">
           <SearchField searchQuery={searchQuery} onSearchChange={handleSearchChange} />
+          {/* Land- og pris-filtre er FJERNET (Jonas' valg 2026-12-21):
+              søgeboksen kan det hele nu: land, kategori, brand og pris
+              (fx "Jamaica under 500 kr."). URL-filtrene (?land=...&pris=...)
+              virker stadig for gamle bookmarks, men der er ingen UI mere.
+              Lærebog til brugeren: eksemplet herunder viser pris-mønstrene. */}
+          <p className="mt-3 text-sm text-muted-foreground">
+            Søg på navn, land, kategori eller pris: fx <span className="text-foreground font-medium">»Jamaica under 500 kr.«</span>, <span className="text-foreground font-medium">»rom mellem 200 og 400 kr.«</span> eller <span className="text-foreground font-medium">»Cuba rom til 500 kr.«</span>
+          </p>
         </div>
 
         <div className={`transition-all duration-500 overflow-hidden ${useFilteredList ? "max-h-0 opacity-0 mb-0" : "max-h-[500px] opacity-100 mb-6"}`}>
@@ -255,7 +271,7 @@ export default function Home({
             {searchQuery
               ? `Ingen produkter fundet for "${searchQuery}"`
               : hasActiveFilters
-                ? "Ingen rom matcher dine filtre. Vælg eventuelt \"Alle lande\" eller \"Alle priser\" i topmenuen."
+                ? "Ingen rom matcher dine filtre. Prøv eventuelt at udvide søgningen."
                 : "Kataloget kunne ikke indlæses. Prøv at genindlæse siden."}
           </p>
         ) : (

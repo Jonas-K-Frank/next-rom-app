@@ -10,7 +10,7 @@ import {
 } from "@/components/filter-bar";
 
 /**
- * Land- og pris-filtre til topmenuen (kun på forsiden).
+ * Land- og pris-filtre til forsiden — vist under søgefeltet
  * Stylet i blyant-universet: lukket knap = roteret stempel à la
  * "Om Romkataloget"-menupunktet, åbent panel = PencilFrame-kort i
  * "Månedens fund"-stil (standard-stregtryk, rounded-lg, papir-baggrund,
@@ -136,7 +136,7 @@ function StampDropdown({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`inline-flex items-center gap-1.5 rounded-[2px] border-2 px-3 py-0.5 text-[11px] font-bold tracking-[2px] uppercase transition-transform ${
+        className={`inline-flex items-center gap-2 rounded-[2px] border-2 px-4 py-1.5 text-sm font-bold tracking-[2px] uppercase transition-transform ${
           valueLabel
             ? "border-pencil-accent bg-pencil-accent text-background"
             : "border-pencil-accent/80 text-pencil-accent hover:rotate-0"
@@ -150,7 +150,7 @@ function StampDropdown({
         )}
         <span
           aria-hidden="true"
-          className={`text-[9px] transition-transform ${open ? "rotate-180" : ""}`}
+          className={`text-[11px] transition-transform ${open ? "rotate-180" : ""}`}
         >
           ▼
         </span>
@@ -160,7 +160,7 @@ function StampDropdown({
         <div
           role="listbox"
           aria-label={label}
-          className="absolute right-0 top-[calc(100%+10px)] z-50 w-56"
+          className="absolute left-0 top-[calc(100%+10px)] z-50 w-64"
         >
           {/* Kort i "Månedens fund"-stil: PencilFrame med standard-tryk
               (tynde streger, blyant-følelsen bor i krus og kurver),
@@ -170,7 +170,7 @@ function StampDropdown({
             <div className="absolute inset-0 z-0">
               <PencilFrame />
             </div>
-            <div className="pencil-scroll-mask relative z-10 max-h-56 overflow-y-auto py-3 pb-5">
+            <div className="pencil-scroll-mask relative z-10 max-h-72 overflow-y-auto py-3 pb-5">
               <button
                 type="button"
                 role="option"
@@ -179,7 +179,7 @@ function StampDropdown({
                   onClear();
                   setOpen(false);
                 }}
-                className={`block w-full px-5 py-1.5 text-left text-[12px] uppercase tracking-[1px] transition-colors hover:text-pencil-accent ${
+                className={`block w-full px-5 py-2 text-left text-sm uppercase tracking-[1px] transition-colors hover:text-pencil-accent ${
                   value === null
                     ? "font-bold text-pencil-accent"
                     : "text-foreground/80"
@@ -199,7 +199,7 @@ function StampDropdown({
                       onSelect(option.value);
                       setOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between px-5 py-1.5 text-left text-[12px] uppercase tracking-[1px] transition-colors hover:text-pencil-accent ${
+                    className={`flex w-full items-center justify-between px-5 py-2 text-left text-sm uppercase tracking-[1px] transition-colors hover:text-pencil-accent ${
                       selected
                         ? "font-bold text-pencil-accent"
                         : "text-foreground/80"

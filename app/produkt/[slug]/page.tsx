@@ -53,7 +53,7 @@ export async function generateMetadata({
   const title = `${displayName}${details ? ` (${details})` : ""} | Romkataloget`;
   const description = cheapestPrice !== null
     ? `${displayName} koster ${priceFormatter.format(cheapestPrice)} ${shopSuffix}. Se pris, lagerstatus og prishistorik på Romkataloget.`
-    : `${displayName} — pris, lagerstatus og prishistorik fra danske forhandlere, samlet på Romkataloget.`;
+    : `${displayName}: pris, lagerstatus og prishistorik fra danske forhandlere, samlet på Romkataloget.`;
 
   return {
     title,
@@ -275,7 +275,7 @@ export default async function ProductPage({
                     <TableCell className="hidden md:table-cell">
                       {offer.scrapedAt
                         ? dateFormatter.format(new Date(offer.scrapedAt))
-                        : "—"}
+                        : ""}
                     </TableCell>
                     <TableCell>
                       <a

@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export function Hero({ stats }: { stats: CatalogStats }) {
   return (
-    <section className="py-12">
+    <section className="pt-12 pb-4">
       <div className="mx-auto max-w-5xl px-4">
         <div className="grid gap-8 sm:grid-cols-2">
           <div>
