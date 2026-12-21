@@ -2169,6 +2169,12 @@ const nextConfig: NextConfig = {
         destination: "/produkt/havana-club-anejo-3-anos",
         permanent: true,
       },
+      // ===== SANTIAGO DE CUBA 12 ÅR (2026-12-21): screenshot-dublet, journal: scripts/fusion/santiago_12_fusion_20261221.sql =====
+      {
+        source: "/produkt/santiago-de-cuba-12-ar",
+        destination: "/produkt/ron-santiago-de-cuba-12-ar-extra-anejo-cuba-rom",
+        permanent: true,
+      },
     ];
   },
 };

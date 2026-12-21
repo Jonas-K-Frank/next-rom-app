@@ -40,6 +40,7 @@ OUT = Path(__file__).resolve().parents[1] / "import" / "whiskyeksperten_backfill
 WANTED_KEYS = {
     "varetype", "destilleri", "mærke", "maerke", "land", "alder",
     "ikke koldfiltreret", "koldfiltreret", "naturlig farve", "region",
+    "aftapper",
     "fad", "modning", "råvare", "ravarer", "alkohol", "volumen", "ide",
 }
 # Rækker vi ALDRIG medtager
@@ -54,6 +55,13 @@ def get(url: str, session: requests.Session) -> str:
 
 def sq(s: str) -> str:
     return s.replace("'", "''")
+
+
+def www_variant(url: str) -> str:
+    """www-blanding (kendt Whiskyeksperten-fælle): DB-links findes i begge former."""
+    if "://www." in url:
+        return url.replace("://www.", "://", 1)
+    return url.replace("://", "://www.", 1)
 
 
 def extract_fact_rows(html: str) -> List[Tuple[str, str]]:
@@ -75,6 +83,19 @@ def extract_fact_rows(html: str) -> List[Tuple[str, str]]:
         ):
             seen.add((key, value))
             rows.append((key, value))
+
+    # product_meta-blok (2026-12-21, verificeret i recon/whiskyeksperten/):
+    # <div id="product_meta"><ul><li>Varetype<br><a ...>Mørk</a></li>...
+    # VÆRDI hentes fra anker-/span-TEKSTEN, ikke href — og kun inden for
+    # blokken, så filter-links fra menuen (varetype=... i href) ikke støjer ind.
+    m_meta = re.search(
+        r'<div id="product_meta">.*?<ul>(.*?)</ul>', html, re.S | re.I
+    )
+    if m_meta:
+        for m in re.finditer(r"<li>(.*?)</li>", m_meta.group(1), re.S | re.I):
+            parts = re.split(r"<br\s*/?>", m.group(1), maxsplit=1)
+            if len(parts) == 2:
+                add(parts[0], parts[1])
 
     # table: <th>Nøgle</th><td>Værdi</td>
     for m in re.finditer(r"<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>", html, re.S | re.I):
@@ -161,7 +182,8 @@ def main() -> None:
         for url, desc in updates:
             lines.append(
                 f"UPDATE product_retailer_links SET description = '{sq(desc)}' "
-                f"WHERE product_url = '{sq(url)}' AND (description IS NULL OR length(coalesce(description,'')) <= 40);"
+                f"WHERE product_url IN ('{sq(url)}', '{sq(www_variant(url))}') "
+                f"AND (description IS NULL OR length(coalesce(description,'')) <= 40);"
             )
         lines.append("COMMIT;")
         OUT.parent.mkdir(parents=True, exist_ok=True)
