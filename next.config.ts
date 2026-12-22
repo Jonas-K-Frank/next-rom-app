@@ -2212,6 +2212,37 @@ const nextConfig: NextConfig = {
         destination: "/produkt/ron-abuelo-7-ar-rom-fra-panama",
         permanent: true,
       },
+      // ===== ABUELO 12 ÅR (2026-12-22): 6 tabere → 3-links-keeper, journal: scripts/fusion/abuelo12_fusion_20261222.sql =====
+      {
+        source: "/produkt/abuelo-anejo-12-years-rom",
+        destination: "/produkt/ron-abuelo-12-ar-gran-reserva-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-12-ar-anejo-gran-reserva",
+        destination: "/produkt/ron-abuelo-12-ar-gran-reserva-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/abuelo-anejo-gran-reserva-12-ars-rom",
+        destination: "/produkt/ron-abuelo-12-ar-gran-reserva-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-abuelo-12-ar",
+        destination: "/produkt/ron-abuelo-12-ar-gran-reserva-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-abuelo-anejo-12-anos",
+        destination: "/produkt/ron-abuelo-12-ar-gran-reserva-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/mac-y-ron-abuelo-12-ars",
+        destination: "/produkt/ron-abuelo-12-ar-gran-reserva-rum",
+        permanent: true,
+      },
     ];
   },
 };

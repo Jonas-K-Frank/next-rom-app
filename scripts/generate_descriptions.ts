@@ -84,6 +84,90 @@ const forbiddenTerms = [
     /\bsammenlign\b/i        // sammenlign
 ];
 
+// Brand → korrekt oprindelsesland (landeadjektiv). Bruges af checkCountryClaims:
+// en beskrivelse må ALDRIG påstå "(andet landeadjektiv) rom" om et kendt brand.
+// KUN clear-cut brands; komplekse (Bacardi: cubansk arv/puertoricansk produktion,
+// Matusalem, Malecon: cubansk stil/panamansk produktion) er bevidst udeladt.
+const BRAND_COUNTRY: Record<string, string> = {
+    'abuelo': 'panamansk',
+    'zacapa': 'guatemalansk',
+    'botran': 'guatemalansk',
+    'flor de cana': 'nicaraguansk',
+    'flor de caña': 'nicaraguansk',
+    'centenario': 'costaricansk',
+    'izalco': 'salvadoransk',
+    'dictador': 'colombiansk',
+    'barcelo': 'dominikansk',
+    'barceló': 'dominikansk',
+    'brugal': 'dominikansk',
+    'macorix': 'dominikansk',
+    'havana club': 'cubansk',
+    'santiago de cuba': 'cubansk',
+    'mulata': 'cubansk',
+    'legendario': 'cubansk',
+    'caney': 'cubansk',
+    'santero': 'cubansk',
+    'pampero': 'venezuelansk',
+    'diplomatico': 'venezuelansk',
+    'santa teresa': 'venezuelansk',
+    'el dorado': 'guyansk',
+    'hampden': 'jamaicansk',
+    'appleton': 'jamaicansk',
+    'foursquare': 'barbadisk',
+    'mount gay': 'barbadisk',
+    'clement': 'martiniquaisk',
+    'rhum jm': 'martiniquaisk',
+    'trois rivieres': 'martiniquaisk',
+    'neisson': 'martiniquaisk',
+    'saint james': 'martiniquaisk',
+    'longueteau': 'guadeloupisk',
+    'savanna': 'reunionsk',
+    'old monk': 'indisk',
+    'tanduay': 'filippinsk',
+};
+
+// Landeadjektiver der kan optræde som oprindelses-påstand '(adj) rom'.
+// 'amerikansk', 'fransk', 'spansk' osv. er udeladt — de optræder lovligt om fade.
+const COUNTRY_ADJECTIVES = [
+    'cubansk', 'panamansk', 'nicaraguansk', 'guatemalansk', 'costaricansk',
+    'salvadoransk', 'honduransk', 'colombiansk', 'dominikansk', 'venezuelansk',
+    'guyansk', 'jamaicansk', 'barbadisk', 'trinidadiansk', 'martiniquaisk',
+    'guadeloupisk', 'reunionsk', 'haitisk', 'indisk', 'filippinsk',
+    'mexicansk', 'brasiliansk', 'peruviansk',
+];
+
+function checkCountryClaims(text: string, productName?: string): [boolean, string] {
+    if (!productName) return [true, ""];
+    const nameLower = productName.toLowerCase();
+
+    // Find brand i produktnavnet: TIDLIGST i navnet vinder.
+    // ("Flor de Caña Centenario 18" → flor de cana (linje-navn), ikke centenario-brandet;
+    //  "Ron Zacapa Centenario" → zacapa)
+    let brand: string | null = null;
+    let correct: string | null = null;
+    let brandPos: number = -1;
+    for (const [b, country] of Object.entries(BRAND_COUNTRY)) {
+        const pos = nameLower.indexOf(b);
+        if (pos !== -1 && (brand === null || pos < brandPos)) {
+            brand = b;
+            correct = country;
+            brandPos = pos;
+        }
+    }
+    if (!brand || !correct) return [true, ""];
+
+    // Find oprindelses-påstande '(adj) rom' i den genererede tekst
+    const claims = new Set<string>();
+    for (const adj of COUNTRY_ADJECTIVES) {
+        if (new RegExp(`\\b${adj}\\s+rom\\b`, "i").test(text)) claims.add(adj);
+    }
+    claims.delete(correct); // korrekt påstand er tilladt
+    if (claims.size > 0) {
+        return [false, `COUNTRY (påstår [${Array.from(claims).join(", ")}] rom om ${brand}, som er ${correct})`];
+    }
+    return [true, ""];
+}
+
 // Type definitions
 interface ProductDescription {
     productId: string;
@@ -389,9 +473,14 @@ function validateDescription(
     }
     
     const [forbiddenOk, forbiddenError] = checkForbiddenTerms(text);
+    const [countryOk, countryError] = checkCountryClaims(text, productName);
     if (!forbiddenOk) {
         errorCodes.push(forbiddenError);
         validationDetails.forbidden_terms = forbiddenError;
+    }
+    if (!countryOk) {
+        errorCodes.push(countryError);
+        validationDetails.country_claim = countryError;
     }
     
     let status: 'PASS' | 'FAIL' | 'LLM_REVIEW' = 'PASS';
