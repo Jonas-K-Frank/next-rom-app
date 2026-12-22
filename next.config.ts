@@ -2316,6 +2316,109 @@ const nextConfig: NextConfig = {
         destination: "/produkt/old-st-croix-danish-navy-frigate-jylland",
         permanent: true,
       },
+      // ===== CRISTOBAL SANTA MARIA-FAMILIEN (2026-12-22): 6 klynger, 8 tabere, journal: scripts/fusion/cristobal_santa_maria_fusion_20261222.sql =====
+      {
+        source: "/produkt/cristobal-santa-maria-calvados-finish",
+        destination: "/produkt/1423-cristobal-santa-maria-calvados-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cristobal-santa-maria-calvados-finish-dominikanske-republik-rom",
+        destination: "/produkt/1423-cristobal-santa-maria-calvados-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cristobal-santa-maria-red-wine-cask-finish-dominikanske-republik-rom",
+        destination: "/produkt/1423-cristobal-santa-maria-red-wine-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cristobal-santa-maria-moscatel-finish-dominikanske-republik-rom",
+        destination: "/produkt/1423-ron-cristobal-santa-maria-moscatel-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cristobal-santa-maria-pineau-cask-finish",
+        destination: "/produkt/1423-ron-cristobal-santa-maria-pineau-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cristobal-santa-maria-pineau-de-charentes-finish-dominikanske-republik-rom",
+        destination: "/produkt/1423-ron-cristobal-santa-maria-pineau-cask-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cristobal-santa-maria-2009-vintage-dominikanske-republik-rom",
+        destination: "/produkt/1423-ron-cristobal-santa-maria-vintage-2009",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cristobal-santa-maria-px-sherry-finish-2025-dominikanske-republik-rom",
+        destination: "/produkt/1423-cristobal-santa-maria-sherry-cask-finish-2025",
+        permanent: true,
+      },
+      // ===== EMPEROR-FAMILIEN (2026-12-22): 4 klynger, 6 tabere, journal: scripts/fusion/emperor_familie_fusion_20261222.sql =====
+      {
+        source: "/produkt/emperor-mauritian-rum-private-collection-chateau-pape-clement-finish",
+        destination: "/produkt/emperor-private-collection-chateau-pape-clement-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/emperor-private-collection-mauritius-rom-chateau-pape-clement-finish",
+        destination: "/produkt/emperor-private-collection-chateau-pape-clement-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/emperor-rum-private-collection-chateau-pape-clement-finish",
+        destination: "/produkt/emperor-private-collection-chateau-pape-clement-finish",
+        permanent: true,
+      },
+      {
+        source: "/produkt/emperor-mauritian-rum-heritage",
+        destination: "/produkt/emperor-heritage-premium-mauritian-blended-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/emperor-mauritian-rum-aged-blend-sherry-finish",
+        destination: "/produkt/emperor-rom-sherry-finish-premium-mauritian-blended-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/emperor-mauritian-rum-royal-spiced",
+        destination: "/produkt/emperor-rom-royal-spiced-premium-mauritian-blended-rum",
+        permanent: true,
+      },
+      // ===== SMÅBATCH (2026-12-22): Volbeat, Pusser's x2, Duppy Share, Santos Dumont, Trois Rivières, journal: scripts/fusion/smabatch_fusion_20261222.sql =====
+      {
+        source: "/produkt/volbeat-seal-the-deal-premium-solera-caribbean-rom",
+        destination: "/produkt/volbeat-seal-the-deal-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/pusser-s-blue-label-rom",
+        destination: "/produkt/pusser-s-blue-label-british-navy-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/pussers-rum-night-watch-black-strap-mork-rom",
+        destination: "/produkt/pusser-s-night-watch-black-strap-rum-1",
+        permanent: true,
+      },
+      {
+        source: "/produkt/duppy-share-legacy-xo-spiced-rom",
+        destination: "/produkt/the-duppy-share-legacy-edition-xo-spiced-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/santos-dumont-heritage-brasilien-rom",
+        destination: "/produkt/santos-dumont-heritage",
+        permanent: true,
+      },
+      {
+        source: "/produkt/trois-rivieres-cuvee-de-locean-rhum-agricole-blanc-martinique-rom",
+        destination: "/produkt/trois-rivieres-cuvee-de-locean-2",
+        permanent: true,
+      },
     ];
   },
 };
