@@ -2419,6 +2419,172 @@ const nextConfig: NextConfig = {
         destination: "/produkt/trois-rivieres-cuvee-de-locean-2",
         permanent: true,
       },
+      // ===== BUCKET A-BATCH (2026-12-23): Appleton 21, Barceló Onyx, Eminente x2, Hampden Pagos B4, journal: scripts/fusion/bucket_a_fusion_20261223.sql =====
+      {
+        source: "/produkt/appleton-estate-21-ar-limited-edition",
+        destination: "/produkt/appleton-estate-21-year-old",
+        permanent: true,
+      },
+      {
+        source: "/produkt/appleton-estate-21-ar-nassau-valley-casks-rom",
+        destination: "/produkt/appleton-estate-21-year-old",
+        permanent: true,
+      },
+      {
+        source: "/produkt/appleton-estate-21-ar-single-estate-nassau-valley-cask-jamaica-rom",
+        destination: "/produkt/appleton-estate-21-year-old",
+        permanent: true,
+      },
+      {
+        source: "/produkt/appleton-estate-21-ar-single-estate-rum-jamaica",
+        destination: "/produkt/appleton-estate-21-year-old",
+        permanent: true,
+      },
+      {
+        source: "/produkt/appleton-estate-21-yo-jamaica-rum-fl-70-2",
+        destination: "/produkt/appleton-estate-21-year-old",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-barcelo-imperial-onyx-dominikanske-republik-rom",
+        destination: "/produkt/barcelo-imperial-onyx",
+        permanent: true,
+      },
+      {
+        source: "/produkt/eminente-ambar-claro",
+        destination: "/produkt/eminente-ambar-claro-3-ars-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/eminente-ambar-claro-rom",
+        destination: "/produkt/eminente-ambar-claro-3-ars-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/eminente-reserva-7-ars-rom",
+        destination: "/produkt/eminente-rom-7-ar-cuba-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/eminente-reserva-rom",
+        destination: "/produkt/eminente-rom-7-ar-cuba-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-pagos-4-high-esters",
+        destination: "/produkt/hampden-pagos-batch-4-jamaican-rum-high-esters",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-pagos-batch-4-high-esters",
+        destination: "/produkt/hampden-pagos-batch-4-jamaican-rum-high-esters",
+        permanent: true,
+      },
+      // ===== PAGOS-SLUTSTRYG + PX SHERRY (2026-12-23), journal: scripts/fusion/pagos_og_px_fusion_20261223.sql =====
+      {
+        source: "/produkt/hampden-estate-pagos-jamaica-pure-single-rom",
+        destination: "/produkt/hampden-pagos-batch-4-jamaican-rum-high-esters",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-estate-pagos-2023-jamaica-rum",
+        destination: "/produkt/hampden-pagos-batch-4-jamaican-rum-high-esters",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hampden-pagos-batch-3-2024",
+        destination: "/produkt/hampden-pagos-batch-4-jamaican-rum-high-esters",
+        permanent: true,
+      },
+      {
+        source: "/produkt/ron-cristobal-santa-maria-2009-px-sherry-cask",
+        destination: "/produkt/ron-cristobal-santa-maria-px-sherry-finish-dominikanske-republik-rom",
+        permanent: true,
+      },
+      // ===== BUCKET B SIKRE (2026-12-23): Renegade x2, Opthimus Oporto, HOHW XO/Spiced, Bombarda, journal: scripts/fusion/bucket_b_fusion_20261223.sql =====
+      {
+        source: "/produkt/renegade-cane-rum-pre-cask-dunfermline-column-still",
+        destination: "/produkt/renegade-dunfermline-column-still",
+        permanent: true,
+      },
+      {
+        source: "/produkt/renegade-single-farm-origin-pre-cask-column-still-dunfermline-c1-rom",
+        destination: "/produkt/renegade-dunfermline-column-still",
+        permanent: true,
+      },
+      {
+        source: "/produkt/renegade-cane-rum-pre-cask-dunfermline-pot-still",
+        destination: "/produkt/renegade-dunfermline-pot-still",
+        permanent: true,
+      },
+      {
+        source: "/produkt/renegade-single-farm-origin-pre-cask-pot-still-dunfermline-p1-rom",
+        destination: "/produkt/renegade-dunfermline-pot-still",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-25-anos-solera-metodo-solera-oporto-ron-artesanal",
+        destination: "/produkt/opthimus-25-ar-solera-oporto-finish-den-dominikanske-republik",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-25-ar-solera-rom-oporto-finish",
+        destination: "/produkt/opthimus-25-ar-solera-oporto-finish-den-dominikanske-republik",
+        permanent: true,
+      },
+      {
+        source: "/produkt/come-hell-or-high-water-xo-rom",
+        destination: "/produkt/come-hell-or-high-water-xo-giftpack",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hell-or-high-water-xo",
+        destination: "/produkt/come-hell-or-high-water-xo-giftpack",
+        permanent: true,
+      },
+      {
+        source: "/produkt/hell-or-high-water-xo-small-batch-rom",
+        destination: "/produkt/come-hell-or-high-water-xo-giftpack",
+        permanent: true,
+      },
+      {
+        source: "/produkt/come-hell-or-high-water-spiced-rum",
+        destination: "/produkt/hell-or-high-water-spiced-spirit-drink-small-batch-rom",
+        permanent: true,
+      },
+      // HOHW XO-slutstry (2026-12-23): Holte = samme XO, journal: scripts/fusion/hohw_xo_holte_fusion_20261223.sql
+      {
+        source: "/produkt/hell-or-high-water-rom",
+        destination: "/produkt/come-hell-or-high-water-xo-giftpack",
+        permanent: true,
+      },
+      // OPTHIMUS 21 (2026-12-23): to ægte produkter (Jonas-etiket), journal: scripts/fusion/opthimus_21_fusion_20261223.sql
+      {
+        source: "/produkt/opthimus-21-ar-den-dominikanske-republik",
+        destination: "/produkt/opthimus-21-anos-magna-cum-laude",
+        permanent: true,
+      },
+      {
+        source: "/produkt/opthimus-dominicano-21-ar",
+        destination: "/produkt/opthimus-21-anos-magna-cum-laude",
+        permanent: true,
+      },
+      // OPTHIMUS 25 (2026-12-23): Spitus 38% = regular (Jonas-etiket), journal: scripts/fusion/opthimus_25_fusion_20261223.sql
+      {
+        source: "/produkt/opthimus-25-anos-summa-cum-laude",
+        destination: "/produkt/opthimus-25-years-solera-ron-artesanal",
+        permanent: true,
+      },
+      {
+        source: "/produkt/bombarda-falconet-dark-8-ar-med-lyst-stativ-sort-flaske-blended-dark-caribbean-rom",
+        destination: "/produkt/bombarda-falconet-dark-8-ar-sort-flaske-blended-dark-caribbean-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/bombarda-falconet-dark-8-ar-med-sort-stativ-sort-flaske-blended-dark-caribbean-rom",
+        destination: "/produkt/bombarda-falconet-dark-8-ar-sort-flaske-blended-dark-caribbean-rom",
+        permanent: true,
+      },
     ];
   },
 };
