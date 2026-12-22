@@ -2243,6 +2243,79 @@ const nextConfig: NextConfig = {
         destination: "/produkt/ron-abuelo-12-ar-gran-reserva-rum",
         permanent: true,
       },
+      // ===== ADMIRAL RODNEY HMS FORMIDABLE (2026-12-22): 1 taber → keeper, journal: scripts/fusion/admiral_rodney_formidable_fusion_20261222.sql =====
+      {
+        source: "/produkt/admiral-rodney-hms-formidable",
+        destination: "/produkt/admiral-rodney-hms-formidable-st-lucia-rom",
+        permanent: true,
+      },
+      // ===== ADMIRAL RODNEY-FLÅDEN (2026-12-22): Monarch/Princessa/Royal Oak, journal: scripts/fusion/admiral_rodney_fleet_fusion_20261222.sql =====
+      {
+        source: "/produkt/admiral-rodney-hms-monarch-rum",
+        destination: "/produkt/admiral-rodney-hms-monarch-st-lucia-rom",
+        permanent: true,
+      },
+      {
+        source: "/produkt/admiral-rodney-hms-princessa-st-lucia-rom",
+        destination: "/produkt/admiral-rodney-hms-princessa-rum",
+        permanent: true,
+      },
+      {
+        source: "/produkt/admiral-rodney-hms-royal-oak-st-lucia-rom",
+        destination: "/produkt/admiral-rodney-hms-royal-oak",
+        permanent: true,
+      },
+      // ===== A.H. RIISE / OLD ST. CROIX-FAMILIEN (2026-12-22): 5 klynger, 10 tabere, journal: scripts/fusion/ah_riise_familie_fusion_20261222.sql =====
+      {
+        source: "/produkt/old-st-croix-non-plus-ultra-very-rare",
+        destination: "/produkt/a-h-riise-non-plus-ultra-very-rare",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-non-plus-ultra-very-rare-old-edition",
+        destination: "/produkt/a-h-riise-non-plus-ultra-very-rare",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-spirits-a-h-riise-non-plus-ultra-ambre-d-or-excellence",
+        destination: "/produkt/old-st-croix-non-plus-ultra-ambre-d-or-excellence",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-non-plus-ultra-ambre-d-or-excellence-fl-70-2",
+        destination: "/produkt/old-st-croix-non-plus-ultra-ambre-d-or-excellence",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-spirits-a-h-riise-the-thin-blue-line-denmark",
+        destination: "/produkt/old-st-croix-xo-reserve-the-thin-blue-line",
+        permanent: true,
+      },
+      {
+        source: "/produkt/a-h-riise-xo-thin-blue-line",
+        destination: "/produkt/old-st-croix-xo-reserve-the-thin-blue-line",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-xo-reserve-the-thin-blue-line-fl-70-2",
+        destination: "/produkt/old-st-croix-xo-reserve-the-thin-blue-line",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-frogman-conventus-ranae",
+        destination: "/produkt/a-h-riise-spirits-a-h-riise-frogman-conventus-ranae",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-royal-danish-navy-frogman-conventus-ranae",
+        destination: "/produkt/a-h-riise-spirits-a-h-riise-frogman-conventus-ranae",
+        permanent: true,
+      },
+      {
+        source: "/produkt/old-st-croix-royal-danish-navy-the-frigate-jylland-fl-70-2",
+        destination: "/produkt/old-st-croix-danish-navy-frigate-jylland",
+        permanent: true,
+      },
     ];
   },
 };
