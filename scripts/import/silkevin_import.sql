@@ -1,4 +1,6 @@
--- Silkevin import (staging) - 131 rom
+-- Silkevin import (staging) - 130 rom
+-- NB: tallet rettet 131->130 2026-12-28; filen blev manuelt justeret efter
+-- generering (krydssalg fjernet) — se scripts/run/README.md om pre-checken.
 -- Genereret af scripts/scrape/ - scraped_at 2026-12-12
 -- Koer: 1) hele denne fil, 2) SELECT * FROM import_shop('Silkevin', 'https://silkevin.dk', 'stg_silkevin_dk', 'Rom');
 -- SmartWeb sitemap -> /shop/18-spiritus/ sider -> rom-detekteret via /shop/51-rom/-markør på produktsiden. in_stock=TRUE antaget. PRIS-VALIDERING: ens priser = teaser-fælde — tjek antal forskellige.

@@ -98,3 +98,18 @@ FROM products WHERE image_url IS NOT NULL GROUP BY 1 ORDER BY 2 DESC;
 Send til Vibe Work-chat: pr. butik (antal før/efter, prisspænd, afvigelser),
 fusionsresultat (klynger/sletninger), tvær-butikstælling, deploy-status.
 Vibe Work opdaterer vidensbasen med lærdomme.
+
+## LEVEREGLE 2026-12-28: genimportér ALDRIG filer fra en tidligere runde
+
+En import-fil hører til SIN EGEN scrape-runde. Fusionsrunder og manuelle
+rydninger sletter produkter EFTER filen blev genereret — genimport af en
+gammel fil genskaber dem:
+- Fusions-tabere (runde 7-10) dukker op som nye forældreløse produkter
+  (observeret: 299 forældreløse mod 24 kendte historiske)
+- Manuelt slettede ikke-produkter (whisky.dk Mojito-opskrift + blogindlæg)
+  kommer tilbage med links og priser
+
+Derfor: kør `scripts/run/import_shop.sh`/`run_all.sh` KUN på filer fra den
+aktuelle runde. Runneren blokerer filer ældre end 40 dage (kan kun tvinges
+med --force — brug det aldrig omkring en fusionsrunde). Ved fejl undervejs
+i en runde: ret og genkør SAMME rundes fil, ikke en ældre.
