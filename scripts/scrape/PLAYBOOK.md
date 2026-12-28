@@ -113,3 +113,39 @@ Derfor: kør `scripts/run/import_shop.sh`/`run_all.sh` KUN på filer fra den
 aktuelle runde. Runneren blokerer filer ældre end 40 dage (kan kun tvinges
 med --force — brug det aldrig omkring en fusionsrunde). Ved fejl undervejs
 i en runde: ret og genkør SAMME rundes fil, ikke en ældre.
+
+## FUSION FRA LAG 2 (2026-12-28): regler gør beslutninger varige
+
+Installation (ÉN gang): psql-kør `supabase/migrations/
+20261228160000_add_fusion_rules.sql` → `scripts/fusion/
+fusion_rules_seed_20261228.sql` (seed fra redirect-journalerne) →
+besvar kontrol R2/R3/R4 i seed-outputtet (slet suspekte regler med
+DELETE). Derefter er maskinen køreklar.
+
+Månedlig fusionsrækkefølge efter import:
+
+1. `UPDATE products SET volume_ml = NULL WHERE volume_ml = 0;` (h1-hygiejne)
+2. `psql -f scripts/fusion/fusion_auto_v2.sql` — fuserer automatisk:
+   v2-nøgle-klynger (eksakte) + fusion_rules (godkendte navnevarianter
+   m. volumen/ABV-vagter). LÆS RP1/RP2a (fusioner) og RP2b (sprunne
+   regelmatch) + K1-K4. Alt ruller tilbage ved fejl.
+3. `psql -f scripts/fusion/fusion_candidates_v3.sql` — kandidatrapport:
+   Liste H (sim > 0,75, Jonas-godkendelse), Liste M (0,35-0,75),
+   Liste B (NULL-volumen vs reel). Allerede regeldækkede og blokerede
+   par er udelukket — listen bliver kortere for hver runde.
+4. Jonas godkender/afviser: godkendte par → manuelt fusions-script;
+   afviste → block-regel (se levereglen nedenfor).
+5. Redirects fra K4 → next.config.ts (kollisionstjek!), commit/push/deploy.
+
+## LEVEREGLE 2026-12-28: ALLE fusions-beslutninger skal fanges som regler
+
+Et fusions-script uden regel-fangst er en beslutning, der skal træffes
+igen næste måned (genplant-mønstret: Santiago/Abuelo/El Dorado 12).
+- GODKENDT par: kald `SELECT romkat_capture_fusion_rule('<taber-id>',
+  '<keeper-id>', 'runde NN');` for HVERT par — INDEN taber-rækkerne
+  slettes (funktionen AFBRYDER med fejl hvis navnene er væk; den skal
+  kaldes inde i fusions-transaktionen).
+- AFVIST par: kald `SELECT romkat_capture_block_rule('<id-a>', '<id-b>',
+  'runde NN afvist: <grund>');` — så rapporteres parret aldrig igen.
+- Ved tvivl ingen fusion gælder stadig: tvivls-kandidater sættes IKKE
+  som block-regel uden Jonas' eksplicitte afvisning.

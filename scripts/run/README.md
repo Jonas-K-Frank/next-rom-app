@@ -57,7 +57,9 @@ uhelbredlige filer, så en enkelt dårlig fil ikke stopper resten.
 3. `bash scripts/run/run_all.sh` — importer alt med kontroller pr. butik.
 4. Læs rapporten: forvent +1 dato i histogrammet pr. butik, prisspænd i
    samme leje som sidste runde, stale-links som forventet.
-5. Derefter fusionsrunde, beskrivelses-pipeline, billed-backfill som normalt.
+5. Derefter fusionsrunden (Lag 2-arkitekturen, se PLAYBOOK.md):
+   `fusion_auto_v2.sql` (v2-nøgler + regler) → `fusion_candidates_v3.sql`
+   (kandidatrapport) → Jonas' godkendelser fanges som regler → deploy.
 
 ## Bemærkninger
 
