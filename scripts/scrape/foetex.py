@@ -23,7 +23,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import dedupe_rows, to_float, to_volume_cl, to_abv, write_import_sql
+from common import dedupe_rows, to_float, to_volume_cl, to_abv, to_ean, write_import_sql
 
 APP_ID = "DRP4O45G5T"
 SEARCH_KEY = "f3a34fc94874579eaf3cd39fef660948"
@@ -120,16 +120,16 @@ def main() -> None:
             "abv": abv,
             "image_url": image,
             "description": None,
-            "_gtin": hit.get("active_gtin"),
+            "ean": to_ean(hit.get("active_gtin")),
         })
 
     rows = [r for r in rows if r["name"] and r["url"]]
     rows = dedupe_rows(rows)
-    gtins = sum(1 for r in rows if r.get("_gtin"))
+    gtins = sum(1 for r in rows if r.get("ean"))
     write_import_sql(
         "Føtex", "stg_foetex_dk", "https://foetex.dk",
         rows, str(OUT),
-        extra_notes=f"GTIN tilgængelig for {gtins}/{len(rows)} (til fremtidig stregkode-matchning). ABV tilføjet til navn ved kollisioner.",
+        extra_notes=f"EAN/GTIN gemt i staging for {gtins}/{len(rows)} rækker (til stregkode-fusion). ABV tilføjet til navn ved kollisioner.",
     )
     print(f"\nFærdig: {len(rows)} rækker -> {OUT}")
 

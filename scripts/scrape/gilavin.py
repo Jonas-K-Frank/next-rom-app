@@ -37,7 +37,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import clean_description, dedupe_rows, to_float, to_abv, to_volume_cl, write_import_sql
+from common import clean_description, dedupe_rows, to_float, to_abv, to_ean, to_volume_cl, write_import_sql
 
 BASE = "https://gilavin.dk"
 CATEGORY = f"{BASE}/vare-kategori/rom/"
@@ -55,6 +55,9 @@ IMG_RE = re.compile(r'<noscript><img[^>]*src="([^"]+)"', re.I)
 SRC_IMG_RE = re.compile(r'<img[^>]*\ssrc="([^"]+)"', re.I)
 OG_DESC_RE = re.compile(r'<meta property="og:description" content="([^"]*)"', re.I)
 JSONLD_DESC_RE = re.compile(r'"@type":"Product".*?"description":"(.*?)"', re.S)
+# 2026-12-29: Yoast Product-JSON-LD kan også have "sku" (ofte = EAN).
+# to_ean() filtrerer alt der ikke er 8-14 cifre (interne varenumre osv.).
+JSONLD_SKU_RE = re.compile(r'"@type":"Product".*?"sku":"((?:[^"\\]|\\.)*)"', re.S)
 
 
 def strip_tags(fragment: str | None) -> str:
@@ -67,7 +70,7 @@ def strip_tags(fragment: str | None) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def pdp_enrich(session: requests.Session, url: str) -> tuple[str | None, float | None, float | None]:
+def pdp_enrich(session: requests.Session, url: str) -> tuple[str | None, float | None, float | None, str | None]:
     """Hent PDP: description-kilde (JSON-LD/og:description) + volumen/ABV.
     ABV/volumen scannes KUN i beskrivelse + titel — aldrig i rå HTML
     (CSS-bredde-procenter ville give falske ABV'er)."""
@@ -76,7 +79,7 @@ def pdp_enrich(session: requests.Session, url: str) -> tuple[str | None, float |
         r.raise_for_status()
     except requests.RequestException as e:
         print(f"  ! PDP-fejl {url}: {e}")
-        return None, None, None
+        return None, None, None, None
     page = r.text
     desc = None
     m = OG_DESC_RE.search(page)
@@ -93,7 +96,10 @@ def pdp_enrich(session: requests.Session, url: str) -> tuple[str | None, float |
     title_text = strip_tags(title_m.group(1)) if title_m else ""
     volume_cl = to_volume_cl(title_text) or to_volume_cl(text or None)
     abv = to_abv(title_text) or to_abv(text or None)
-    return (clean_description(desc) if desc else None), volume_cl, abv
+    # EAN fra Yoast JSON-LD "sku" (renset; None hvis fraværende/ikke-stregkode)
+    m = JSONLD_SKU_RE.search(page)
+    ean = to_ean(html_mod.unescape(m.group(1).replace("\\/", "/"))) if m else None
+    return (clean_description(desc) if desc else None), volume_cl, abv, ean
 
 
 def main() -> None:
@@ -145,7 +151,7 @@ def main() -> None:
             # Titel-først volumen/ABV (kendt mønster), PDP beriger resten
             volume_cl = to_volume_cl(title)
             abv = to_abv(title)
-            desc, pdp_vol, pdp_abv = pdp_enrich(session, product_url)
+            desc, pdp_vol, pdp_abv, pdp_ean = pdp_enrich(session, product_url)
             if volume_cl is None:
                 volume_cl = pdp_vol
             if abv is None:
@@ -159,6 +165,7 @@ def main() -> None:
                 "abv": abv,
                 "image_url": img,
                 "description": desc,
+                "ean": pdp_ean,
             })
             parsed_on_page += 1
             time.sleep(0.4)

@@ -25,7 +25,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import to_abv, to_float, to_volume_cl, write_import_sql
+from common import to_abv, to_float, to_ean, to_volume_cl, write_import_sql
 
 BASE = "https://lgwhisky.dk"
 CATALOG = "https://lgwhisky.dk/rom/"
@@ -110,6 +110,10 @@ def main() -> None:
                 price = to_float(raw)
         in_stock = bool(re.search(r"[Pp]å lager", page_html)) or \
             not re.search(r"udsolgt|Udsolgt", page_html)
+        # 2026-12-29: EAN-forsøg via JSON-LD/attributter ("sku"/gtin). to_ean()
+        # filtrerer alt der ikke er 8-14 cifre — intet fundet = None.
+        m_ean = re.search(r'"sku"\s*:\s*"((?:[^"\\]|\\.)*)"', page_html) or \
+            re.search(r'"gtin(?:13|8)?"\s*:\s*"([0-9]+)"', page_html)
         m_img = re.search(r'<meta[^>]*property="og:image"[^>]*content="([^"]+)"', page_html)
         m_desc = re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"', page_html)
         if not m_desc:
@@ -123,6 +127,7 @@ def main() -> None:
             "abv": to_abv(name),
             "image_url": m_img.group(1) if m_img else None,
             "description": m_desc.group(1) if m_desc else None,
+            "ean": to_ean(m_ean.group(1)) if m_ean else None,
         })
         if i % 10 == 0:
             print(f"  … {i}/{len(all_urls)}")

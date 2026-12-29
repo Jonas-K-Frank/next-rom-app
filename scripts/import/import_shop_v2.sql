@@ -1,3 +1,9 @@
+-- import_shop v2.1 (2026-12-29): EAN-understøttelse.
+-- NU: staging-rækker kan have ean (Føtex GTIN, Andrup/Bergs sku). Nye produkter
+-- får ean med, og eksisterende produkter får NULL-backfill (COALESCE — en
+-- eksisterende EAN overskrives ALDRIG). Kræver ean-kolonne på staging-tabellen
+-- (migration 20261229133000 tilføjer den på alle stg_%-tabeller).
+--
 -- import_shop v2 (2026-12-05): håndterer URL-skift pr. (produkt, butik).
 --
 -- ÆNDRING vs. v1: Nyt trin 3a opdaterer et EKSISTERENDE links product_url,
@@ -39,14 +45,15 @@ BEGIN
             WHERE s.name IS NOT NULL
             ORDER BY normalize_name(s.name), COALESCE(s.volume_cl * 10, 0), s.url
         )
-        INSERT INTO products (id, name, volume_ml, abv, category, created_at, image_url, normalized_name)
+        INSERT INTO products (id, name, volume_ml, abv, category, created_at, image_url, normalized_name, ean)
         SELECT gen_random_uuid(), decode_entities(d.name), COALESCE(d.volume_cl * 10, 0),
-               d.abv, %L, now(), d.image_url, normalize_name(d.name)
+               d.abv, %L, now(), d.image_url, normalize_name(d.name), d.ean
         FROM dedup d
         ON CONFLICT (normalized_name, volume_ml) DO UPDATE
             SET name      = decode_entities(EXCLUDED.name),
                 abv       = COALESCE(EXCLUDED.abv, products.abv),
-                image_url = COALESCE(EXCLUDED.image_url, products.image_url)
+                image_url = COALESCE(EXCLUDED.image_url, products.image_url),
+                ean       = COALESCE(products.ean, EXCLUDED.ean)
     ', p_staging, p_category);
 
     -- 3a) NY: URL-skift pr. (produkt, butik) -> opdatér det eksisterende link

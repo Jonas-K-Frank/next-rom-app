@@ -29,7 +29,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import clean_description, dedupe_rows, is_product_url, to_abv, to_volume_cl, write_import_sql
+from common import clean_description, dedupe_rows, is_product_url, to_abv, to_ean, to_volume_cl, write_import_sql
 
 BASE = "https://www.andrupvin.dk"
 # cat=175 = /spiritus/rom (verificeret mod kategorisidens OsearchInitialData)
@@ -91,6 +91,7 @@ def main() -> None:
             "abv": abv,
             "image_url": image,
             "description": desc,
+            "ean": to_ean(it.get("sku")),
         })
 
     rows = dedupe_rows(rows)
@@ -98,7 +99,7 @@ def main() -> None:
         "Andrup Vin", "stg_andrup_dk", BASE,
         rows, str(OUT),
         extra_notes="OSearch JSON-API (cat=175). Billeder: res.cloudinary.com — TILFØJ i remotePatterns. "
-                    "in_stock=TRUE antaget (API har ingen lagerstatus). SKU=EAN tilgængelig i oprindelig JSON.",
+                    "in_stock=TRUE antaget (API har ingen lagerstatus). SKU=EAN gemt i staging (renset via to_ean).",
     )
     n_vol = sum(1 for r_ in rows if r_["volume_cl"] is None)
     n_abv = sum(1 for r_ in rows if r_["abv"] is None)

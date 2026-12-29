@@ -131,6 +131,18 @@ def to_volume_cl(text: str | None) -> float | None:
     return None
 
 
+def to_ean(value: str | None) -> str | None:
+    """Rens EAN/GTIN til ren cifferstreng (EAN-8/13, GTIN-14).
+    Returnerer None hvis resultatet ikke er 8-14 cifre — interne shop-SKU'er
+    og andet skralt skal ikke ende i products.ean (CHECK-vagt i DB'en)."""
+    if value is None:
+        return None
+    digits = re.sub(r"\D", "", str(value))
+    if not (8 <= len(digits) <= 14):
+        return None
+    return digits
+
+
 def to_abv(text: str | None) -> float | None:
     """Parse ABV: '40% vol', '40%', '40.0'."""
     if not text:
@@ -154,7 +166,7 @@ def juuls_volume_fix(name: str, volume_cl: float | None) -> float | None:
 
 
 ROW_COLUMNS = (
-    "name, url, price_dkk, in_stock, volume_cl, abv, image_url, description, scraped_at"
+    "name, url, price_dkk, in_stock, volume_cl, abv, image_url, description, ean, scraped_at"
 )
 
 
@@ -216,8 +228,12 @@ def write_import_sql(
     abv NUMERIC,
     image_url TEXT,
     description TEXT,
+    ean TEXT,
     scraped_at TIMESTAMPTZ NOT NULL
 );""")
+    # 2026-12-29: ean-kolonne. Gamle staging-tabeller får den via migrationen
+    # (DO-loop over stg_%); her sikrer vi at selvlapsende tabeller også har den.
+    lines.append(f"ALTER TABLE {staging_table} ADD COLUMN IF NOT EXISTS ean TEXT;")
     lines.append("")
     lines.append("-- Standard: tøm staging før hver gen-import, så gamle rækker aldrig blandes med nye.")
     lines.append(f"TRUNCATE {staging_table};")
@@ -233,6 +249,7 @@ def write_import_sql(
             str(r.get("abv")) if r.get("abv") is not None else "NULL",
             sql_str(r.get("image_url")),
             sql_str(clean_description(r.get("description"))),
+            sql_str(r.get("ean")),
             f"TIMESTAMPTZ '{ts} 12:00:00+00'",
         ]
         lines.append(f"INSERT INTO {staging_table} ({ROW_COLUMNS}) VALUES ({', '.join(vals)});")
@@ -246,6 +263,7 @@ SELECT
   COUNT(*) FILTER (WHERE NOT in_stock) AS udsolgt,
   COUNT(*) FILTER (WHERE volume_cl IS NULL) AS uden_volumen,
   COUNT(*) FILTER (WHERE abv IS NULL) AS uden_abv,
+  COUNT(*) FILTER (WHERE ean IS NOT NULL) AS med_ean,
   MIN(price_dkk) AS min_pris,
   MAX(price_dkk) AS max_pris
 FROM {staging_table};""")

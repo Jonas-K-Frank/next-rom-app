@@ -30,7 +30,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import clean_description, dedupe_rows, is_product_url, to_float, to_abv, to_volume_cl, write_import_sql
+from common import clean_description, dedupe_rows, is_product_url, to_float, to_abv, to_ean, to_volume_cl, write_import_sql
 
 BASE = "https://dahlsvinhandel.dk"
 # Rekognosceret 2026-12-07: kun 'rom' er verificeret fra nav-menuen.
@@ -159,6 +159,7 @@ def main() -> None:
                     "abv": abv,
                     "image_url": image_src,
                     "description": description_from_body(body_html),
+                    "ean": to_ean(v0.get("sku")),
                 })
             if len(products) < PAGE_LIMIT:
                 break

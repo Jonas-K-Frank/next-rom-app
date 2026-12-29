@@ -43,7 +43,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import clean_description, dedupe_rows, is_product_url, to_float, to_abv, to_volume_cl, write_import_sql
+from common import clean_description, dedupe_rows, is_product_url, to_float, to_abv, to_ean, to_volume_cl, write_import_sql
 
 BASE = "https://bergs-vinimport.dk"
 # Kun 'rom' verificeret via /collections.json 2026-12-19 (se docstring).
@@ -143,6 +143,7 @@ def main() -> None:
                     "abv": abv,
                     "image_url": image_src,
                     "description": description_from_body(body_html),
+                    "ean": to_ean(v0.get("sku")),
                 })
             if len(products) < PAGE_LIMIT:
                 break
@@ -157,7 +158,7 @@ def main() -> None:
                     "Billeder: cdn.shopify.com (allerede i remotePatterns). "
                     "in_stock fra variants[0].available (bool, aldrig NULL). "
                     "variant.grams er emballagevægt — bruges ALDRIG som volumen. "
-                    "variant.sku = EAN (fremtidig stregkode-fusion, staging har ingen kolonne). "
+                    "variant.sku = EAN gemt i staging (renset via to_ean). "
                     "compare_at_price ignoreres (stregpris).",
     )
     n_vol = sum(1 for r in rows if r["volume_cl"] is None)

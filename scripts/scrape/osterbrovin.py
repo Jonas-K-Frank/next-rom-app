@@ -29,7 +29,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import clean_description, dedupe_rows, is_product_url, to_float, to_abv, to_volume_cl, write_import_sql
+from common import clean_description, dedupe_rows, is_product_url, to_float, to_abv, to_ean, to_volume_cl, write_import_sql
 
 BASE = "https://osterbrovin.dk"
 # Kollektions-union (collections.json, verificeret 2026-12): hovedkollektionen
@@ -186,6 +186,7 @@ def main() -> None:
                     "abv": abv,
                     "image_url": image_src,
                     "description": description_from_body(body_html),
+                    "ean": to_ean(v0.get("sku")),
                 })
             # Kun paginér ved FULD side: limit-param respekteres af butikken
             # (verificeret: 45 produkter på side 1 med limit=250), så en delvis

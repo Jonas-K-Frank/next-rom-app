@@ -23,7 +23,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import (
-    dedupe_rows, is_product_url, to_abv, to_float, to_volume_cl,
+    dedupe_rows, is_product_url, to_abv, to_float, to_ean, to_volume_cl,
     write_import_sql,
 )
 
@@ -66,6 +66,7 @@ def main() -> None:
                 "abv": to_abv(text_pool),
                 "image_url": images[0].get("src") if images else None,
                 "description": body or None,
+                "ean": to_ean(variant.get("sku")),
             })
         if len(products) < 250:
             break

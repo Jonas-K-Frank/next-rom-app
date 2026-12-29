@@ -32,7 +32,7 @@ from urllib.parse import quote
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import dedupe_rows, is_product_url, to_float, to_volume_cl, to_abv, write_import_sql
+from common import dedupe_rows, is_product_url, to_float, to_volume_cl, to_abv, to_ean, write_import_sql
 
 BASE = "https://www.uhrskov-vine.dk"
 CATALOG = "https://www.uhrskov-vine.dk/produkter/spiritus/rom"  # 2026-12: /rom -> 404
@@ -131,6 +131,10 @@ def main() -> None:
         m_desc = re.search(r'full\s*:\s*"((?:[^"\\]|\\.)*)"', html)
         # billede: og:image med linjeskift mellem attributter
         m_img = re.search(r'<meta\s+property="og:image"\s+content="([^"]+)"', html, re.S)
+        # 2026-12-29: EAN-forsøg via JSON-LD ("sku"/gtin). to_ean() filtrerer
+        # alt der ikke er 8-14 cifre — intet fundet = None (Magento er usikkert).
+        m_ean = re.search(r'"sku"\s*:\s*"((?:[^"\\]|\\.)*)"', html) or \
+            re.search(r'"gtin(?:13|8)?"\s*:\s*"([0-9]+)"', html)
         name = m_name.group(1).strip() if m_name else None
         if not name:
             continue
@@ -149,6 +153,7 @@ def main() -> None:
             "abv": to_abv(name),
             "image_url": m_img.group(1) if m_img else None,
             "description": desc,
+            "ean": to_ean(m_ean.group(1)) if m_ean else None,
         })
         if i % 25 == 0:
             print(f"  {i}/{len(urls)}")

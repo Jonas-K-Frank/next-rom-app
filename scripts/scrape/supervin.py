@@ -29,7 +29,7 @@ from urllib.parse import quote
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import to_abv, to_float, to_volume_cl, write_import_sql
+from common import to_abv, to_ean, to_float, to_volume_cl, write_import_sql
 
 BASE = "https://supervin.dk"
 ALGOLIA = "https://5g37w5ym1s-dsn.algolia.net/1/indexes/Products_dk/query"
@@ -118,6 +118,7 @@ def main() -> None:
             "abv": to_abv(str(h.get("alcohol")) + "%" if h.get("alcohol") else None),
             "image_url": image if isinstance(image, str) else None,
             "description": h.get("body_short") or None,
+            "ean": to_ean(h.get("product_sku")),
         })
         time.sleep(0.05)
 
