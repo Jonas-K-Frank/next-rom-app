@@ -140,3 +140,86 @@ test("fristående tal behandles som tekst, ikke pris", () => {
   // "45" uden nøgleord er IKKE en pris — der søges på tallet som tekst.
   assert.deepEqual(parsePriceQuery("45"), { text: "45", min: null, max: null });
 });
+
+// --- 5. Edge cases og dirty data -----------------------------------------
+
+const productAtPrice = (lowestPrice: number) => ({
+  name: "Grænseprodukt",
+  brand: "Test",
+  category: "Rom",
+  country: "Testland",
+  lowestPrice,
+});
+
+test("null i brand, category og country kaster ikke fejl", () => {
+  const dirtyProduct = {
+    name: "Enkel Rom",
+    brand: null,
+    category: null,
+    country: null,
+    lowestPrice: 250,
+  };
+
+  for (const query of ["rom", "jamaica", "ÆØÅ", "under 300", ""]) {
+    assert.doesNotThrow(() => productMatches(dirtyProduct, query), query);
+  }
+  assert.equal(productMatches(dirtyProduct, "rom"), true);
+  assert.equal(productMatches(dirtyProduct, "jamaica"), false);
+  assert.equal(productMatches(dirtyProduct, ""), true);
+  assert.equal(productMatches(dirtyProduct, "under 300"), true);
+  assert.equal(productMatches(dirtyProduct, "under 250"), false);
+});
+
+const accentedProduct = {
+  name: "Añejo Reserva",
+  brand: "Års Destilleri",
+  category: "Æøå-rom",
+  country: "Curaçao",
+  lowestPrice: 500,
+};
+
+test("accenter og danske tegn matcher case-insensitivt på tværs af felter", () => {
+  for (const query of ["añejo", "AÑEJO", "års", "ÅRS", "æøå", "ÆØÅ", "curaçao", "CURAÇAO"]) {
+    assert.equal(productMatches(accentedProduct, query), true, query);
+  }
+});
+
+test("nuværende adfærd: søgning uden accenter matcher ikke accenterede tegn", () => {
+  // Dokumenterer den nuværende kontrakt: Der er ingen accent-folding endnu.
+  assert.equal(productMatches(accentedProduct, "anejo"), false);
+  assert.equal(productMatches(accentedProduct, "ars"), false);
+  assert.equal(productMatches(accentedProduct, "curacao"), false);
+});
+
+test("under og over 500 har præcise eksklusiv/inklusiv-grænser", () => {
+  assert.equal(productMatches(productAtPrice(499), "under 500"), true);
+  assert.equal(productMatches(productAtPrice(500), "under 500"), false);
+  assert.equal(productMatches(productAtPrice(500), "over 500"), true);
+  assert.equal(productMatches(productAtPrice(499), "over 500"), false);
+});
+
+test("til 500 bruger intervallet [480, 520)", () => {
+  assert.equal(productMatches(productAtPrice(479), "til 500"), false);
+  assert.equal(productMatches(productAtPrice(480), "til 500"), true);
+  assert.equal(productMatches(productAtPrice(500), "til 500"), true);
+  assert.equal(productMatches(productAtPrice(519), "til 500"), true);
+  assert.equal(productMatches(productAtPrice(520), "til 500"), false);
+});
+
+test("tusindtals-punktum virker i mellem- og tankestregsintervaller", () => {
+  assert.deepEqual(parsePriceQuery("mellem 1.000 og 1.500 kr."), {
+    text: "",
+    min: 1000,
+    max: 1500,
+  });
+  assert.deepEqual(parsePriceQuery("1.000-2.000"), {
+    text: "",
+    min: 1000,
+    max: 2000,
+  });
+  assert.equal(productMatches(productAtPrice(999), "mellem 1.000 og 1.500 kr."), false);
+  assert.equal(productMatches(productAtPrice(1000), "mellem 1.000 og 1.500 kr."), true);
+  assert.equal(productMatches(productAtPrice(1500), "mellem 1.000 og 1.500 kr."), false);
+  assert.equal(productMatches(productAtPrice(1000), "1.000-2.000"), true);
+  assert.equal(productMatches(productAtPrice(2000), "1.000-2.000"), false);
+});

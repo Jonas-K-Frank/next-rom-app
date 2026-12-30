@@ -212,14 +212,32 @@ JOIN products p ON p.id = m.product_id
 JOIN products k ON k.id = m.keeper_id
 ON CONFLICT DO NOTHING;
 
--- F3: konflikt-links (samme butik hos keeper og taber) — priser med
---     scraped_at-dedupe, derefter sletning af taber-linket
+-- F3: konflikt-links — HELE klyngens link-univers pr. (keeper, butik)
+--     (runde 5-lærdom: to TABERE i samme klynge med samme butik sprænger
+--     ellers unique-key i F4, når keeperen ikke selv har linket)
+--     Kanonisk link = keeperens eget, ellers laveste id i klyngen;
+--     alle øvrige links i klyngen for samme butik er tabere.
 CREATE TEMP TABLE fa2_konflikt AS
-SELECT ml.id AS taber_link_id, kl.id AS keeper_link_id
-FROM fa2_map m
-JOIN product_retailer_links ml ON ml.product_id = m.product_id
-JOIN product_retailer_links kl ON kl.product_id = m.keeper_id
-                              AND kl.retailer_id = ml.retailer_id;
+WITH klynge_links AS (
+  SELECT m.keeper_id, l.id AS link_id, l.retailer_id, l.product_id
+  FROM fa2_map m
+  JOIN product_retailer_links l ON l.product_id = m.product_id
+  UNION ALL
+  SELECT m.keeper_id, l.id, l.retailer_id, l.product_id
+  FROM fa2_map m
+  JOIN product_retailer_links l ON l.product_id = m.keeper_id
+),
+kanonisk AS (
+  SELECT keeper_id, retailer_id,
+         (min((link_id)::text) FILTER (WHERE product_id = keeper_id))::uuid AS keeper_eget,
+         (min((link_id)::text))::uuid AS min_id
+  FROM klynge_links
+  GROUP BY keeper_id, retailer_id
+)
+SELECT kl.link_id AS taber_link_id, COALESCE(ka.keeper_eget, ka.min_id) AS keeper_link_id
+FROM klynge_links kl
+JOIN kanonisk ka ON ka.keeper_id = kl.keeper_id AND ka.retailer_id = kl.retailer_id
+WHERE kl.link_id <> COALESCE(ka.keeper_eget, ka.min_id);
 
 UPDATE prices p
 SET link_id = kon.keeper_link_id

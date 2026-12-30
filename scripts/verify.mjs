@@ -6,10 +6,12 @@
  *   2. eslint                 må IKKE have flere errors/warnings end baseline
  *                             (baseline/eslint-summary.json), og nye findings
  *                             vises. Når vi retter noget, må tallet kun gå ned
- *   3. next build             skal lykkes (ruteliste gemmes i baseline/ved --save)
+ *   3. TypeScript-tests       alle tests/*.test.ts skal bestå
+ *   4. Python-tests           scripts/scrape/test_common.py skal bestå
+ *   5. next build             skal lykkes (ruteliste gemmes i baseline/ved --save)
  *
  * Kørsel:  npm run verify
- *          npm run verify -- --skip-build   (hurtig: kun tsc + eslint)
+ *          npm run verify -- --skip-build   (hurtig: tsc + eslint + tests)
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
@@ -85,7 +87,28 @@ const run = (label, cmd, args, opts = {}) => {
   }
 }
 
-// --- 3. build ---
+// --- 3-4. TypeScript- og Python-tests (også ved --skip-build) ---
+const runTestScript = (label, script) => {
+  const r = run(label, "npm", ["run", script]);
+  const out = `${r.stdout ?? ""}${r.stderr ?? ""}`;
+  if (r.status === 0) {
+    const summary = out
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => /^(?:(?:ℹ|#) (?:tests|pass|fail)\b|Ran \d+ tests?\b)/.test(line));
+    if (summary.length > 0) console.log(summary.join("\n"));
+    console.log(`OK (${r.secs}s)`);
+  } else {
+    failed = true;
+    console.log(out.split("\n").slice(-60).join("\n") || r.error?.message || "Ingen output");
+    console.log(`FEJL: ${label} fejlede (${r.secs}s)`);
+  }
+};
+
+runTestScript("TypeScript-tests", "test");
+runTestScript("Python-tests", "test:py");
+
+// --- 5. build ---
 if (skipBuild) {
   console.log("\n=== next build ===\nSprunget over (--skip-build)");
 } else {

@@ -15,7 +15,7 @@ export interface ProductListItem {
 }
 
 // Hjælpefunktion til at hente ALLE rækker ved paginering med .range()
-async function fetchAll(
+export async function fetchAll(
   supabase: any,
   table: string,
   select: string,
@@ -35,6 +35,63 @@ async function fetchAll(
     if (data.length < PAGE) return all; // sidste side — ikke flere rækker
     from += PAGE;
   }
+}
+
+interface ProductListRow {
+  id: string;
+  slug: string;
+  name: string;
+  brand: string | null;
+  volume_ml: number | null;
+  category: string | null;
+  country?: string | null;
+  image_url: string | null;
+  description?: string | null;
+}
+
+interface ProductListPriceRow {
+  product_id: string;
+  lowest_price: number;
+  highest_price: number;
+  retailer_count: number;
+}
+
+/** Map rå produkt- og prisrækker til den lille payload, forsiden må bruge. */
+export function mapProductListItems(
+  productsData: ProductListRow[] | null | undefined,
+  pricesData: ProductListPriceRow[] | null | undefined,
+): ProductListItem[] {
+  const priceMap = new Map<
+    string,
+    { lowest_price: number; highest_price: number; retailer_count: number }
+  >();
+  (pricesData ?? []).forEach((price) => {
+    priceMap.set(price.product_id, {
+      lowest_price: price.lowest_price,
+      highest_price: price.highest_price,
+      retailer_count: price.retailer_count,
+    });
+  });
+
+  return (productsData ?? [])
+    .filter((product) => priceMap.has(product.id))
+    .map((product) => {
+      const priceInfo = priceMap.get(product.id)!;
+      return {
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        brand: product.brand,
+        volume_cl:
+          product.volume_ml !== null ? Math.round(product.volume_ml / 10) : null,
+        category: product.category,
+        country: product.country ?? null,
+        image_url: product.image_url,
+        lowestPrice: priceInfo.lowest_price,
+        highestPrice: priceInfo.highest_price,
+        retailerCount: priceInfo.retailer_count,
+      };
+    });
 }
 
 // Forsidedata: kun produkter der reelt har en aktuel pris hos mindst én
@@ -65,43 +122,7 @@ export async function getProductListWithLowestPrice(): Promise<
     ),
   ]);
 
-  // Create a map of product_id to price info
-  const priceMap = new Map<
-    string,
-    { lowest_price: number; highest_price: number; retailer_count: number }
-  >();
-  (pricesData ?? []).forEach((price) => {
-    priceMap.set(price.product_id, {
-      lowest_price: price.lowest_price,
-      highest_price: price.highest_price,
-      retailer_count: price.retailer_count,
-    });
-  });
-
-  // Map products to ProductListItem — KUN de felter forsiden bruger.
-  // Intet spread af rå produkt-rækken: payload holdes lille (volume_ml
-  // og andre kolonner sendes ALDRIG til klienten — ~3.500 rækker).
-  const result = (productsData ?? [])
-    .filter((product) => priceMap.has(product.id))
-    .map((product) => {
-      const priceInfo = priceMap.get(product.id)!;
-      return {
-        id: product.id,
-        slug: product.slug,
-        name: product.name,
-        brand: product.brand,
-        volume_cl:
-          product.volume_ml !== null ? Math.round(product.volume_ml / 10) : null,
-        category: product.category,
-        country: product.country ?? null,
-        image_url: product.image_url,
-        lowestPrice: priceInfo.lowest_price,
-        highestPrice: priceInfo.highest_price,
-        retailerCount: priceInfo.retailer_count,
-      };
-    });
-
-  return result;
+  return mapProductListItems(productsData, pricesData);
 }
 
 export interface MonthlyFind {
@@ -111,6 +132,73 @@ export interface MonthlyFind {
   imageUrl: string | null;
   lowestPrice: number;
   editorialLine: string;
+}
+
+export interface MonthlyLowestPriceRow {
+  product_id: string;
+  lowest_price: number | null;
+  retailer_count: number | null;
+}
+
+export interface PriceDropRow {
+  product_id: string | null;
+  best_price_drop_pct: number | null;
+}
+
+export interface MonthlyFindSelection {
+  productId: string;
+  lowestPrice: number;
+  editorialLine: string;
+}
+
+/** Find det største positive prisfald, der stadig har en aktuel pris. */
+export function findActivePriceDrop(
+  drops: PriceDropRow[],
+  lowestByProductId: Map<string, MonthlyLowestPriceRow>,
+): PriceDropRow | null {
+  return drops
+    .filter(
+      (drop) =>
+        drop.product_id !== null &&
+        drop.best_price_drop_pct !== null &&
+        drop.best_price_drop_pct > 0 &&
+        lowestByProductId.has(drop.product_id),
+    )
+    .sort(
+      (a, b) =>
+        (b.best_price_drop_pct ?? 0) - (a.best_price_drop_pct ?? 0),
+    )[0] ?? null;
+}
+
+/** Vælg prisfalds-grenen eller fallback for Månedens fund. */
+export function selectMonthlyFind(
+  lowestByProductId: Map<string, MonthlyLowestPriceRow>,
+  dropCandidate: PriceDropRow | null,
+): MonthlyFindSelection | null {
+  if (dropCandidate?.product_id) {
+    const lowest = lowestByProductId.get(dropCandidate.product_id)!;
+    return {
+      productId: dropCandidate.product_id,
+      lowestPrice: lowest.lowest_price ?? 0,
+      editorialLine: `Prisen er faldet ${Math.round(dropCandidate.best_price_drop_pct ?? 0)}% siden sidste prischeck`,
+    };
+  }
+
+  const fallback = [...lowestByProductId.values()].sort(
+    (a, b) =>
+      (b.retailer_count ?? 0) - (a.retailer_count ?? 0) ||
+      (a.lowest_price ?? 0) - (b.lowest_price ?? 0),
+  )[0];
+  if (!fallback?.product_id) return null;
+
+  return {
+    productId: fallback.product_id,
+    lowestPrice: fallback.lowest_price ?? 0,
+    editorialLine:
+      (fallback.retailer_count ?? 0) > 1
+        ? `Bedste pris sammenlignet mellem ${fallback.retailer_count} forhandlere`
+        : "Bedste pris fundet i kataloget lige nu",
+  };
 }
 
 // "Månedens fund": produktet med størst procentvist prisfald siden forrige
@@ -130,22 +218,16 @@ export async function getMonthlyFind(): Promise<MonthlyFind | null> {
     "product_id",
   );
 
-  const lowestByProductId = new Map(
-    lowestPrices.map((row) => [row.product_id, row]),
+  const lowestByProductId = new Map<string, MonthlyLowestPriceRow>(
+    lowestPrices.map((row: MonthlyLowestPriceRow) => [row.product_id, row] as const),
   );
-
-  let productId: string | null = null;
-  let lowestPrice = 0;
-  let editorialLine = "";
 
   // Prisfald er allerede sorteret faldende, så vi kan paginere og stoppe
   // ved den første kandidat der stadig har en aktuel pris (kan være
   // udsolgt alle steder siden faldet blev målt). Uden paginering kunne
   // det reelt bedste fald ligge over 1.000-række-loftet og mises.
   const PAGE = 1000; // præcis under serverens db-max-rows loft
-  let dropCandidate:
-    | { product_id: string | null; best_price_drop_pct: number | null }
-    | null = null;
+  let dropCandidate: PriceDropRow | null = null;
   for (let from = 0; !dropCandidate; from += PAGE) {
     const { data: drops, error: dropsError } = await supabase
       .from("product_price_drops")
@@ -155,37 +237,13 @@ export async function getMonthlyFind(): Promise<MonthlyFind | null> {
       .range(from, from + PAGE - 1);
     if (dropsError) throw dropsError;
     const rows = drops ?? [];
-    dropCandidate =
-      rows.find(
-        (drop) =>
-          drop.product_id !== null &&
-          lowestByProductId.has(drop.product_id),
-      ) ?? null;
+    dropCandidate = findActivePriceDrop(rows, lowestByProductId);
     if (rows.length < PAGE) break; // sidste side — ikke flere rækker
   }
 
-  if (dropCandidate?.product_id) {
-    const lowest = lowestByProductId.get(dropCandidate.product_id)!;
-    productId = dropCandidate.product_id;
-    lowestPrice = lowest.lowest_price ?? 0;
-    editorialLine = `Prisen er faldet ${Math.round(dropCandidate.best_price_drop_pct ?? 0)}% siden sidste prischeck`;
-  } else {
-    const fallback = [...lowestByProductId.values()].sort(
-      (a, b) =>
-        (b.retailer_count ?? 0) - (a.retailer_count ?? 0) ||
-        (a.lowest_price ?? 0) - (b.lowest_price ?? 0),
-    )[0];
-    if (fallback) {
-      productId = fallback.product_id;
-      lowestPrice = fallback.lowest_price ?? 0;
-      editorialLine =
-        (fallback.retailer_count ?? 0) > 1
-          ? `Bedste pris sammenlignet mellem ${fallback.retailer_count} forhandlere`
-          : "Bedste pris fundet i kataloget lige nu";
-    }
-  }
-
-  if (!productId) return null;
+  const selection = selectMonthlyFind(lowestByProductId, dropCandidate);
+  if (!selection) return null;
+  const { productId, lowestPrice, editorialLine } = selection;
 
   const { data: product, error: productError } = await supabase
     .from("products")
@@ -276,6 +334,72 @@ export interface ProductDetail {
   priceHistory: PriceHistoryPoint[];
 }
 
+export interface RetailerLinkRow {
+  id: string;
+  product_url: string;
+  retailers?: {
+    name?: string | null;
+    logo_url?: string | null;
+  } | null;
+}
+
+export interface LatestPriceRow {
+  link_id: string | null;
+  price: number | null;
+  in_stock: boolean | null;
+  scraped_at: string | null;
+}
+
+export interface PriceHistoryRow {
+  link_id: string;
+  price: number;
+  scraped_at: string;
+}
+
+/** Byg kun aktuelle offers med lager og pris, sorteret efter stigende pris. */
+export function buildRetailerOffers(
+  links: RetailerLinkRow[] | null | undefined,
+  latestPrices: LatestPriceRow[] | null | undefined,
+): RetailerOffer[] {
+  const latestByLinkId = new Map(
+    (latestPrices ?? []).map((row) => [row.link_id, row] as const),
+  );
+
+  return (links ?? [])
+    .map((link) => {
+      const latest = latestByLinkId.get(link.id);
+      return {
+        linkId: link.id,
+        retailerName: link.retailers?.name ?? "Ukendt forhandler",
+        retailerLogoUrl: link.retailers?.logo_url ?? null,
+        productUrl: link.product_url,
+        price: latest?.price ?? null,
+        inStock: latest?.in_stock ?? null,
+        scrapedAt: latest?.scraped_at ?? null,
+      };
+    })
+    .filter((offer) => offer.inStock === true && offer.price !== null)
+    .sort((a, b) => (a.price ?? 0) - (b.price ?? 0));
+}
+
+/** Bevar prishistorik for alle links, også dem der aktuelt er udsolgt. */
+export function buildPriceHistory(
+  priceHistoryRows: PriceHistoryRow[] | null | undefined,
+  links: RetailerLinkRow[] | null | undefined,
+): PriceHistoryPoint[] {
+  const retailerNameByLinkId = new Map(
+    (links ?? []).map(
+      (link) => [link.id, link.retailers?.name ?? "Ukendt"] as const,
+    ),
+  );
+
+  return (priceHistoryRows ?? []).map((row) => ({
+    scrapedAt: row.scraped_at,
+    retailerName: retailerNameByLinkId.get(row.link_id) ?? "Ukendt",
+    price: row.price,
+  }));
+}
+
 // Produktsidedata: stamdata, aktuel pris pr. forhandler og fuld
 // prishistorik (til grafen) for alle forhandlerens links til produktet.
 // Slås op via pretty URL-slug (se migration 20261128153000_add_product_slug).
@@ -327,40 +451,8 @@ export async function getProductDetail(
   if (latestError) throw latestError;
   if (historyError) throw historyError;
 
-  const latestByLinkId = new Map(
-    (latestPrices ?? []).map((row) => [row.link_id, row]),
-  );
-  const retailerNameByLinkId = new Map(
-    (links ?? []).map((link) => [link.id, link.retailers?.name ?? "Ukendt"]),
-  );
-
-  // Filtrer offers: kun in-stock og med pris
-  const allOffers: RetailerOffer[] = (links ?? []).map((link) => {
-    const latest = latestByLinkId.get(link.id);
-    return {
-      linkId: link.id,
-      retailerName: link.retailers?.name ?? "Ukendt forhandler",
-      retailerLogoUrl: link.retailers?.logo_url ?? null,
-      productUrl: link.product_url,
-      price: latest?.price ?? null,
-      inStock: latest?.in_stock ?? null,
-      scrapedAt: latest?.scraped_at ?? null,
-    };
-  });
-
-  // Filtrer til kun offers med inStock === true og price !== null
-  const offers: RetailerOffer[] = allOffers
-    .filter((offer) => offer.inStock === true && offer.price !== null)
-    .sort((a, b) => (a.price ?? 0) - (b.price ?? 0));
-
-  // Prishistorik indeholder ALLE links (ogsaa dem der nu er udsolgt)
-  const priceHistory: PriceHistoryPoint[] = (priceHistoryRows ?? []).map(
-    (row) => ({
-      scrapedAt: row.scraped_at,
-      retailerName: retailerNameByLinkId.get(row.link_id) ?? "Ukendt",
-      price: row.price,
-    }),
-  );
+  const offers = buildRetailerOffers(links, latestPrices);
+  const priceHistory = buildPriceHistory(priceHistoryRows, links);
 
   // Konstruer return objektet med korrekte typer
   const result: ProductDetail = {

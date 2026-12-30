@@ -21,8 +21,8 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import (
-    dedupe_rows, is_product_url, to_abv, to_float, to_ean, to_volume_cl,
-    write_import_sql,
+    dedupe_rows, is_product_url, to_abv, to_abv_from_product_text, to_float,
+    to_ean, to_volume_cl, to_volume_from_product_text, write_import_sql,
 )
 
 BASE = "https://spitus.dk"
@@ -65,8 +65,8 @@ def main() -> None:
                 "url": url,
                 "price_dkk": price,
                 "in_stock": bool(p.get("is_in_stock")),
-                "volume_cl": to_volume_cl(text_pool),
-                "abv": to_abv(text_pool),
+                "volume_cl": to_volume_cl(name) or to_volume_from_product_text(text_pool),
+                "abv": to_abv_from_product_text(text_pool) or to_abv(name),
                 "image_url": images[0].get("src") if images else None,
                 "description": desc,
                 "ean": to_ean(p.get("sku")),

@@ -12,6 +12,7 @@ Vigtige regler (fra vidensbasen):
 - SQL: apostroffer escapes ved fordobling, 0 NUL-bytes, semikolon-afslutning.
 """
 
+import html as htmllib
 import re
 import sys
 from datetime import datetime
@@ -34,6 +35,8 @@ FORBIDDEN_URL_PARTS = ("/opskrift/", "/cocktail/")
 EXCLUDE_NAME = re.compile(
     r"julekalender|adventskalender|romjulekalender|christmas calendar"
     r"|smagekasse|gavekort|alkoholfri"
+    r"|opskrift|blogindlæg|\bbog(?:en)?\b|\bbook\b"  # ikke-produkter (Whisky.dk/Uhrskov)
+    r"|\b\d+\s*yo\s*\+"  # Silkevin: to romudtryk i én pakke
     r"|likør|liqueur|single malt whisky|sample pack|rum finish"
     r"|non-alcoholic|non alcoholic"
     r"|romkugler"  # konfekt, ikke rom (Østerbro 2026-12-19)
@@ -46,12 +49,18 @@ EXCLUDE_NAME = re.compile(
 
 
 def filter_multi_bottle(rows: list[dict]) -> list[dict]:
-    """Fjern multi-flaske-rækker (kalendere, smagekasser, x-pak) og log dem."""
+    """Fjern ikke-produkter, multi-flasker og miniatureprøver på højst 10 cl."""
     kept, dropped = [], []
     for r in rows:
-        (dropped if EXCLUDE_NAME.search(r.get("name") or "") else kept).append(r)
+        volume = r.get("volume_cl")
+        try:
+            is_miniature = volume is not None and 0 < float(volume) <= 10
+        except (TypeError, ValueError):
+            is_miniature = False
+        excluded = EXCLUDE_NAME.search(r.get("name") or "") or is_miniature
+        (dropped if excluded else kept).append(r)
     for r in dropped:
-        print(f"  Ekskluderet (multi-flaske/gavekort): {r.get('name')}")
+        print(f"  Ekskluderet (produktfilter): {r.get('name')}")
     return kept
 
 
@@ -131,6 +140,24 @@ def to_volume_cl(text: str | None) -> float | None:
     return None
 
 
+def to_volume_from_product_text(text: str | None) -> float | None:
+    """Find flaskens volumen uden at bruge mængder fra cocktailopskrifter."""
+    if not text:
+        return None
+    value = str(text)
+    patterns = (
+        # Explicit specifikation: 'Volumen: 70 cl' / 'Størrelse : 70cl'.
+        r"\b(?:volumen|størrelse|indhold)\b\s*:?\s*(\d+(?:[.,]\d+)?)\s*(cl|ml|l|liter)\b",
+        # Rombo-afslutning: '40% - 70 cl' / '45,1% vol. – 70cl'.
+        r"%\s*(?:vol\.?\s*)?[-–]\s*(\d+(?:[.,]\d+)?)\s*(cl|ml|l|liter)\b",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, value, re.I)
+        if match:
+            return to_volume_cl(f"{match.group(1)} {match.group(2)}")
+    return None
+
+
 def to_ean(value: str | None) -> str | None:
     """Rens EAN/GTIN til ren cifferstreng (EAN-8/13, GTIN-14).
     Returnerer None hvis resultatet ikke er 8-14 cifre — interne shop-SKU'er
@@ -151,6 +178,62 @@ def to_abv(text: str | None) -> float | None:
     if not m:
         return None
     return float(m.group(1).replace(",", "."))
+
+
+def to_abv_from_product_text(text: str | None) -> float | None:
+    """Find ABV i produkttekst uden at forveksle den med andre procenter.
+
+    Explicit ABV-mærkning og procent koblet til flaskestørrelse prioriteres.
+    Returnerer None når teksten kun indeholder fx '100% melasse' eller
+    '96% genbrugsglas'. Den enkle to_abv() bruges som fallback på produktnavnet.
+    """
+    if not text:
+        return None
+    value = str(text)
+    patterns = (
+        # Spitus: 'Alkohol %: 40,0' og 'Alkohol % : 43,0'.
+        r"\b(?:alkoholprocent|alkohol|abv)\b\s*%\s*[:=]?\s*(\d+(?:[.,]\d+)?)",
+        # Produktspecifikationer: 'Alkoholprocent 47%' / 'ABV: 40%'.
+        r"\b(?:alkoholprocent|alkohol|abv)\b\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*%",
+        # Shopify-tags og brødtekst: '47% ABV', '40% vol', '48% alkohol'.
+        r"(\d+(?:[.,]\d+)?)\s*%\s*(?:vol\.?|abv|alkohol)\b",
+        # Rombo-afslutning: '45,1% vol. - 70 cl' / '40% – 70cl'.
+        r"(\d+(?:[.,]\d+)?)\s*%\s*(?:vol\.?\s*)?[-–]\s*\d+(?:[.,]\d+)?\s*(?:cl|ml|l|liter)\b",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, value, re.I)
+        if match:
+            return float(match.group(1).replace(",", "."))
+    return None
+
+
+def parse_product_specs(html_text: str | None) -> dict[str, float | None]:
+    """Udtræk volumen og ABV fra synlige produktspecifikationer i HTML."""
+    empty = {"volume_cl": None, "abv": None}
+    if not html_text:
+        return empty
+    text = re.sub(
+        r"<(script|style)\b[^>]*>.*?</\1\s*>", " ", html_text,
+        flags=re.I | re.S,
+    )
+    text = htmllib.unescape(re.sub(r"<[^>]+>", " ", text))
+    text = re.sub(r"\s+", " ", text).strip()
+    volume = re.search(
+        r"\bVolumen\b\s*:?\s*(\d+(?:[.,]\d+)?)\s*(cl|ml|l|liter)\b",
+        text,
+        re.I,
+    )
+    abv = re.search(
+        r"\b(?:Alkoholprocent|Alkohol|ABV)\b\s*:?\s*(\d+(?:[.,]\d+)?)\s*%",
+        text,
+        re.I,
+    )
+    return {
+        "volume_cl": (
+            to_volume_cl(f"{volume.group(1)} {volume.group(2)}") if volume else None
+        ),
+        "abv": float(abv.group(1).replace(",", ".")) if abv else None,
+    }
 
 
 # Volumen-særltilfælde fra Juuls (aftalt i vidensbasen)
